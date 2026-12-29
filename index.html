@@ -1,1069 +1,890 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سیستەمی دوکانی بەرگە مۆبایل</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script>
-tailwind.config = {
-  darkMode: 'class',
-  theme: { extend: {
-    fontFamily: { sans: ['Vazirmatn', 'sans-serif'] },
-    colors: { obsidian: '#06080f' }
-  }}
-}
-</script>
-<style>
-* { font-family: 'Vazirmatn', sans-serif; -webkit-tap-highlight-color: transparent; }
-body {
-  background-color: #04060d;
-  color: #f8fafc;
-  overflow-x: hidden;
-  min-height: 100vh;
-  background-image:
-    radial-gradient(circle at 15% 20%, rgba(99,102,241,.14), transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(236,72,153,.12), transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(14,165,233,.08), transparent 50%);
-}
-.bg-grid {
-  position: fixed; inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none; z-index: 0;
-  mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
-}
-.orb { position: fixed; border-radius: 50%; filter: blur(110px); z-index: 0; pointer-events: none; opacity: .45; animation: floatOrb 18s ease-in-out infinite alternate; }
-.orb-1 { width: 420px; height: 420px; background: linear-gradient(135deg,#4f46e5,#06b6d4); top:-100px; right:-80px; }
-.orb-2 { width: 380px; height: 380px; background: linear-gradient(135deg,#ec4899,#8b5cf6); bottom:-100px; left:-60px; animation-delay:-6s; }
-.orb-3 { width: 300px; height: 300px; background: linear-gradient(135deg,#10b981,#3b82f6); top:40%; left:35%; opacity:.22; animation-delay:-11s; }
-@keyframes floatOrb { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(45px,-35px) scale(1.12)} 100%{transform:translate(-35px,40px) scale(.95)} }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستەمی دوکانی بەرگە مۆبایل</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome 6 CDN for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Vazirmatn (Clean & Modern Kurdish/Arabic Font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-.glass-panel {
-  background: rgba(15,23,42,.58);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,.08);
-  box-shadow: 0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
-}
-.app-card {
-  position: relative;
-  background: rgba(15,23,42,.62);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 1.75rem;
-  transition: all .42s cubic-bezier(.22,1,.36,1);
-  overflow: hidden; cursor: pointer;
-  box-shadow: 0 12px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
-}
-.app-card::before {
-  content:''; position:absolute; inset:0; border-radius:1.75rem; padding:1.5px;
-  background: linear-gradient(135deg, rgba(255,255,255,.22), transparent 45%, var(--glow-color,#6366f1));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  opacity:0; transition:opacity .4s ease; pointer-events:none;
-}
-.app-card:hover { transform: translateY(-10px) scale(1.03); background: rgba(22,33,58,.78); box-shadow: 0 24px 55px -12px var(--glow-shadow, rgba(99,102,241,.38)), inset 0 1px 0 rgba(255,255,255,.16); }
-.app-card:hover::before { opacity:1; }
-.app-card:active { transform: translateY(-4px) scale(.98); }
-.app-card .icon-box { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease; }
-.app-card:hover .icon-box { transform: scale(1.12) rotate(-3deg); }
-.app-card::after { content:''; position:absolute; top:0; left:-120%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent); transform:skewX(-25deg); transition:.7s; pointer-events:none; }
-.app-card:hover::after { left:140%; }
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#06080f',
+                        glass: 'rgba(17, 24, 39, 0.55)',
+                    }
+                }
+            }
+        }
+    </script>
 
-@keyframes fadeUp { from{opacity:0; transform:translateY(28px) scale(.95)} to{opacity:1; transform:translateY(0) scale(1)} }
-.stagger-in { opacity:0; animation: fadeUp .65s cubic-bezier(.22,1,.36,1) forwards; }
-@keyframes shakeError { 0%,100%{transform:translateX(0)} 15%{transform:translateX(-10px)} 30%{transform:translateX(10px)} 45%{transform:translateX(-8px)} 60%{transform:translateX(8px)} 75%{transform:translateX(-4px)} 90%{transform:translateX(4px)} }
-.shake { animation: shakeError .5s ease-in-out; }
-.view-hidden { display:none !important; }
-.view-animate-in { animation: viewZoomIn .45s cubic-bezier(.22,1,.36,1) forwards; }
-@keyframes viewZoomIn { from{opacity:0; transform:scale(.96) translateY(16px)} to{opacity:1; transform:scale(1) translateY(0)} }
+    <style>
+        /* =========================================
+           Global Styling & Animated Background
+           ========================================= */
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-::-webkit-scrollbar { width:7px; height:7px; }
-::-webkit-scrollbar-track { background: rgba(15,23,42,.4); }
-::-webkit-scrollbar-thumb { background: rgba(99,102,241,.4); border-radius:99px; }
+        body {
+            background-color: #05070e;
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+        }
 
-/* ===== DARK PRO LOGIN ===== */
-.login-bg { background: radial-gradient(ellipse at top, #0f172a 0%, #020617 50%, #000 100%); }
-.login-matrix {
-  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-  background-image:
-    linear-gradient(rgba(56,189,248,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56,189,248,.06) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
-  animation: matrixMove 20s linear infinite;
-}
-@keyframes matrixMove { 0%{background-position:0 0} 100%{background-position:40px 40px} }
-.login-card-pro {
-  background: linear-gradient(145deg, rgba(15,23,42,.92), rgba(2,6,23,.95));
-  border: 1px solid rgba(56,189,248,.18);
-  box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 30px 80px -20px rgba(0,0,0,.9), 0 0 80px -20px rgba(56,189,248,.35), inset 0 1px 0 rgba(255,255,255,.1);
-  backdrop-filter: blur(24px);
-}
-.login-input {
-  background: rgba(2,6,23,.85);
-  border: 1.5px solid rgba(56,189,248,.15);
-  transition: all .3s ease;
-}
-.login-input:focus {
-  border-color: rgba(56,189,248,.7);
-  box-shadow: 0 0 0 4px rgba(56,189,248,.12), inset 0 0 20px rgba(56,189,248,.08);
-  background: rgba(2,6,23,1);
-}
-.login-btn {
-  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 50%, #a855f7 100%);
-  background-size: 200% 200%;
-  transition: all .4s ease;
-  box-shadow: 0 10px 30px -5px rgba(99,102,241,.6), inset 0 1px 0 rgba(255,255,255,.2);
-}
-.login-btn:hover { background-position: 100% 0; box-shadow: 0 15px 40px -5px rgba(168,85,247,.7); transform: translateY(-2px); }
-.login-btn:active { transform: translateY(0) scale(.98); }
-.scanline {
-  position: absolute; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(56,189,248,.8), transparent);
-  animation: scanline 3s ease-in-out infinite;
-  box-shadow: 0 0 20px rgba(56,189,248,.8);
-}
-@keyframes scanline { 0%,100%{top:0; opacity:0} 50%{top:100%; opacity:1} }
+        /* Subtle Futuristic Grid Overlay */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
+        }
 
-.data-table { width:100%; border-collapse: collapse; }
-.data-table th { padding: 12px; text-align: right; font-size: 11px; text-transform: uppercase; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,.08); font-weight: 700; }
-.data-table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 13px; color: #e2e8f0; }
-.data-table tr:hover td { background: rgba(56,189,248,.04); }
+        /* Floating Glowing Ambient Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.45;
+            animation: floatOrb 18s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 420px; height: 420px;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            top: -100px; right: -80px;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 380px; height: 380px;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            bottom: -100px; left: -60px;
+            animation-delay: -6s;
+        }
+        .orb-3 {
+            width: 300px; height: 300px;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            top: 40%; left: 35%;
+            opacity: 0.22;
+            animation-delay: -11s;
+        }
 
-#toast { transition: all .35s cubic-bezier(.22,1,.36,1); }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, -35px) scale(1.12); }
+            100% { transform: translate(-35px, 40px) scale(0.95); }
+        }
 
-@media print {
-  body * { visibility: hidden; }
-  #receiptPrint, #receiptPrint * { visibility: visible; }
-  #receiptPrint { position: absolute; left: 0; top: 0; width: 100%; color: #000 !important; background: #fff !important; padding: 20px; font-family: 'Vazirmatn', sans-serif; }
-}
-</style>
+        /* =========================================
+           Glassmorphism & App Icon Cards
+           ========================================= */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .app-card {
+            position: relative;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.75rem;
+            transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1.75rem;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.22), transparent 45%, var(--glow-color, #6366f1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .app-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            background: rgba(22, 33, 58, 0.78);
+            box-shadow: 0 24px 55px -12px var(--glow-shadow, rgba(99, 102, 241, 0.38)), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        .app-card:hover::before {
+            opacity: 1;
+        }
+
+        .app-card:active {
+            transform: translateY(-4px) scale(0.98);
+        }
+
+        .app-card .icon-box {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+
+        .app-card:hover .icon-box {
+            transform: scale(1.12) rotate(-3deg);
+        }
+
+        /* Shimmer effect on card hover */
+        .app-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transform: skewX(-25deg);
+            transition: 0.7s;
+            pointer-events: none;
+        }
+        .app-card:hover::after {
+            left: 140%;
+        }
+
+        /* =========================================
+           Entrance & State Animations
+           ========================================= */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .stagger-in {
+            opacity: 0;
+            animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-10px); }
+            30% { transform: translateX(10px); }
+            45% { transform: translateX(-8px); }
+            60% { transform: translateX(8px); }
+            75% { transform: translateX(-4px); }
+            90% { transform: translateX(4px); }
+        }
+        .shake {
+            animation: shakeError 0.5s ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(99, 102, 241, 0.35); }
+            50% { box-shadow: 0 0 36px rgba(236, 72, 153, 0.45); }
+        }
+        .lock-logo-glow {
+            animation: pulseGlow 3.2s ease-in-out infinite;
+        }
+
+        /* View transition animations */
+        .view-hidden {
+            display: none !important;
+        }
+        .view-animate-in {
+            animation: viewZoomIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes viewZoomIn {
+            from { opacity: 0; transform: scale(0.96) translateY(16px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.4); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.7); }
+
+        /* Animated skeleton placeholder bars */
+        @keyframes shimmerBar {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .skeleton-bar {
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.03) 75%);
+            background-size: 200% 100%;
+            animation: shimmerBar 2.2s infinite linear;
+        }
+    </style>
 </head>
 <body class="relative flex flex-col justify-between">
 
-<div class="bg-grid"></div>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
+    <!-- Animated Background Elements -->
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
 
-<!-- =========================================
-     LOCK SCREEN / LOGIN OVERLAY  (DARK PRO)
-     ========================================= -->
-<div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-bg transition-all duration-500">
-  <div class="login-matrix"></div>
+    <!-- =========================================
+         LOCK SCREEN / LOGIN OVERLAY
+         ========================================= -->
+    <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#05070e]/90 backdrop-blur-2xl transition-all duration-500">
+        <!-- Decorative inner glow ring -->
+        <div class="absolute w-[500px] h-[500px] rounded-full bg-indigo-600/15 blur-3xl pointer-events-none"></div>
 
-  <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full bg-cyan-500/10 blur-[140px] animate-pulse"></div>
-    <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-purple-500/10 blur-[120px] animate-pulse" style="animation-delay:2s"></div>
-  </div>
+        <div id="loginCard" class="glass-panel relative w-full max-w-md rounded-[2.2rem] p-8 sm:p-10 text-center border border-white/10 shadow-2xl">
+            <!-- Top Animated Accent Line -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 rounded-b-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-pink-500"></div>
 
-  <div id="loginCard" class="login-card-pro relative w-full max-w-md rounded-[2.2rem] p-8 sm:p-10 text-center overflow-hidden">
-    <div class="scanline"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-1 rounded-b-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500"></div>
+            <!-- Shop Emblem -->
+            <div class="mx-auto mb-6 w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 flex items-center justify-center text-white text-3xl shadow-xl lock-logo-glow">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
 
-    <div class="mx-auto mb-6 relative">
-      <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-cyan-500 to-purple-600 blur-2xl opacity-50 animate-pulse"></div>
-      <div class="relative w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 flex items-center justify-center text-white text-3xl shadow-2xl">
-        <i class="fa-solid fa-mobile-screen-button"></i>
-      </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-l from-white via-indigo-100 to-cyan-200 bg-clip-text text-transparent mb-2">
+                سیستەمی بەرگە مۆبایل
+            </h1>
+            <p class="text-slate-400 text-sm mb-8">
+                تکایە وشەی نهێنی بنووسە بۆ چوونە ژوورەوە
+            </p>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-5" onsubmit="handleLogin(event)">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-400 group-focus-within:text-cyan-400 transition-colors">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        placeholder="وشەی نهێنی..." 
+                        autocomplete="off"
+                        class="w-full bg-slate-950/60 border border-white/10 focus:border-indigo-500/80 focus:ring-4 focus:ring-indigo-500/20 rounded-2xl py-3.5 pr-11 pl-12 text-white placeholder-slate-500 outline-none transition-all duration-300 text-center tracking-widest text-base"
+                    >
+                    <button 
+                        type="button" 
+                        onclick="togglePasswordVisibility()" 
+                        class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 hover:text-white transition-colors"
+                        title="پیشاندان / شاردنەوە"
+                    >
+                        <i id="eyeIcon" class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <!-- Error Message -->
+                <div id="loginError" class="hidden text-rose-400 text-xs font-medium bg-rose-500/10 border border-rose-500/20 rounded-xl py-2.5 px-3 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>وشەی نهێنی هەڵەیە! تکایە دووبارە هەوڵ بدەوە.</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    id="loginBtn"
+                    class="w-full relative overflow-hidden group bg-gradient-to-l from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2.5"
+                >
+                    <span>چوونە ژوورەوە</span>
+                    <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+                </button>
+            </form>
+
+            <!-- Live Firebase Mini Status inside Lock Screen -->
+            <div class="mt-7 pt-5 border-t border-white/5 flex items-center justify-center gap-2 text-xs text-slate-400">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span id="lockDbPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                    <span id="lockDbDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                </span>
+                <span id="lockDbText">پشکنینی پەیوەندی بە Firebase...</span>
+            </div>
+        </div>
     </div>
 
-    <h1 class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-l from-white via-cyan-100 to-purple-200 bg-clip-text text-transparent mb-2">
-      سیستەمی بەرگە مۆبایل
-    </h1>
-    <p class="text-slate-500 text-xs mb-1 tracking-widest uppercase">Mobile Cover Shop · Secure Access</p>
-    <p class="text-slate-400 text-sm mb-8">
-      <i class="fa-solid fa-shield-halved text-cyan-400 ml-1"></i>
-      تکایە وشەی نهێنی بنووسە بۆ چوونە ژوورەوە
-    </p>
+    <!-- =========================================
+         MAIN APPLICATION WRAPPER
+         ========================================= -->
+    <div id="mainApp" class="relative z-10 min-h-screen flex flex-col opacity-0 pointer-events-none transition-opacity duration-700">
 
-    <form id="loginForm" class="space-y-5" onsubmit="handleLogin(event)">
-      <div class="relative group">
-        <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-500 group-focus-within:text-cyan-400 transition-colors">
-          <i class="fa-solid fa-lock"></i>
-        </div>
-        <input type="password" id="passwordInput" placeholder="وشەی نهێنی..." autocomplete="off"
-          class="login-input w-full rounded-2xl py-4 pr-12 pl-12 text-white placeholder-slate-600 outline-none text-center tracking-[0.3em] text-base font-bold">
-        <button type="button" onclick="togglePasswordVisibility()"
-          class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-500 hover:text-cyan-400 transition-colors">
-          <i id="eyeIcon" class="fa-regular fa-eye"></i>
-        </button>
-      </div>
+        <!-- Floating Top App Bar -->
+        <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3">
+            <div class="glass-panel rounded-3xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                
+                <!-- Brand & Shop Title -->
+                <div class="flex items-center gap-3.5 cursor-pointer group" onclick="goHome()">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center text-white text-lg shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">
+                            سیستەمی بەڕێوەبردنی دوکانی بەرگە مۆبایل
+                        </h2>
+                        <p class="text-[11px] sm:text-xs text-slate-400">
+                            بەڕێوەبردنی مۆدێرن و خێرای کاروباری مۆبایل
+                        </p>
+                    </div>
+                </div>
 
-      <div id="loginError" class="hidden text-rose-300 text-xs font-medium bg-rose-500/10 border border-rose-500/30 rounded-xl py-3 px-3 flex items-center justify-center gap-2">
-        <i class="fa-solid fa-circle-exclamation"></i>
-        <span>وشەی نهێنی هەڵەیە! تکایە دووبارە هەوڵ بدەوە.</span>
-      </div>
+                <!-- Right Side Controls: Clock, Firebase Status, Lock Button -->
+                <div class="flex items-center gap-3 flex-wrap">
+                    
+                    <!-- Live Date & Clock Pill -->
+                    <div class="hidden md:flex items-center gap-2.5 bg-slate-900/60 border border-white/5 rounded-2xl px-4 py-2 text-xs text-slate-300">
+                        <i class="fa-regular fa-clock text-cyan-400"></i>
+                        <span id="liveClock" class="font-bold text-white tracking-wider">00:00:00</span>
+                        <span class="text-slate-600">|</span>
+                        <span id="liveDate" class="text-slate-400">---</span>
+                    </div>
 
-      <button type="submit" id="loginBtn"
-        class="login-btn w-full text-white font-black py-4 rounded-2xl flex items-center justify-center gap-3 text-base">
-        <span>چوونە ژوورەوە</span>
-        <i class="fa-solid fa-arrow-left"></i>
-      </button>
-    </form>
+                    <!-- Firebase Connection Status Pill -->
+                    <button 
+                        onclick="testFirebaseConnection(true)" 
+                        title="کرتە بکە بۆ پشکنینی دووبارەی داتابەیس"
+                        class="flex items-center gap-2 bg-slate-900/60 hover:bg-slate-800/80 border border-white/10 rounded-2xl px-3.5 py-2 text-xs transition-all"
+                    >
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span id="headerDbPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                            <span id="headerDbDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                        </span>
+                        <span id="headerDbText" class="text-slate-300 font-medium">پەیوەندی...</span>
+                    </button>
 
-    <div class="mt-7 pt-5 border-t border-white/5 flex items-center justify-center gap-2 text-xs text-slate-500">
-      <span class="relative flex h-2.5 w-2.5">
-        <span id="lockDbPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-        <span id="lockDbDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
-      </span>
-      <span id="lockDbText">پشکنینی پەیوەندی بە Firebase...</span>
+                    <!-- Lock System Button -->
+                    <button 
+                        onclick="lockSystem()" 
+                        class="flex items-center gap-2 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 hover:text-rose-200 rounded-2xl px-4 py-2 text-xs font-bold transition-all active:scale-95"
+                    >
+                        <i class="fa-solid fa-lock"></i>
+                        <span class="hidden sm:inline">قوفڵکردنی سیستەم</span>
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- =========================================
+             CENTERED APP HUB (HOME VIEW)
+             ========================================= -->
+        <main id="homeView" class="flex-1 flex flex-col items-center justify-center w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            
+            <!-- Subtle Welcome Heading -->
+            <div class="text-center mb-10 stagger-in" style="animation-delay: 0.05s;">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-3">
+                    <i class="fa-solid fa-sparkles"></i>
+                    ڕووکاری سەرەکی سیستەم
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+                    بەشێک هەڵبژێرە بۆ دەستپێکردن
+                </h1>
+            </div>
+
+            <!-- 9 Centered App Icons Grid (3x3 balanced for Laptop/Desktop) -->
+            <div id="appGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7">
+                <!-- App cards are dynamically rendered via JavaScript for clean staggering & modularity -->
+            </div>
+
+        </main>
+
+        <!-- =========================================
+             SECTION WORKSPACE VIEW (EMPTY TEMPLATE)
+             ========================================= -->
+        <section id="sectionView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Workspace Header -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div id="secIconBox" class="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg">
+                        <i id="secIcon" class="fa-solid fa-cube"></i>
+                    </div>
+                    <div>
+                        <h2 id="secTitle" class="text-xl sm:text-2xl font-extrabold text-white">ناونیشانی بەش</h2>
+                        <p id="secSubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">بەڕێوەبردن و رێکخستنی ئەم بەشە</p>
+                    </div>
+                </div>
+
+                <button 
+                    onclick="goHome()" 
+                    class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-5 py-2.5 text-sm font-bold transition-all active:scale-95"
+                >
+                    <i class="fa-solid fa-house"></i>
+                    <span>گەڕانەوە بۆ سەرەتا</span>
+                </button>
+            </div>
+
+            <!-- Empty Placeholder Workspace -->
+            <div class="glass-panel rounded-[2rem] p-8 sm:p-12 flex-1 flex flex-col items-center justify-center text-center min-h-[380px] relative overflow-hidden">
+                <!-- Subtle animated glow inside empty workspace -->
+                <div id="secBgGlow" class="absolute w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-md mx-auto">
+                    <div id="secCenterIcon" class="mx-auto mb-6 w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl text-slate-300 shadow-inner">
+                        <i id="secPlaceholderIcon" class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">
+                        ئەم بەشە ئامادەیە بۆ زیادکردنی داتا
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                        دیزاین و ڕووکاری ئەم بەشە ئامادەکراوە و دەتوانیت لە داهاتوودا فۆرم، خشتە و کردارە پەیوەندیدارەکان بە داتابەیسی Firebase لەم شوێنەدا زیاد بکەیت.
+                    </p>
+
+                    <!-- Firebase Quick Action for Settings / Backup / Security -->
+                    <div id="secDbAction" class="hidden">
+                        <button 
+                            onclick="syncStatusToFirebase()" 
+                            class="inline-flex items-center gap-2.5 bg-gradient-to-l from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold px-6 py-3 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all active:scale-95 text-sm"
+                        >
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>هاوکاتکردن لەگەڵ Firebase</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Minimal Animated Placeholder Skeleton Cards -->
+                <div class="relative z-10 w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
+                    <div class="h-24 rounded-2xl border border-white/5 p-4 flex flex-col justify-between skeleton-bar">
+                        <div class="w-10 h-2.5 rounded-full bg-white/10"></div>
+                        <div class="w-24 h-4 rounded-full bg-white/10"></div>
+                    </div>
+                    <div class="h-24 rounded-2xl border border-white/5 p-4 flex flex-col justify-between skeleton-bar" style="animation-delay: 0.3s;">
+                        <div class="w-14 h-2.5 rounded-full bg-white/10"></div>
+                        <div class="w-20 h-4 rounded-full bg-white/10"></div>
+                    </div>
+                    <div class="h-24 rounded-2xl border border-white/5 p-4 flex flex-col justify-between skeleton-bar" style="animation-delay: 0.6s;">
+                        <div class="w-12 h-2.5 rounded-full bg-white/10"></div>
+                        <div class="w-28 h-4 rounded-full bg-white/10"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Footer -->
+        <footer class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center">
+            <p class="text-[11px] text-slate-500">
+                سیستەمی بەڕێوەبردنی دوکانی بەرگە مۆبایل &copy; 2026 — پەیوەست بە Firebase Realtime Database
+            </p>
+        </footer>
     </div>
-  </div>
-</div>
 
-<!-- =========================================
-     MAIN APPLICATION
-     ========================================= -->
-<div id="mainApp" class="relative z-10 min-h-screen flex flex-col opacity-0 pointer-events-none transition-opacity duration-700">
-
-  <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3">
-    <div class="glass-panel rounded-3xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5 cursor-pointer group" onclick="goHome()">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center text-white text-lg shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
-          <i class="fa-solid fa-mobile-screen-button"></i>
+    <!-- Custom Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="glass-panel rounded-2xl px-5 py-3 flex items-center gap-3 border border-white/15 shadow-2xl">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toastMessage" class="text-sm font-medium text-white">نامە</span>
         </div>
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">سیستەمی بەڕێوەبردنی دوکانی بەرگە مۆبایل</h2>
-          <p class="text-[11px] sm:text-xs text-slate-400">بەڕێوەبردنی مۆدێرن و خێرای کاروباری مۆبایل</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-3 flex-wrap">
-        <div class="hidden md:flex items-center gap-2.5 bg-slate-900/60 border border-white/5 rounded-2xl px-4 py-2 text-xs text-slate-300">
-          <i class="fa-regular fa-clock text-cyan-400"></i>
-          <span id="liveClock" class="font-bold text-white tracking-wider">00:00:00</span>
-          <span class="text-slate-600">|</span>
-          <span id="liveDate" class="text-slate-400">---</span>
-        </div>
-
-        <button onclick="testFirebaseConnection(true)" title="پشکنینی داتابەیس"
-          class="flex items-center gap-2 bg-slate-900/60 hover:bg-slate-800/80 border border-white/10 rounded-2xl px-3.5 py-2 text-xs transition-all">
-          <span class="relative flex h-2.5 w-2.5">
-            <span id="headerDbPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-            <span id="headerDbDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
-          </span>
-          <span id="headerDbText" class="text-slate-300 font-medium">پەیوەندی...</span>
-        </button>
-
-        <button onclick="lockSystem()"
-          class="flex items-center gap-2 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 hover:text-rose-200 rounded-2xl px-4 py-2 text-xs font-bold transition-all active:scale-95">
-          <i class="fa-solid fa-lock"></i>
-          <span class="hidden sm:inline">قوفڵکردن</span>
-        </button>
-      </div>
     </div>
-  </header>
 
-  <main id="homeView" class="flex-1 flex flex-col items-center justify-center w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-    <div class="text-center mb-10 stagger-in" style="animation-delay:.05s">
-      <span class="inline-flex items-center gap-2 text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-3">
-        <i class="fa-solid fa-sparkles"></i> ڕووکاری سەرەکی سیستەم
-      </span>
-      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">بەشێک هەڵبژێرە بۆ دەستپێکردن</h1>
-    </div>
-    <div id="appGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-7"></div>
-  </main>
+    <!-- =========================================
+         APPLICATION JAVASCRIPT
+         ========================================= -->
+    <script>
+        // -----------------------------------------
+        // Configuration
+        // -----------------------------------------
+        const SYSTEM_PASSWORD = "farzad1234";
+        const FIREBASE_DB_URL = "https://systam-mobil-default-rtdb.firebaseio.com";
 
-  <section id="sectionView" class="view-hidden flex-1 flex flex-col w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-4">
-        <div id="secIconBox" class="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg">
-          <i id="secIcon" class="fa-solid fa-cube"></i>
-        </div>
-        <div>
-          <h2 id="secTitle" class="text-xl sm:text-2xl font-extrabold text-white">ناونیشان</h2>
-          <p id="secSubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">بەڕێوەبردن</p>
-        </div>
-      </div>
-      <button onclick="goHome()" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-5 py-2.5 text-sm font-bold transition-all active:scale-95">
-        <i class="fa-solid fa-house"></i> <span>گەڕانەوە</span>
-      </button>
-    </div>
-    <div id="sectionContent" class="flex-1"></div>
-  </section>
+        // Exact 9 App Modules requested by the user
+        const APP_MODULES = [
+            {
+                id: 'sales',
+                title: 'فرۆشتن',
+                subtitle: 'تۆمارکردن و بەڕێوەبردنی فرۆشتنەکان',
+                icon: 'fa-solid fa-cart-shopping',
+                gradient: 'from-emerald-500 to-teal-400',
+                glowColor: '#10b981',
+                glowShadow: 'rgba(16, 185, 129, 0.42)',
+                hasDbSync: false
+            },
+            {
+                id: 'purchases',
+                title: 'کڕین',
+                subtitle: 'داواکاری و کڕینی کاڵای نوێ',
+                icon: 'fa-solid fa-bag-shopping',
+                gradient: 'from-sky-500 to-blue-600',
+                glowColor: '#3b82f6',
+                glowShadow: 'rgba(59, 130, 246, 0.42)',
+                hasDbSync: false
+            },
+            {
+                id: 'contacts',
+                title: 'شەریکەکان و کەسەکان',
+                subtitle: 'لیستی کڕیار، فرۆشیار و شەریکەکان',
+                icon: 'fa-solid fa-users',
+                gradient: 'from-violet-500 to-purple-600',
+                glowColor: '#8b5cf6',
+                glowShadow: 'rgba(139, 92, 246, 0.42)',
+                hasDbSync: false
+            },
+            {
+                id: 'returns',
+                title: 'کاڵای گەڕاوە',
+                subtitle: 'تۆمارکردنی کاڵا گەڕاوە و گۆڕاوەکان',
+                icon: 'fa-solid fa-rotate-left',
+                gradient: 'from-amber-500 to-orange-500',
+                glowColor: '#f59e0b',
+                glowShadow: 'rgba(245, 158, 11, 0.42)',
+                hasDbSync: false
+            },
+            {
+                id: 'dashboard',
+                title: 'داشبۆرد',
+                subtitle: 'ئامار، ڕاپۆرت و شیکاری فرۆشتن',
+                icon: 'fa-solid fa-chart-pie',
+                gradient: 'from-pink-500 to-rose-500',
+                glowColor: '#ec4899',
+                glowShadow: 'rgba(236, 72, 153, 0.42)',
+                hasDbSync: false
+            },
+            {
+                id: 'settings',
+                title: 'رێکخستن',
+                subtitle: 'ڕێکخستنی گشتی و تایبەتمەندییەکان',
+                icon: 'fa-solid fa-gear',
+                gradient: 'from-slate-400 to-slate-600',
+                glowColor: '#94a3b8',
+                glowShadow: 'rgba(148, 163, 184, 0.35)',
+                hasDbSync: true
+            },
+            {
+                id: 'barcode',
+                title: 'دروستکردنی بارکۆد',
+                subtitle: 'چاپکردن و دروستکردنی بارکۆد بۆ کاڵا',
+                icon: 'fa-solid fa-barcode',
+                gradient: 'from-cyan-400 to-indigo-500',
+                glowColor: '#06b6d4',
+                glowShadow: 'rgba(6, 182, 212, 0.42)',
+                hasDbSync: false
+            },
+            {
+                id: 'security',
+                title: 'ئاسایش',
+                subtitle: 'وشەی نهێنی و پاراستنی سیستەم',
+                icon: 'fa-solid fa-shield-halved',
+                gradient: 'from-red-500 to-pink-600',
+                glowColor: '#ef4444',
+                glowShadow: 'rgba(239, 68, 68, 0.42)',
+                hasDbSync: true
+            },
+            {
+                id: 'backup',
+                title: 'باکەپ',
+                subtitle: 'پاشەکەوتکردن و گەڕاندنەوەی داتاکان',
+                icon: 'fa-solid fa-cloud-arrow-up',
+                gradient: 'from-teal-400 to-emerald-600',
+                glowColor: '#14b8a6',
+                glowShadow: 'rgba(20, 184, 166, 0.42)',
+                hasDbSync: true
+            }
+        ];
 
-  <footer class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center">
-    <p class="text-[11px] text-slate-500">سیستەمی بەڕێوەبردنی دوکانی بەرگە مۆبایل &copy; 2026 — Firebase Realtime Database</p>
-  </footer>
-</div>
+        // -----------------------------------------
+        // Render App Grid
+        // -----------------------------------------
+        function renderAppGrid() {
+            const grid = document.getElementById('appGrid');
+            grid.innerHTML = '';
 
-<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4">
-  <div class="glass-panel rounded-2xl px-5 py-3 flex items-center gap-3 border border-white/15 shadow-2xl">
-    <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
-    <span id="toastMessage" class="text-sm font-medium text-white">نامە</span>
-  </div>
-</div>
+            APP_MODULES.forEach((mod, index) => {
+                const delay = (index * 0.06 + 0.1).toFixed(2);
+                const card = document.createElement('div');
+                card.className = 'app-card stagger-in p-6 sm:p-7 flex flex-col items-center justify-center text-center group';
+                card.style.cssText = `
+                    animation-delay: ${delay}s;
+                    --glow-color: ${mod.glowColor};
+                    --glow-shadow: ${mod.glowShadow};
+                `;
+                card.onclick = () => openSection(mod);
 
-<div id="receiptPrint" style="display:none;"></div>
+                card.innerHTML = `
+                    <div class="icon-box w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4"
+                         style="box-shadow: 0 12px 28px -6px ${mod.glowShadow};">
+                        <i class="${mod.icon}"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-100 transition-colors">
+                        ${mod.title}
+                    </h3>
+                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 line-clamp-1">
+                        ${mod.subtitle}
+                    </p>
+                `;
+                grid.appendChild(card);
+            });
+        }
 
-<script>
-/* ============================================================
-   CONFIG
-   ============================================================ */
-var SYSTEM_PASSWORD = "farzad1234";
-var FIREBASE_DB_URL = "https://systam-mobil-default-rtdb.firebaseio.com";
+        // -----------------------------------------
+        // Navigation Functions
+        // -----------------------------------------
+        function openSection(mod) {
+            const homeView = document.getElementById('homeView');
+            const sectionView = document.getElementById('sectionView');
 
-/* ============================================================
-   APP MODULES
-   ============================================================ */
-var APP_MODULES = [
-  { id:'sales',      title:'فرۆشتن',              subtitle:'فرۆشتن و وەسڵ',             icon:'fa-solid fa-cart-shopping',    gradient:'from-emerald-500 to-teal-400', glowColor:'#10b981', glowShadow:'rgba(16,185,129,.42)' },
-  { id:'purchases',  title:'کڕین',               subtitle:'کڕینی کاڵا',                icon:'fa-solid fa-bag-shopping',     gradient:'from-sky-500 to-blue-600',     glowColor:'#3b82f6', glowShadow:'rgba(59,130,246,.42)' },
-  { id:'products',   title:'کاڵاکان',            subtitle:'لیستی کاڵاکان',             icon:'fa-solid fa-boxes-stacked',    gradient:'from-fuchsia-500 to-purple-600', glowColor:'#d946ef', glowShadow:'rgba(217,70,239,.42)' },
-  { id:'contacts',   title:'شەریکەکان و کەسەکان', subtitle:'کڕیار و فرۆشیار',           icon:'fa-solid fa-users',            gradient:'from-violet-500 to-purple-600', glowColor:'#8b5cf6', glowShadow:'rgba(139,92,246,.42)' },
-  { id:'returns',    title:'کاڵای گەڕاوە',       subtitle:'گەڕاندنەوە',                icon:'fa-solid fa-rotate-left',      gradient:'from-amber-500 to-orange-500',  glowColor:'#f59e0b', glowShadow:'rgba(245,158,11,.42)' },
-  { id:'dashboard',  title:'داشبۆرد',            subtitle:'ئامار و قازانج',            icon:'fa-solid fa-chart-pie',        gradient:'from-pink-500 to-rose-500',     glowColor:'#ec4899', glowShadow:'rgba(236,72,153,.42)' },
-  { id:'settings',   title:'ڕێکخستن',            subtitle:'ڕێکخستنی گشتی',             icon:'fa-solid fa-gear',             gradient:'from-slate-400 to-slate-600',   glowColor:'#94a3b8', glowShadow:'rgba(148,163,184,.35)' },
-  { id:'barcode',    title:'دروستکردنی بارکۆد',  subtitle:'چاپکردنی بارکۆد',           icon:'fa-solid fa-barcode',          gradient:'from-cyan-400 to-indigo-500',   glowColor:'#06b6d4', glowShadow:'rgba(6,182,212,.42)' },
-  { id:'backup',     title:'باکەپ',              subtitle:'پاشەکەوتکردنی داتا',        icon:'fa-solid fa-cloud-arrow-up',   gradient:'from-teal-400 to-emerald-600',  glowColor:'#14b8a6', glowShadow:'rgba(20,184,166,.42)' }
-];
+            // Update section details
+            document.getElementById('secTitle').textContent = mod.title;
+            document.getElementById('secSubtitle').textContent = mod.subtitle;
 
-/* ============================================================
-   GLOBAL STATE
-   ============================================================ */
-var products = [];
-var sales = [];
-var purchases = [];
-var cart = [];
-var shopName = 'دوکانی بەرگە مۆبایل';
+            const iconBox = document.getElementById('secIconBox');
+            iconBox.className = `w-14 h-14 rounded-2xl bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl shadow-lg`;
+            iconBox.style.boxShadow = `0 10px 25px -5px ${mod.glowShadow}`;
 
-try { products = JSON.parse(localStorage.getItem('mc_products') || '[]'); } catch(e){ products = []; }
-try { sales = JSON.parse(localStorage.getItem('mc_sales') || '[]'); } catch(e){ sales = []; }
-try { purchases = JSON.parse(localStorage.getItem('mc_purchases') || '[]'); } catch(e){ purchases = []; }
-shopName = localStorage.getItem('mc_shopName') || 'دوکانی بەرگە مۆبایل';
+            document.getElementById('secIcon').className = mod.icon;
+            document.getElementById('secPlaceholderIcon').className = mod.icon;
 
-function saveAll() {
-  try {
-    localStorage.setItem('mc_products', JSON.stringify(products));
-    localStorage.setItem('mc_sales', JSON.stringify(sales));
-    localStorage.setItem('mc_purchases', JSON.stringify(purchases));
-    localStorage.setItem('mc_shopName', shopName);
-  } catch(e) { console.warn('Storage error:', e); }
-}
-function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
+            const bgGlow = document.getElementById('secBgGlow');
+            bgGlow.style.backgroundColor = mod.glowColor;
 
-/* ============================================================
-   RENDER APP GRID
-   ============================================================ */
-function renderAppGrid() {
-  var grid = document.getElementById('appGrid');
-  if (!grid) return;
-  grid.innerHTML = '';
-  APP_MODULES.forEach(function(mod, i) {
-    var delay = (i * 0.06 + 0.1).toFixed(2);
-    var card = document.createElement('div');
-    card.className = 'app-card stagger-in p-6 sm:p-7 flex flex-col items-center justify-center text-center group';
-    card.style.cssText = 'animation-delay:' + delay + 's; --glow-color:' + mod.glowColor + '; --glow-shadow:' + mod.glowShadow + ';';
-    card.onclick = function(){ openSection(mod); };
-    card.innerHTML =
-      '<div class="icon-box w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ' + mod.gradient + ' flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4" style="box-shadow:0 12px 28px -6px ' + mod.glowShadow + '">' +
-        '<i class="' + mod.icon + '"></i>' +
-      '</div>' +
-      '<h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-100 transition-colors">' + mod.title + '</h3>' +
-      '<p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 line-clamp-1">' + mod.subtitle + '</p>';
-    grid.appendChild(card);
-  });
-}
+            // Show Firebase sync button only on Settings, Security, Backup
+            const dbAction = document.getElementById('secDbAction');
+            if (mod.hasDbSync) {
+                dbAction.classList.remove('hidden');
+            } else {
+                dbAction.classList.add('hidden');
+            }
 
-/* ============================================================
-   NAVIGATION
-   ============================================================ */
-function openSection(mod) {
-  document.getElementById('secTitle').textContent = mod.title;
-  document.getElementById('secSubtitle').textContent = mod.subtitle;
-  var iconBox = document.getElementById('secIconBox');
-  iconBox.className = 'w-14 h-14 rounded-2xl bg-gradient-to-br ' + mod.gradient + ' flex items-center justify-center text-white text-2xl shadow-lg';
-  iconBox.style.boxShadow = '0 10px 25px -5px ' + mod.glowShadow;
-  document.getElementById('secIcon').className = mod.icon;
+            // Switch view with animation
+            homeView.classList.add('view-hidden');
+            sectionView.classList.remove('view-hidden');
+            sectionView.classList.remove('view-animate-in');
+            void sectionView.offsetWidth; // reflow trigger
+            sectionView.classList.add('view-animate-in');
+        }
 
-  document.getElementById('homeView').classList.add('view-hidden');
-  var sv = document.getElementById('sectionView');
-  sv.classList.remove('view-hidden','view-animate-in');
-  void sv.offsetWidth;
-  sv.classList.add('view-animate-in');
+        function goHome() {
+            const homeView = document.getElementById('homeView');
+            const sectionView = document.getElementById('sectionView');
 
-  renderSectionContent(mod.id);
-}
+            sectionView.classList.add('view-hidden');
+            homeView.classList.remove('view-hidden');
+            homeView.classList.remove('view-animate-in');
+            void homeView.offsetWidth;
+            homeView.classList.add('view-animate-in');
+        }
 
-function goHome() {
-  document.getElementById('sectionView').classList.add('view-hidden');
-  var hv = document.getElementById('homeView');
-  hv.classList.remove('view-hidden','view-animate-in');
-  void hv.offsetWidth;
-  hv.classList.add('view-animate-in');
-}
+        // -----------------------------------------
+        // Authentication / Lock Screen Logic
+        // -----------------------------------------
+        function handleLogin(event) {
+            event.preventDefault();
+            const input = document.getElementById('passwordInput');
+            const errorBox = document.getElementById('loginError');
+            const loginCard = document.getElementById('loginCard');
 
-/* ============================================================
-   SECTION ROUTER
-   ============================================================ */
-function renderSectionContent(id) {
-  var c = document.getElementById('sectionContent');
-  if (id === 'products')   return renderProducts(c);
-  if (id === 'sales')      return renderSales(c);
-  if (id === 'purchases')  return renderPurchases(c);
-  if (id === 'dashboard')  return renderDashboard(c);
-  if (id === 'settings')   return renderSettings(c);
-  if (id === 'contacts')   return renderContacts(c);
-  if (id === 'returns')    return renderReturns(c);
-  if (id === 'barcode')    return renderBarcode(c);
-  if (id === 'backup')     return renderBackup(c);
-}
+            if (input.value === SYSTEM_PASSWORD) {
+                errorBox.classList.add('hidden');
+                
+                // Fade out lock screen
+                const lockScreen = document.getElementById('lockScreen');
+                lockScreen.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
 
-/* ============================================================
-   PRODUCTS MODULE
-   ============================================================ */
-var productSearch = '';
-function renderProducts(c) {
-  c.innerHTML =
-    '<div class="glass-panel rounded-[2rem] p-5 sm:p-7">' +
-      '<div class="flex flex-wrap items-center justify-between gap-3 mb-5">' +
-        '<div class="flex items-center gap-3 flex-1 min-w-[260px]">' +
-          '<div class="relative flex-1">' +
-            '<i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"></i>' +
-            '<input id="prodSearch" placeholder="گەڕان بە ناو یان بارکۆد..." value="' + productSearch + '" ' +
-              'oninput="productSearch=this.value; drawProductRows()" ' +
-              'class="w-full bg-slate-950/60 border border-white/10 rounded-2xl py-3 pr-11 pl-4 text-white placeholder-slate-500 outline-none focus:border-cyan-500/60">' +
-          '</div>' +
-          '<button onclick="openProductModal()" class="flex items-center gap-2 bg-gradient-to-l from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold px-5 py-3 rounded-2xl shadow-lg shadow-fuchsia-500/30 transition-all active:scale-95 whitespace-nowrap">' +
-            '<i class="fa-solid fa-plus"></i> <span>زیادکردنی کاڵا</span>' +
-          '</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="overflow-x-auto rounded-2xl border border-white/5">' +
-        '<table class="data-table">' +
-          '<thead><tr>' +
-            '<th>وێنە</th><th>ناوی کاڵا</th><th>بارکۆد</th>' +
-            '<th>نرخی کڕین</th><th>نرخی فرۆشن</th><th>بڕی بەردەست</th><th>کردار</th>' +
-          '</tr></thead>' +
-          '<tbody id="prodTbody"></tbody>' +
-        '</table>' +
-      '</div>' +
-    '</div>';
-  drawProductRows();
-}
+                // Show main app
+                const mainApp = document.getElementById('mainApp');
+                mainApp.classList.remove('opacity-0', 'pointer-events-none');
 
-function drawProductRows() {
-  var tbody = document.getElementById('prodTbody');
-  if (!tbody) return;
-  var q = productSearch.trim().toLowerCase();
-  var list = products.filter(function(p){
-    return !q || (p.name||'').toLowerCase().indexOf(q) > -1 || (p.barcode||'').toLowerCase().indexOf(q) > -1;
-  });
-  if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-slate-500 py-10">' +
-      '<i class="fa-solid fa-box-open text-4xl mb-2 block opacity-30"></i>' +
-      'هیچ کاڵایەک نییە. کلیک لە "زیادکردنی کاڵا" بکە.' +
-    '</td></tr>';
-    return;
-  }
-  tbody.innerHTML = list.map(function(p){
-    var imgHtml = p.image
-      ? '<img src="' + p.image + '" class="w-12 h-12 rounded-xl object-cover border border-white/10">'
-      : '<div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-slate-600"><i class="fa-solid fa-image"></i></div>';
-    var qtyClass = p.qty > 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300';
-    return '<tr>' +
-      '<td>' + imgHtml + '</td>' +
-      '<td class="font-bold text-white">' + p.name + '</td>' +
-      '<td class="text-cyan-300 font-mono text-xs">' + (p.barcode||'—') + '</td>' +
-      '<td class="text-amber-300">' + fmt(p.buyPrice) + ' د.ع</td>' +
-      '<td class="text-emerald-300 font-bold">' + fmt(p.sellPrice) + ' د.ع</td>' +
-      '<td><span class="px-2.5 py-1 rounded-full text-xs font-bold ' + qtyClass + '">' + fmt(p.qty) + '</span></td>' +
-      '<td><div class="flex items-center gap-2">' +
-        '<button onclick="openProductModal(\'' + p.id + '\')" class="w-9 h-9 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 flex items-center justify-center transition-all" title="گۆڕانکاری"><i class="fa-solid fa-pen"></i></button>' +
-        '<button onclick="deleteProduct(\'' + p.id + '\')" class="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 flex items-center justify-center transition-all" title="سڕینەوە"><i class="fa-solid fa-trash"></i></button>' +
-      '</div></td>' +
-    '</tr>';
-  }).join('');
-}
+                // Re-trigger staggered animation for cards
+                renderAppGrid();
+                showToast('بەخێربێیت! بە سەرکەوتوویی چوویتە ژوورەوە.', 'success');
 
-function openProductModal(id) {
-  var existing = id ? products.find(function(p){ return p.id === id; }) : null;
-  var modal = document.createElement('div');
-  modal.id = 'productModal';
-  modal.className = 'fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md';
-  var ev = existing || {};
-  modal.innerHTML =
-    '<div class="glass-panel rounded-[2rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">' +
-      '<button onclick="document.getElementById(\'productModal\').remove()" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"><i class="fa-solid fa-xmark"></i></button>' +
-      '<h3 class="text-xl font-black text-white mb-5">' + (existing ? 'گۆڕانکاری کاڵا' : 'زیادکردنی کاڵای نوێ') + '</h3>' +
-      '<form onsubmit="saveProduct(event, \'' + (existing ? existing.id : '') + '\')" class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
-        '<div class="sm:col-span-2">' +
-          '<label class="text-xs text-slate-400 mb-1.5 block">ناوی کاڵا</label>' +
-          '<input id="pName" required value="' + (ev.name||'') + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">' +
-        '</div>' +
-        '<div>' +
-          '<label class="text-xs text-slate-400 mb-1.5 block">بارکۆد</label>' +
-          '<input id="pBarcode" value="' + (ev.barcode||'') + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60 font-mono">' +
-        '</div>' +
-        '<div>' +
-          '<label class="text-xs text-slate-400 mb-1.5 block">بڕی بەردەست</label>' +
-          '<input id="pQty" type="number" min="0" required value="' + (ev.qty||0) + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">' +
-        '</div>' +
-        '<div>' +
-          '<label class="text-xs text-slate-400 mb-1.5 block">نرخی کڕین (دینار)</label>' +
-          '<input id="pBuy" type="number" min="0" required value="' + (ev.buyPrice||0) + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">' +
-        '</div>' +
-        '<div>' +
-          '<label class="text-xs text-slate-400 mb-1.5 block">نرخی فرۆشن (دینار)</label>' +
-          '<input id="pSell" type="number" min="0" required value="' + (ev.sellPrice||0) + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">' +
-        '</div>' +
-        '<div class="sm:col-span-2">' +
-          '<label class="text-xs text-slate-400 mb-1.5 block">وێنەی کاڵا</label>' +
-          '<input type="file" accept="image/*" onchange="previewProductImage(event)" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-4 text-white outline-none text-sm">' +
-          '<div id="pImgPreview" class="mt-3">' + (ev.image ? '<img src="' + ev.image + '" class="w-24 h-24 rounded-xl object-cover border border-white/10">' : '') + '</div>' +
-          '<input type="hidden" id="pImage" value="' + (ev.image||'') + '">' +
-        '</div>' +
-        '<div class="sm:col-span-2 flex gap-3 pt-3">' +
-          '<button type="submit" class="flex-1 bg-gradient-to-l from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-fuchsia-500/30 transition-all active:scale-95"><i class="fa-solid fa-floppy-disk ml-2"></i> پاشەکەوتکردن</button>' +
-          '<button type="button" onclick="document.getElementById(\'productModal\').remove()" class="px-6 bg-white/10 hover:bg-white/20 text-white font-bold rounded-2xl">پاشگەزبوونەوە</button>' +
-        '</div>' +
-      '</form>' +
-    '</div>';
-  document.body.appendChild(modal);
-}
+                // Record login timestamp to Firebase
+                recordLoginToFirebase();
+            } else {
+                errorBox.classList.remove('hidden');
+                loginCard.classList.remove('shake');
+                void loginCard.offsetWidth;
+                loginCard.classList.add('shake');
+                input.select();
+            }
+        }
 
-function previewProductImage(e) {
-  var f = e.target.files[0];
-  if (!f) return;
-  var reader = new FileReader();
-  reader.onload = function(ev) {
-    document.getElementById('pImage').value = ev.target.result;
-    document.getElementById('pImgPreview').innerHTML = '<img src="' + ev.target.result + '" class="w-24 h-24 rounded-xl object-cover border border-white/10">';
-  };
-  reader.readAsDataURL(f);
-}
+        function lockSystem() {
+            const lockScreen = document.getElementById('lockScreen');
+            const mainApp = document.getElementById('mainApp');
+            const input = document.getElementById('passwordInput');
 
-function saveProduct(e, id) {
-  e.preventDefault();
-  var data = {
-    id: id || uid(),
-    name: document.getElementById('pName').value.trim(),
-    barcode: document.getElementById('pBarcode').value.trim(),
-    qty: Number(document.getElementById('pQty').value || 0),
-    buyPrice: Number(document.getElementById('pBuy').value || 0),
-    sellPrice: Number(document.getElementById('pSell').value || 0),
-    image: document.getElementById('pImage').value || ''
-  };
-  if (id) {
-    var idx = products.findIndex(function(p){ return p.id === id; });
-    if (idx > -1) products[idx] = data;
-  } else {
-    products.push(data);
-  }
-  saveAll();
-  document.getElementById('productModal').remove();
-  drawProductRows();
-  showToast(id ? 'کاڵا نوێکرایەوە' : 'کاڵا زیادکرا', 'success');
-}
+            input.value = '';
+            document.getElementById('loginError').classList.add('hidden');
+            goHome();
 
-function deleteProduct(id) {
-  if (!confirm('دڵنیایی؟ ئەم کاڵا دەسڕێتەوە.')) return;
-  products = products.filter(function(p){ return p.id !== id; });
-  saveAll();
-  drawProductRows();
-  showToast('کاڵا سڕایەوە', 'success');
-}
+            mainApp.classList.add('opacity-0', 'pointer-events-none');
+            lockScreen.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
+            setTimeout(() => input.focus(), 300);
+        }
 
-/* ============================================================
-   SALES MODULE
-   ============================================================ */
-var saleCategory = '';
-var saleSearch = '';
-function renderSales(c) {
-  c.innerHTML =
-    '<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">' +
-      '<div class="lg:col-span-2 glass-panel rounded-[2rem] p-5 sm:p-6">' +
-        '<div class="flex flex-wrap gap-3 mb-4">' +
-          '<div class="relative flex-1 min-w-[200px]">' +
-            '<i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"></i>' +
-            '<input id="saleSearchInput" placeholder="گەڕان لە کاڵاکان..." value="' + saleSearch + '" oninput="saleSearch=this.value; drawSaleProducts()" class="w-full bg-slate-950/60 border border-white/10 rounded-2xl py-3 pr-11 pl-4 text-white outline-none focus:border-emerald-500/60">' +
-          '</div>' +
-        '</div>' +
-        '<div id="saleProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[60vh] overflow-y-auto pl-1"></div>' +
-      '</div>' +
-      '<div class="glass-panel rounded-[2rem] p-5 sm:p-6 flex flex-col">' +
-        '<div class="flex items-center justify-between mb-4">' +
-          '<h3 class="text-lg font-black text-white"><i class="fa-solid fa-basket-shopping text-emerald-400 ml-2"></i> سەبەتە</h3>' +
-          '<button onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash-can"></i> پاککردنەوە</button>' +
-        '</div>' +
-        '<div id="cartItems" class="flex-1 overflow-y-auto space-y-2 min-h-[160px]"></div>' +
-        '<div class="border-t border-white/10 pt-4 mt-3 space-y-2 text-sm">' +
-          '<div class="flex justify-between text-slate-400"><span>کۆی گشتی</span><span id="cartTotal" class="text-emerald-300 font-black text-lg">0 د.ع</span></div>' +
-          '<button onclick="checkout()" class="w-full mt-2 bg-gradient-to-l from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-emerald-500/30 transition-all active:scale-95"><i class="fa-solid fa-print ml-2"></i> تەواوکردن و پرێنت</button>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  drawSaleProducts();
-  drawCart();
-}
+        function togglePasswordVisibility() {
+            const input = document.getElementById('passwordInput');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-regular fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-regular fa-eye';
+            }
+        }
 
-function drawSaleProducts() {
-  var grid = document.getElementById('saleProductsGrid');
-  if (!grid) return;
-  var q = saleSearch.trim().toLowerCase();
-  var list = products.filter(function(p){
-    if (q && (p.name||'').toLowerCase().indexOf(q) === -1 && (p.barcode||'').toLowerCase().indexOf(q) === -1) return false;
-    return true;
-  });
-  if (!list.length) {
-    grid.innerHTML = '<div class="col-span-full text-center text-slate-500 py-10"><i class="fa-solid fa-box-open text-3xl mb-2 block opacity-30"></i>هیچ کاڵایەک نەدۆزرایەوە</div>';
-    return;
-  }
-  grid.innerHTML = list.map(function(p){
-    var imgHtml = p.image
-      ? '<img src="' + p.image + '" class="w-full h-full object-cover">'
-      : '<i class="fa-solid fa-mobile-screen text-3xl text-slate-700"></i>';
-    return '<div onclick="addToCart(\'' + p.id + '\')" class="cursor-pointer bg-slate-900/60 hover:bg-slate-800/80 border border-white/8 hover:border-emerald-500/40 rounded-2xl p-3 transition-all active:scale-95">' +
-      '<div class="w-full h-24 rounded-xl bg-slate-950/60 flex items-center justify-center overflow-hidden mb-2">' + imgHtml + '</div>' +
-      '<div class="text-xs font-bold text-white truncate">' + p.name + '</div>' +
-      '<div class="flex justify-between items-center mt-1">' +
-        '<span class="text-emerald-300 text-xs font-black">' + fmt(p.sellPrice) + '</span>' +
-        '<span class="text-[10px] text-slate-500">' + fmt(p.qty) + ' بڕ</span>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-}
+        // -----------------------------------------
+        // Firebase Realtime Database Integration
+        // -----------------------------------------
+        function updateDbStatusUI(status) {
+            const lockDot = document.getElementById('lockDbDot');
+            const lockPing = document.getElementById('lockDbPing');
+            const lockText = document.getElementById('lockDbText');
 
-function addToCart(id) {
-  var p = products.find(function(x){ return x.id === id; });
-  if (!p) return;
-  if (p.qty <= 0) { showToast('بڕی ئەم کاڵا تەواو بووە', 'error'); return; }
-  var item = cart.find(function(i){ return i.id === id; });
-  if (item) {
-    if (item.qty >= p.qty) { showToast('بڕی پێویست بەردەست نییە', 'error'); return; }
-    item.qty++;
-  } else {
-    cart.push({ id: p.id, name: p.name, price: p.sellPrice, qty: 1, image: p.image });
-  }
-  drawCart();
-}
+            const headerDot = document.getElementById('headerDbDot');
+            const headerPing = document.getElementById('headerDbPing');
+            const headerText = document.getElementById('headerDbText');
 
-function drawCart() {
-  var box = document.getElementById('cartItems');
-  if (!box) return;
-  if (!cart.length) {
-    box.innerHTML = '<div class="text-center text-slate-500 text-xs py-10"><i class="fa-solid fa-cart-shopping text-2xl block mb-2 opacity-30"></i>سەبەتە بەتاڵە</div>';
-  } else {
-    box.innerHTML = cart.map(function(i){
-      var imgHtml = i.image
-        ? '<img src="' + i.image + '" class="w-full h-full object-cover">'
-        : '<i class="fa-solid fa-image text-slate-700"></i>';
-      return '<div class="flex items-center gap-3 bg-slate-900/60 rounded-xl p-2">' +
-        '<div class="w-11 h-11 rounded-lg bg-slate-950/60 flex items-center justify-center overflow-hidden flex-shrink-0">' + imgHtml + '</div>' +
-        '<div class="flex-1 min-w-0">' +
-          '<div class="text-xs font-bold text-white truncate">' + i.name + '</div>' +
-          '<div class="text-[10px] text-slate-400">' + fmt(i.price) + ' × ' + i.qty + ' = <span class="text-emerald-300 font-bold">' + fmt(i.price*i.qty) + '</span></div>' +
-        '</div>' +
-        '<div class="flex items-center gap-1">' +
-          '<button onclick="changeCartQty(\'' + i.id + '\', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs">−</button>' +
-          '<span class="text-white text-xs w-6 text-center font-bold">' + i.qty + '</span>' +
-          '<button onclick="changeCartQty(\'' + i.id + '\', 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs">+</button>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-  }
-  var total = cart.reduce(function(s,i){ return s + i.price * i.qty; }, 0);
-  var totalEl = document.getElementById('cartTotal');
-  if (totalEl) totalEl.textContent = fmt(total) + ' د.ع';
-}
+            if (status === 'connected') {
+                lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
+                lockPing.className = headerPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
+                lockText.textContent = headerText.textContent = 'پەیوەستە بە داتابەیس';
+                headerText.className = 'text-emerald-300 font-medium';
+            } else if (status === 'checking') {
+                lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
+                lockPing.className = headerPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
+                lockText.textContent = headerText.textContent = 'پشکنینی پەیوەندی...';
+                headerText.className = 'text-amber-300 font-medium';
+            } else {
+                lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500';
+                lockPing.className = headerPing.className = 'hidden';
+                lockText.textContent = headerText.textContent = 'پەیوەندی نییە';
+                headerText.className = 'text-rose-400 font-medium';
+            }
+        }
 
-function changeCartQty(id, delta) {
-  var item = cart.find(function(i){ return i.id === id; });
-  if (!item) return;
-  var p = products.find(function(x){ return x.id === id; });
-  item.qty += delta;
-  if (item.qty <= 0) { cart = cart.filter(function(i){ return i.id !== id; }); }
-  else if (p && item.qty > p.qty) { item.qty = p.qty; showToast('بڕی بەردەست ئەوەندەیە', 'error'); }
-  drawCart();
-}
-function clearCart() { cart = []; drawCart(); }
+        async function testFirebaseConnection(showNotice = false) {
+            updateDbStatusUI('checking');
+            try {
+                const response = await fetch(`${FIREBASE_DB_URL}/system_status.json`, {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                if (response.ok) {
+                    updateDbStatusUI('connected');
+                    if (showNotice) showToast('پەیوەندی بە داتابەیسی Firebase سەرکەوتووە!', 'success');
+                } else {
+                    throw new Error('HTTP error');
+                }
+            } catch (err) {
+                updateDbStatusUI('error');
+                if (showNotice) showToast('نەتوانرا پەیوەندی بە Firebase بکرێت.', 'error');
+            }
+        }
 
-function checkout() {
-  if (!cart.length) { showToast('سەبەتە بەتاڵە', 'error'); return; }
-  var total = cart.reduce(function(s,i){ return s + i.price * i.qty; }, 0);
-  var sale = {
-    id: uid(),
-    date: new Date().toISOString(),
-    items: JSON.parse(JSON.stringify(cart)),
-    total: total,
-    shopName: shopName
-  };
-  cart.forEach(function(i){
-    var p = products.find(function(x){ return x.id === i.id; });
-    if (p) p.qty -= i.qty;
-  });
-  sales.push(sale);
-  saveAll();
-  printReceipt(sale);
-  clearCart();
-  drawSaleProducts();
-  showToast('فرۆشتن تەواو بوو و وەسڵ چاپکرا', 'success');
-}
+        async function recordLoginToFirebase() {
+            try {
+                await fetch(`${FIREBASE_DB_URL}/system_status.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        last_login: new Date().toISOString(),
+                        status: 'online',
+                        app_name: 'Mobile Cover Shop System'
+                    })
+                });
+                updateDbStatusUI('connected');
+            } catch (err) {
+                updateDbStatusUI('error');
+            }
+        }
 
-/* ============================================================
-   RECEIPT PRINT
-   ============================================================ */
-function printReceipt(sale) {
-  var rp = document.getElementById('receiptPrint');
-  var now = new Date(sale.date);
-  var dateStr = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
-  var rows = sale.items.map(function(i){
-    return '<tr>' +
-      '<td style="padding:6px 4px;border-bottom:1px dashed #ccc;">' + i.name + '</td>' +
-      '<td style="padding:6px 4px;border-bottom:1px dashed #ccc;text-align:center;">' + i.qty + '</td>' +
-      '<td style="padding:6px 4px;border-bottom:1px dashed #ccc;text-align:center;">' + fmt(i.price) + '</td>' +
-      '<td style="padding:6px 4px;border-bottom:1px dashed #ccc;text-align:center;">' + fmt(i.price*i.qty) + '</td>' +
-    '</tr>';
-  }).join('');
+        async function syncStatusToFirebase() {
+            updateDbStatusUI('checking');
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/system_status.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        last_sync: new Date().toISOString(),
+                        status: 'synced'
+                    })
+                });
+                if (res.ok) {
+                    updateDbStatusUI('connected');
+                    showToast('دۆخی سیستەم بە سەرکەوتوویی لەگەڵ Firebase هاوکات کرا!', 'success');
+                } else {
+                    throw new Error('Sync failed');
+                }
+            } catch (err) {
+                updateDbStatusUI('error');
+                showToast('هەڵە لە هاوکاتکردن لەگەڵ Firebase.', 'error');
+            }
+        }
 
-  rp.innerHTML =
-    '<div style="max-width:420px;margin:0 auto;font-family:\'Vazirmatn\',sans-serif;direction:rtl;">' +
-      '<div style="text-align:center;padding-bottom:12px;border-bottom:2px solid #111;">' +
-        '<div style="font-size:36px;line-height:1;">&#128241;</div>' +
-        '<h1 style="font-size:22px;font-weight:900;margin:6px 0 2px;">' + sale.shopName + '</h1>' +
-        '<p style="font-size:11px;color:#555;margin:0;">وەسڵی فرۆشتن</p>' +
-      '</div>' +
-      '<div style="display:flex;justify-content:space-between;font-size:12px;margin:12px 0;color:#333;">' +
-        '<span>ژمارەی وەسڵ: ' + sale.id.slice(0,6).toUpperCase() + '</span>' +
-        '<span>' + dateStr + '</span>' +
-      '</div>' +
-      '<table style="width:100%;border-collapse:collapse;font-size:12px;">' +
-        '<thead><tr style="background:#111;color:#fff;">' +
-          '<th style="padding:8px 4px;text-align:right;">کاڵا</th>' +
-          '<th style="padding:8px 4px;text-align:center;">بڕ</th>' +
-          '<th style="padding:8px 4px;text-align:center;">نرخی یەک</th>' +
-          '<th style="padding:8px 4px;text-align:center;">کۆی گشتی</th>' +
-        '</tr></thead>' +
-        '<tbody>' + rows + '</tbody>' +
-      '</table>' +
-      '<div style="margin-top:14px;padding:12px;background:#111;color:#fff;border-radius:12px;display:flex;justify-content:space-between;font-size:16px;font-weight:900;">' +
-        '<span>کۆی گشتی</span>' +
-        '<span>' + fmt(sale.total) + ' د.ع</span>' +
-      '</div>' +
-      '<p style="text-align:center;font-size:11px;color:#666;margin-top:18px;">سوپاس بۆ سەردانەکەت — ' + sale.shopName + '</p>' +
-    '</div>';
+        // -----------------------------------------
+        // Live Clock & Date
+        // -----------------------------------------
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const dateStr = now.toLocaleDateString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit' });
+            
+            document.getElementById('liveClock').textContent = timeStr;
+            document.getElementById('liveDate').textContent = dateStr;
+        }
 
-  rp.style.display = 'block';
-  setTimeout(function(){
-    window.print();
-    setTimeout(function(){ rp.style.display = 'none'; }, 500);
-  }, 100);
-}
+        // -----------------------------------------
+        // Toast Notification Helper
+        // -----------------------------------------
+        let toastTimer;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
 
-/* ============================================================
-   PURCHASES MODULE
-   ============================================================ */
-function renderPurchases(c) {
-  var rows = purchases.length ? purchases.map(function(p){
-    return '<tr>' +
-      '<td class="font-bold text-white">' + p.name + '</td>' +
-      '<td>' + fmt(p.qty) + '</td>' +
-      '<td class="text-amber-300 font-bold">' + fmt(p.cost) + ' د.ع</td>' +
-      '<td class="text-slate-400 text-xs">' + new Date(p.date).toLocaleDateString('en-GB') + '</td>' +
-      '<td><button onclick="deletePurchase(\'' + p.id + '\')" class="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 flex items-center justify-center"><i class="fa-solid fa-trash"></i></button></td>' +
-    '</tr>';
-  }).join('') : '<tr><td colspan="5" class="text-center text-slate-500 py-8">هیچ کڕینێک نییە</td></tr>';
+            toastMsg.textContent = message;
+            if (type === 'success') {
+                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+            } else {
+                toastIcon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-lg';
+            }
 
-  c.innerHTML =
-    '<div class="glass-panel rounded-[2rem] p-6 sm:p-8">' +
-      '<div class="flex items-center gap-3 mb-5">' +
-        '<div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white"><i class="fa-solid fa-bag-shopping"></i></div>' +
-        '<h3 class="text-xl font-black text-white">تۆماری کڕین</h3>' +
-      '</div>' +
-      '<form onsubmit="savePurchase(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6">' +
-        '<input id="purName" required placeholder="ناوی کاڵا" class="bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-blue-500/60">' +
-        '<input id="purQty" type="number" min="1" required placeholder="بڕ" class="bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-blue-500/60">' +
-        '<input id="purCost" type="number" min="0" required placeholder="کۆی تێچوو (د.ع)" class="bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-blue-500/60">' +
-        '<button type="submit" class="bg-gradient-to-l from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-black rounded-xl py-3 shadow-lg shadow-blue-500/30 transition-all active:scale-95"><i class="fa-solid fa-plus ml-2"></i> زیادکردن</button>' +
-      '</form>' +
-      '<div class="overflow-x-auto rounded-2xl border border-white/5">' +
-        '<table class="data-table">' +
-          '<thead><tr><th>کاڵا</th><th>بڕ</th><th>کۆی تێچوو</th><th>بەروار</th><th>کردار</th></tr></thead>' +
-          '<tbody>' + rows + '</tbody>' +
-        '</table>' +
-      '</div>' +
-    '</div>';
-}
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
 
-function savePurchase(e) {
-  e.preventDefault();
-  purchases.push({
-    id: uid(),
-    name: document.getElementById('purName').value.trim(),
-    qty: Number(document.getElementById('purQty').value),
-    cost: Number(document.getElementById('purCost').value),
-    date: new Date().toISOString()
-  });
-  saveAll();
-  renderPurchases(document.getElementById('sectionContent'));
-  showToast('کڕین تۆمارکرا', 'success');
-}
-function deletePurchase(id) {
-  purchases = purchases.filter(function(p){ return p.id !== id; });
-  saveAll();
-  renderPurchases(document.getElementById('sectionContent'));
-  showToast('سڕایەوە', 'success');
-}
-
-/* ============================================================
-   DASHBOARD MODULE
-   ============================================================ */
-function renderDashboard(c) {
-  var today = new Date().toDateString();
-  var todaySales = sales.filter(function(s){ return new Date(s.date).toDateString() === today; });
-  var totalSales = sales.reduce(function(s,x){ return s + x.total; }, 0);
-  var todaySalesTotal = todaySales.reduce(function(s,x){ return s + x.total; }, 0);
-  var totalPurchases = purchases.reduce(function(s,x){ return s + x.cost; }, 0);
-  var todayPurchases = purchases.filter(function(p){ return new Date(p.date).toDateString() === today; }).reduce(function(s,x){ return s + x.cost; }, 0);
-  var damagedCost = 0;
-  var cashSpent = 0;
-  var profit = cashSpent + totalPurchases + damagedCost - totalSales;
-  var todayProfit = 0 + todayPurchases + 0 - todaySalesTotal;
-
-  var cards = [
-    { t:'کۆی گشتی فرۆشتن', v:fmt(totalSales)+' د.ع', i:'fa-solid fa-sack-dollar', g:'from-emerald-500 to-teal-400', s:'rgba(16,185,129,.42)' },
-    { t:'فرۆشتنی ئەمڕۆ', v:fmt(todaySalesTotal)+' د.ع', i:'fa-solid fa-calendar-day', g:'from-cyan-500 to-blue-500', s:'rgba(6,182,212,.42)' },
-    { t:'کۆی کڕینی نەقدی', v:fmt(totalPurchases)+' د.ع', i:'fa-solid fa-money-bill-wave', g:'from-amber-500 to-orange-500', s:'rgba(245,158,11,.42)' },
-    { t:'کڕینی ئەمڕۆ', v:fmt(todayPurchases)+' د.ع', i:'fa-solid fa-cart-plus', g:'from-sky-500 to-blue-600', s:'rgba(59,130,246,.42)' },
-    { t:'قازانجی گشتی', v:fmt(profit)+' د.ع', i:'fa-solid fa-chart-line', g:'from-pink-500 to-rose-500', s:'rgba(236,72,153,.42)' },
-    { t:'قازانجی ئەمڕۆ', v:fmt(todayProfit)+' د.ع', i:'fa-solid fa-arrow-trend-up', g:'from-purple-500 to-indigo-600', s:'rgba(139,92,246,.42)' }
-  ];
-
-  var cardsHtml = cards.map(function(k){
-    return '<div class="glass-panel rounded-[1.75rem] p-6 relative overflow-hidden group hover:scale-[1.02] transition-transform">' +
-      '<div class="absolute -top-8 -left-8 w-32 h-32 rounded-full bg-gradient-to-br ' + k.g + ' opacity-15 blur-2xl"></div>' +
-      '<div class="relative flex items-start justify-between">' +
-        '<div>' +
-          '<p class="text-xs text-slate-400 mb-1.5">' + k.t + '</p>' +
-          '<p class="text-2xl font-black text-white">' + k.v + '</p>' +
-        '</div>' +
-        '<div class="w-12 h-12 rounded-2xl bg-gradient-to-br ' + k.g + ' flex items-center justify-center text-white text-xl shadow-lg" style="box-shadow:0 10px 25px -5px ' + k.s + '"><i class="' + k.i + '"></i></div>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-
-  var salesHtml = sales.length ? '<div class="overflow-x-auto"><table class="data-table"><thead><tr><th>ژمارە</th><th>بەروار</th><th>ژمارەی کاڵا</th><th>کۆی گشتی</th></tr></thead><tbody>' +
-    sales.slice().reverse().slice(0,10).map(function(s){
-      return '<tr>' +
-        '<td class="font-mono text-xs text-cyan-300">#' + s.id.slice(0,6).toUpperCase() + '</td>' +
-        '<td class="text-xs text-slate-400">' + new Date(s.date).toLocaleString('en-GB') + '</td>' +
-        '<td>' + s.items.reduce(function(a,i){ return a+i.qty; }, 0) + '</td>' +
-        '<td class="text-emerald-300 font-bold">' + fmt(s.total) + ' د.ع</td>' +
-      '</tr>';
-    }).join('') + '</tbody></table></div>' : '<p class="text-center text-slate-500 py-6 text-sm">هیچ فرۆشتنێک نییە</p>';
-
-  c.innerHTML =
-    '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">' + cardsHtml + '</div>' +
-    '<div class="mt-6 glass-panel rounded-2xl p-5 border border-cyan-500/15">' +
-      '<div class="flex items-center gap-2 mb-2 text-cyan-300 font-bold text-sm"><i class="fa-solid fa-calculator"></i> فۆرمولای قازانج</div>' +
-      '<p class="text-xs text-slate-400 leading-relaxed"><span class="text-amber-300">قازانج</span> = <span class="text-slate-300">کۆی پارەی سەرف کراو</span> + <span class="text-slate-300">کۆی کڕینی نەقدی</span> + <span class="text-slate-300">کۆی کاڵای تێکچوو</span> − <span class="text-emerald-300">کۆی فرۆشتن</span></p>' +
-    '</div>' +
-    '<div class="mt-6 glass-panel rounded-[1.75rem] p-6">' +
-      '<h3 class="text-lg font-black text-white mb-4"><i class="fa-solid fa-receipt text-emerald-400 ml-2"></i> دوایین فرۆشتنەکان</h3>' +
-      salesHtml +
-    '</div>';
-}
-
-/* ============================================================
-   PLACEHOLDER SECTIONS
-   ============================================================ */
-function renderContacts(c) {
-  c.innerHTML = '<div class="glass-panel rounded-[2rem] p-10 text-center"><i class="fa-solid fa-users text-5xl text-violet-400/40 mb-4 block"></i><h3 class="text-xl font-black text-white mb-2">شەریکەکان و کەسەکان</h3><p class="text-slate-400 text-sm">ئەم بەشە لە وەشانی داهاتوودا تەواو دەکرێت.</p></div>';
-}
-function renderReturns(c) {
-  c.innerHTML = '<div class="glass-panel rounded-[2rem] p-10 text-center"><i class="fa-solid fa-rotate-left text-5xl text-amber-400/40 mb-4 block"></i><h3 class="text-xl font-black text-white mb-2">کاڵای گەڕاوە</h3><p class="text-slate-400 text-sm">ئەم بەشە لە وەشانی داهاتوودا تەواو دەکرێت.</p></div>';
-}
-function renderBarcode(c) {
-  c.innerHTML = '<div class="glass-panel rounded-[2rem] p-10 text-center"><i class="fa-solid fa-barcode text-5xl text-cyan-400/40 mb-4 block"></i><h3 class="text-xl font-black text-white mb-2">دروستکردنی بارکۆد</h3><p class="text-slate-400 text-sm">ئەم بەشە لە وەشانی داهاتوودا تەواو دەکرێت.</p></div>';
-}
-function renderSettings(c) {
-  c.innerHTML =
-    '<div class="glass-panel rounded-[2rem] p-6 sm:p-8 max-w-2xl mx-auto">' +
-      '<h3 class="text-xl font-black text-white mb-5"><i class="fa-solid fa-gear text-slate-400 ml-2"></i> ڕێکخستنی گشتی</h3>' +
-      '<label class="text-xs text-slate-400 mb-1.5 block">ناوی دوکان</label>' +
-      '<input id="setShopName" value="' + shopName + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60 mb-4">' +
-      '<button onclick="saveShopName()" class="bg-gradient-to-l from-slate-600 to-slate-500 hover:from-slate-500 hover:to-slate-400 text-white font-black px-6 py-3 rounded-2xl transition-all active:scale-95"><i class="fa-solid fa-floppy-disk ml-2"></i> پاشەکەوتکردن</button>' +
-    '</div>';
-}
-function saveShopName() {
-  var v = document.getElementById('setShopName').value.trim();
-  shopName = v || 'دوکانی بەرگە مۆبایل';
-  saveAll();
-  showToast('ڕێکخستن پاشەکەوتکرا', 'success');
-}
-function renderBackup(c) {
-  c.innerHTML =
-    '<div class="glass-panel rounded-[2rem] p-6 sm:p-8 max-w-2xl mx-auto text-center">' +
-      '<i class="fa-solid fa-cloud-arrow-up text-5xl text-teal-400/40 mb-4 block"></i>' +
-      '<h3 class="text-xl font-black text-white mb-2">باکەپ و گەڕاندنەوە</h3>' +
-      '<p class="text-slate-400 text-sm mb-6">داتاکان لە localStorage هەڵدەگیرێن.</p>' +
-      '<div class="flex flex-wrap gap-3 justify-center">' +
-        '<button onclick="exportBackup()" class="bg-gradient-to-l from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-black px-6 py-3 rounded-2xl transition-all active:scale-95"><i class="fa-solid fa-download ml-2"></i> هەناردەکردن</button>' +
-        '<label class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-2xl cursor-pointer transition-all"><i class="fa-solid fa-upload ml-2"></i> هاوردەکردن<input type="file" accept=".json" class="hidden" onchange="importBackup(event)"></label>' +
-      '</div>' +
-    '</div>';
-}
-function exportBackup() {
-  var data = { products: products, sales: sales, purchases: purchases, shopName: shopName };
-  var blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'backup-' + Date.now() + '.json';
-  a.click();
-  showToast('باکەپ هەناردە کرا', 'success');
-}
-function importBackup(e) {
-  var f = e.target.files[0];
-  if (!f) return;
-  var reader = new FileReader();
-  reader.onload = function(ev) {
-    try {
-      var d = JSON.parse(ev.target.result);
-      if (d.products) products = d.products;
-      if (d.sales) sales = d.sales;
-      if (d.purchases) purchases = d.purchases;
-      if (d.shopName) shopName = d.shopName;
-      saveAll();
-      showToast('باکەپ هاوردە کرا', 'success');
-      renderBackup(document.getElementById('sectionContent'));
-    } catch(err) { showToast('فایلی هەڵە', 'error'); }
-  };
-  reader.readAsText(f);
-}
-
-/* ============================================================
-   AUTH
-   ============================================================ */
-function handleLogin(e) {
-  e.preventDefault();
-  var input = document.getElementById('passwordInput');
-  var errorBox = document.getElementById('loginError');
-  var loginCard = document.getElementById('loginCard');
-  if (input.value === SYSTEM_PASSWORD) {
-    errorBox.classList.add('hidden');
-    var lockScreen = document.getElementById('lockScreen');
-    lockScreen.classList.add('opacity-0','pointer-events-none');
-    var mainApp = document.getElementById('mainApp');
-    mainApp.classList.remove('opacity-0','pointer-events-none');
-    renderAppGrid();
-    showToast('بەخێربێیت! بە سەرکەوتوویی چوویتە ژوورەوە.', 'success');
-    recordLoginToFirebase();
-  } else {
-    errorBox.classList.remove('hidden');
-    loginCard.classList.remove('shake');
-    void loginCard.offsetWidth;
-    loginCard.classList.add('shake');
-    input.select();
-  }
-}
-function lockSystem() {
-  var lockScreen = document.getElementById('lockScreen');
-  var mainApp = document.getElementById('mainApp');
-  document.getElementById('passwordInput').value = '';
-  document.getElementById('loginError').classList.add('hidden');
-  goHome();
-  mainApp.classList.add('opacity-0','pointer-events-none');
-  lockScreen.classList.remove('opacity-0','pointer-events-none');
-  setTimeout(function(){ document.getElementById('passwordInput').focus(); }, 300);
-}
-function togglePasswordVisibility() {
-  var input = document.getElementById('passwordInput');
-  var icon = document.getElementById('eyeIcon');
-  if (input.type === 'password') { input.type = 'text'; icon.className = 'fa-regular fa-eye-slash'; }
-  else { input.type = 'password'; icon.className = 'fa-regular fa-eye'; }
-}
-
-/* ============================================================
-   FIREBASE
-   ============================================================ */
-function updateDbStatusUI(status) {
-  var lockDot = document.getElementById('lockDbDot');
-  var lockPing = document.getElementById('lockDbPing');
-  var lockText = document.getElementById('lockDbText');
-  var headerDot = document.getElementById('headerDbDot');
-  var headerPing = document.getElementById('headerDbPing');
-  var headerText = document.getElementById('headerDbText');
-
-  if (status === 'connected') {
-    lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
-    lockPing.className = headerPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
-    lockText.textContent = headerText.textContent = 'پەیوەستە بە داتابەیس';
-    headerText.className = 'text-emerald-300 font-medium';
-  } else if (status === 'checking') {
-    lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
-    lockPing.className = headerPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
-    lockText.textContent = headerText.textContent = 'پشکنینی پەیوەندی...';
-    headerText.className = 'text-amber-300 font-medium';
-  } else {
-    lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500';
-    lockPing.className = headerPing.className = 'hidden';
-    lockText.textContent = headerText.textContent = 'پەیوەندی نییە';
-    headerText.className = 'text-rose-400 font-medium';
-  }
-}
-function testFirebaseConnection(showNotice) {
-  updateDbStatusUI('checking');
-  fetch(FIREBASE_DB_URL + '/system_status.json')
-    .then(function(response){
-      if (response.ok) {
-        updateDbStatusUI('connected');
-        if (showNotice) showToast('پەیوەندی بە Firebase سەرکەوتووە!', 'success');
-      } else { throw new Error(); }
-    })
-    .catch(function(){
-      updateDbStatusUI('error');
-      if (showNotice) showToast('نەتوانرا پەیوەندی بە Firebase بکرێت.', 'error');
-    });
-}
-function recordLoginToFirebase() {
-  fetch(FIREBASE_DB_URL + '/system_status.json', {
-    method: 'PATCH',
-    headers: { 'Content-Type':'application/json' },
-    body: JSON.stringify({ last_login: new Date().toISOString(), status:'online', app_name:'Mobile Cover Shop System' })
-  }).then(function(){ updateDbStatusUI('connected'); })
-    .catch(function(){ updateDbStatusUI('error'); });
-}
-
-/* ============================================================
-   CLOCK + TOAST + INIT
-   ============================================================ */
-function updateClock() {
-  var now = new Date();
-  var c = document.getElementById('liveClock');
-  var d = document.getElementById('liveDate');
-  if (c) c.textContent = now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  if (d) d.textContent = now.toLocaleDateString('en-GB',{year:'numeric',month:'2-digit',day:'2-digit'});
-}
-var toastTimer;
-function showToast(message, type) {
-  type = type || 'success';
-  var toast = document.getElementById('toast');
-  var toastMsg = document.getElementById('toastMessage');
-  var toastIcon = document.getElementById('toastIcon');
-  if (!toast) return;
-  toastMsg.textContent = message;
-  toastIcon.className = type === 'success'
-    ? 'fa-solid fa-circle-check text-emerald-400 text-lg'
-    : 'fa-solid fa-circle-exclamation text-rose-400 text-lg';
-  toast.classList.remove('opacity-0','translate-y-4');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ toast.classList.add('opacity-0','translate-y-4'); }, 3000);
-}
-
-window.addEventListener('DOMContentLoaded', function() {
-  updateClock();
-  setInterval(updateClock, 1000);
-  testFirebaseConnection(false);
-  document.getElementById('passwordInput').focus();
-});
-</script>
+        // -----------------------------------------
+        // Initialization on Load
+        // -----------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            updateClock();
+            setInterval(updateClock, 1000);
+            testFirebaseConnection(false);
+            document.getElementById('passwordInput').focus();
+        });
+    </script>
 </body>
 </html>

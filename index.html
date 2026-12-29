@@ -149,9 +149,7 @@
             background-size: 200% 100%; animation: shimmerBar 2.2s infinite linear;
         }
 
-        /* =========================================
-           LOGIN – سووک و بێ گلیچ
-           ========================================= */
+        /* LOGIN – سووک */
         .login-screen {
             position: fixed; inset: 0; z-index: 50;
             display: flex; align-items: center; justify-content: center;
@@ -159,7 +157,6 @@
             transform: translateZ(0);
         }
 
-        /* Circuit background – سادەتر، بێ ئەنیمەیشنی گران */
         .login-circuit {
             position: absolute; inset: 0;
             background-image: 
@@ -170,7 +167,6 @@
             pointer-events: none;
         }
 
-        /* Scanline – سووکتر */
         .login-scanline {
             position: absolute; top: 0; left: 0;
             width: 100%; height: 2px;
@@ -188,7 +184,6 @@
             100% { transform: translateY(100vh); opacity: 0; }
         }
 
-        /* Floor – سادەتر */
         .login-floor {
             position: absolute; bottom: 0; left: 0;
             width: 100%; height: 35%;
@@ -203,7 +198,6 @@
             opacity: 0.6;
         }
 
-        /* Data dots – کەمتر و سووکتر */
         .login-dot {
             position: absolute; width: 3px; height: 3px;
             background: #06b6d4; border-radius: 50%;
@@ -253,7 +247,6 @@
             pointer-events: none;
         }
 
-        /* Data bar – بێ ئەنیمەیشن بۆ کارایی باشتر */
         .login-databar {
             position: absolute; top: 0; left: 0; right: 0; height: 3px;
             background: linear-gradient(90deg, transparent 0%, #06b6d4 25%, #22d3ee 50%, #06b6d4 75%, transparent 100%);
@@ -419,10 +412,125 @@
             75%, 100% { transform: scale(2); opacity: 0; }
         }
 
-        /* Disable heavy animations on low-end devices */
         @media (max-width: 640px) {
             .login-dot { display: none; }
             .login-floor { display: none; }
+        }
+
+        /* =========================================
+           WAREHOUSE ITEMS UI
+           ========================================= */
+        .wh-input {
+            width: 100%;
+            background: rgba(2, 6, 14, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0.7rem 1rem;
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        .wh-input:focus {
+            border-color: rgba(59, 130, 246, 0.8);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+        }
+        .wh-input::placeholder { color: #475569; }
+
+        .wh-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border: none; border-radius: 12px;
+            padding: 0.7rem 1.25rem;
+            font-size: 0.85rem; font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.25s, background 0.25s;
+            white-space: nowrap;
+        }
+        .wh-btn:active { transform: scale(0.97); }
+
+        .wh-btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            color: #fff;
+            box-shadow: 0 8px 22px -6px rgba(59, 130, 246, 0.6);
+        }
+        .wh-btn-primary:hover { box-shadow: 0 12px 28px -6px rgba(99, 102, 241, 0.7); }
+
+        .wh-btn-danger {
+            background: rgba(244, 63, 94, 0.15);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            color: #fda4af;
+        }
+        .wh-btn-danger:hover { background: rgba(244, 63, 94, 0.25); }
+
+        .wh-btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+        }
+        .wh-btn-ghost:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+        .wh-btn-sm {
+            padding: 0.45rem 0.75rem;
+            font-size: 0.75rem;
+            border-radius: 9px;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 56px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .item-row:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(59, 130, 246, 0.35);
+        }
+
+        .item-thumb {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #0b1220;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .item-thumb-placeholder {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex; align-items: center; justify-content: center;
+            color: #475569; font-size: 20px;
+        }
+
+        .low-stock-pill {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            font-size: 0.65rem; font-weight: 700;
+            padding: 2px 8px; border-radius: 99px;
+        }
+
+        .modal-backdrop {
+            position: fixed; inset: 0; z-index: 80;
+            background: rgba(2, 4, 10, 0.8);
+            backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center;
+            padding: 1rem;
+        }
+        .modal-box {
+            width: 100%; max-width: 480px;
+            background: linear-gradient(180deg, #0c1322 0%, #060a14 100%);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 22px;
+            padding: 1.75rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+            max-height: 90vh; overflow-y: auto;
         }
     </style>
 </head>
@@ -680,6 +788,74 @@
             </div>
         </section>
 
+        <!-- WAREHOUSE ITEMS VIEW (NEW – لیستی کاڵاکان) -->
+        <section id="warehouseItemsView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-2xl shadow-lg" style="box-shadow: 0 10px 25px -5px rgba(59,130,246,0.45);">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">کاڵاکان</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">لیست و بەڕێوەبردنی کاڵاکان</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="openWarehouseTab()"
+                        class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold transition-all active:scale-95">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>گەڕانەوە</span>
+                    </button>
+                    <button onclick="openAddItemModal()"
+                        class="wh-btn wh-btn-primary">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>زیادکردنی کاڵا</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Low stock alert -->
+            <div id="lowStockBanner" class="hidden glass-panel rounded-2xl p-4 mb-5 border border-rose-500/30 bg-rose-500/5">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-300">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-rose-200">کاڵاکانی کەمبووە</h4>
+                            <p class="text-xs text-rose-300/70">ئەم کاڵایانە کەمتر لە 10 دانەن</p>
+                        </div>
+                    </div>
+                    <span id="lowStockCount" class="text-xs font-bold text-rose-300 bg-rose-500/20 px-3 py-1 rounded-full"></span>
+                </div>
+                <div id="lowStockList" class="mt-3 space-y-2"></div>
+            </div>
+
+            <!-- Search bar -->
+            <div class="glass-panel rounded-2xl p-4 mb-5">
+                <div class="relative">
+                    <span class="absolute inset-y-0 right-3 flex items-center text-slate-500 pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="itemSearchInput" placeholder="گەڕان بەدوای کاڵا (ناو، بارکۆد)..."
+                        class="wh-input pr-10" oninput="renderItemsList()">
+                </div>
+            </div>
+
+            <!-- Items list -->
+            <div class="glass-panel rounded-[2rem] p-4 sm:p-6 flex-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list text-blue-400"></i>
+                        لیستی کاڵاکان
+                    </h3>
+                    <span id="itemsCountLabel" class="text-xs text-slate-400"></span>
+                </div>
+                <div id="itemsListContainer" class="space-y-3"></div>
+            </div>
+        </section>
+
         <!-- SECTION VIEW -->
         <section id="sectionView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -752,6 +928,61 @@
         </div>
     </div>
 
+    <!-- ITEM MODAL -->
+    <div id="itemModal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="flex items-center justify-between mb-5">
+                <h3 id="modalTitle" class="text-lg font-extrabold text-white">زیادکردنی کاڵا</h3>
+                <button onclick="closeItemModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="itemForm" onsubmit="saveItem(event)" class="space-y-4">
+                <input type="hidden" id="itemEditId">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">ناوی کاڵا *</label>
+                    <input type="text" id="itemName" required class="wh-input" placeholder="بۆ نموونە: بەرگی iPhone 15">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">لینکی وێنە</label>
+                    <input type="url" id="itemImage" class="wh-input" placeholder="https://example.com/image.jpg" oninput="previewItemImage()">
+                    <div id="itemImagePreview" class="mt-2 hidden">
+                        <img id="itemImagePreviewImg" class="w-20 h-20 rounded-xl object-cover border border-white/10" alt="">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">نرخ *</label>
+                        <input type="number" id="itemPrice" required min="0" step="0.01" class="wh-input" placeholder="0.00">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">بڕ *</label>
+                        <input type="number" id="itemQty" required min="0" class="wh-input" placeholder="0">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">بارکۆد (ئارەزوومەندانە)</label>
+                    <input type="text" id="itemBarcode" class="wh-input" placeholder="بارکۆد">
+                </div>
+
+                <div class="flex items-center gap-3 pt-2">
+                    <button type="submit" class="wh-btn wh-btn-primary flex-1">
+                        <i class="fa-solid fa-check"></i>
+                        <span>پاشەکەوتکردن</span>
+                    </button>
+                    <button type="button" onclick="closeItemModal()" class="wh-btn wh-btn-ghost">
+                        پاشگەزبوونەوە
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         const SYSTEM_PASSWORD = "farzad1234";
         const FIREBASE_DB_URL = "https://systam-mobil-default-rtdb.firebaseio.com";
@@ -794,6 +1025,28 @@
             { id: 'contacts-report', title: 'راپۆرتی شەریکەکان و کەسەکان', subtitle: 'ئامار و ڕاپۆرتی شەریکەکان', icon: 'fa-solid fa-chart-line', gradient: 'from-pink-500 to-rose-600', glowColor: '#ec4899', glowShadow: 'rgba(236, 72, 153, 0.42)' }
         ];
 
+        // =========================================
+        // ITEMS DATA (localStorage)
+        // =========================================
+        const ITEMS_STORAGE_KEY = 'mobile_shop_items_v1';
+        let items = [];
+
+        function loadItems() {
+            try {
+                const raw = localStorage.getItem(ITEMS_STORAGE_KEY);
+                items = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(items)) items = [];
+            } catch (e) { items = []; }
+        }
+
+        function saveItems() {
+            try {
+                localStorage.setItem(ITEMS_STORAGE_KEY, JSON.stringify(items));
+            } catch (e) {
+                showToast('هەڵە لە پاشەکەوتکردنی داتا', 'error');
+            }
+        }
+
         function renderAppGrid() {
             const grid = document.getElementById('appGrid');
             grid.innerHTML = '';
@@ -828,7 +1081,10 @@
                 const card = document.createElement('div');
                 card.className = 'app-card stagger-in p-6 sm:p-8 flex flex-col items-center justify-center text-center group';
                 card.style.cssText = `animation-delay: ${delay}s; --glow-color: ${mod.glowColor}; --glow-shadow: ${mod.glowShadow};`;
-                card.onclick = () => openSection(mod);
+                card.onclick = () => {
+                    if (mod.id === 'warehouse-items') openWarehouseItemsView();
+                    else openSection(mod);
+                };
                 card.innerHTML = `
                     <div class="icon-box w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4" style="box-shadow: 0 12px 28px -6px ${mod.glowShadow};">
                         <i class="${mod.icon}"></i>
@@ -841,7 +1097,7 @@
         }
 
         function showView(viewId) {
-            ['homeView', 'warehouseView', 'salesView', 'purchasesView', 'contactsView', 'sectionView'].forEach(id => {
+            ['homeView', 'warehouseView', 'salesView', 'purchasesView', 'contactsView', 'warehouseItemsView', 'sectionView'].forEach(id => {
                 document.getElementById(id).classList.add('view-hidden');
             });
             const view = document.getElementById(viewId);
@@ -890,6 +1146,204 @@
             showView('sectionView');
         }
 
+        // =========================================
+        // WAREHOUSE ITEMS VIEW
+        // =========================================
+        function openWarehouseItemsView() {
+            renderItemsList();
+            renderLowStock();
+            showView('warehouseItemsView');
+        }
+
+        function renderLowStock() {
+            const banner = document.getElementById('lowStockBanner');
+            const listEl = document.getElementById('lowStockList');
+            const countEl = document.getElementById('lowStockCount');
+
+            const low = items.filter(it => Number(it.qty) < 10).sort((a,b) => Number(a.qty) - Number(b.qty));
+
+            if (low.length === 0) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            banner.classList.remove('hidden');
+            countEl.textContent = `${low.length} کاڵا`;
+
+            listEl.innerHTML = low.map(it => `
+                <div class="flex items-center justify-between gap-2 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-solid fa-box text-rose-300"></i>
+                        <span class="text-sm text-rose-100 truncate">${escapeHtml(it.name)}</span>
+                    </div>
+                    <span class="text-xs font-bold text-rose-300 whitespace-nowrap">${Number(it.qty)} دانە</span>
+                </div>
+            `).join('');
+        }
+
+        function renderItemsList() {
+            const container = document.getElementById('itemsListContainer');
+            const countLabel = document.getElementById('itemsCountLabel');
+            const search = (document.getElementById('itemSearchInput')?.value || '').trim().toLowerCase();
+
+            let filtered = items;
+            if (search) {
+                filtered = items.filter(it =>
+                    (it.name || '').toLowerCase().includes(search) ||
+                    (it.barcode || '').toLowerCase().includes(search)
+                );
+            }
+
+            countLabel.textContent = `${filtered.length} کاڵا`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="mx-auto mb-4 w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl text-slate-500">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <p class="text-slate-400 text-sm">هیچ کاڵایەک نەدۆزرایەوە</p>
+                        <button onclick="openAddItemModal()" class="wh-btn wh-btn-primary mt-4">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>زیادکردنی کاڵای نوێ</span>
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(it => {
+                const isLow = Number(it.qty) < 10;
+                const imgHtml = it.image
+                    ? `<img src="${escapeAttr(it.image)}" class="item-thumb" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="item-thumb-placeholder" style="display:none"><i class="fa-solid fa-image"></i></div>`
+                    : `<div class="item-thumb-placeholder"><i class="fa-solid fa-image"></i></div>`;
+                return `
+                    <div class="item-row">
+                        ${imgHtml}
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h4 class="text-sm font-bold text-white truncate">${escapeHtml(it.name)}</h4>
+                                ${isLow ? `<span class="low-stock-pill"><i class="fa-solid fa-triangle-exclamation"></i> کەمبووە</span>` : ''}
+                            </div>
+                            <div class="flex items-center gap-3 mt-1 text-xs text-slate-400 flex-wrap">
+                                <span><i class="fa-solid fa-tag ml-1"></i> ${formatNumber(it.price)}</span>
+                                <span><i class="fa-solid fa-cubes ml-1"></i> ${Number(it.qty)} دانە</span>
+                                ${it.barcode ? `<span><i class="fa-solid fa-barcode ml-1"></i> ${escapeHtml(it.barcode)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="openEditItemModal('${escapeAttr(it.id)}')" class="wh-btn wh-btn-ghost wh-btn-sm" title="گۆڕانکاری">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button onclick="deleteItem('${escapeAttr(it.id)}')" class="wh-btn wh-btn-danger wh-btn-sm" title="سڕینەوە">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAddItemModal() {
+            document.getElementById('modalTitle').textContent = 'زیادکردنی کاڵا';
+            document.getElementById('itemEditId').value = '';
+            document.getElementById('itemForm').reset();
+            document.getElementById('itemImagePreview').classList.add('hidden');
+            document.getElementById('itemModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('itemName').focus(), 100);
+        }
+
+        function openEditItemModal(id) {
+            const it = items.find(x => x.id === id);
+            if (!it) return;
+            document.getElementById('modalTitle').textContent = 'گۆڕانکاری لە کاڵا';
+            document.getElementById('itemEditId').value = it.id;
+            document.getElementById('itemName').value = it.name || '';
+            document.getElementById('itemImage').value = it.image || '';
+            document.getElementById('itemPrice').value = it.price ?? '';
+            document.getElementById('itemQty').value = it.qty ?? '';
+            document.getElementById('itemBarcode').value = it.barcode || '';
+            previewItemImage();
+            document.getElementById('itemModal').classList.remove('hidden');
+        }
+
+        function closeItemModal() {
+            document.getElementById('itemModal').classList.add('hidden');
+        }
+
+        function previewItemImage() {
+            const url = document.getElementById('itemImage').value.trim();
+            const box = document.getElementById('itemImagePreview');
+            const img = document.getElementById('itemImagePreviewImg');
+            if (url) {
+                img.src = url;
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function saveItem(event) {
+            event.preventDefault();
+            const id = document.getElementById('itemEditId').value;
+            const name = document.getElementById('itemName').value.trim();
+            const image = document.getElementById('itemImage').value.trim();
+            const price = parseFloat(document.getElementById('itemPrice').value);
+            const qty = parseInt(document.getElementById('itemQty').value, 10);
+            const barcode = document.getElementById('itemBarcode').value.trim();
+
+            if (!name || isNaN(price) || isNaN(qty)) {
+                showToast('تکایە هەموو خانە پێویستەکان پڕبکەرەوە', 'error');
+                return;
+            }
+
+            if (id) {
+                const idx = items.findIndex(x => x.id === id);
+                if (idx > -1) {
+                    items[idx] = { ...items[idx], name, image, price, qty, barcode };
+                }
+                showToast('کاڵا بە سەرکەوتوویی گۆڕدرا', 'success');
+            } else {
+                items.push({
+                    id: 'it_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                    name, image, price, qty, barcode,
+                    createdAt: new Date().toISOString()
+                });
+                showToast('کاڵای نوێ زیادکرا', 'success');
+            }
+
+            saveItems();
+            closeItemModal();
+            renderItemsList();
+            renderLowStock();
+        }
+
+        function deleteItem(id) {
+            const it = items.find(x => x.id === id);
+            if (!it) return;
+            if (!confirm(`ئایا دڵنیایت لە سڕینەوەی "${it.name}"؟`)) return;
+            items = items.filter(x => x.id !== id);
+            saveItems();
+            renderItemsList();
+            renderLowStock();
+            showToast('کاڵا سڕایەوە', 'success');
+        }
+
+        function formatNumber(n) {
+            const num = Number(n) || 0;
+            return num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' د.ع';
+        }
+
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+        function escapeAttr(s) {
+            return escapeHtml(s).replace(/'/g, '&#39;');
+        }
+
+        // =========================================
+        // AUTH & DB
+        // =========================================
         function goHome() {
             showView('homeView');
         }
@@ -1028,6 +1482,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            loadItems();
             updateClock();
             setInterval(updateClock, 1000);
             testFirebaseConnection(false);

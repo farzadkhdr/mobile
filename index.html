@@ -79,8 +79,6 @@ body {
 .stagger-in { opacity:0; animation: fadeUp .65s cubic-bezier(.22,1,.36,1) forwards; }
 @keyframes shakeError { 0%,100%{transform:translateX(0)} 15%{transform:translateX(-10px)} 30%{transform:translateX(10px)} 45%{transform:translateX(-8px)} 60%{transform:translateX(8px)} 75%{transform:translateX(-4px)} 90%{transform:translateX(4px)} }
 .shake { animation: shakeError .5s ease-in-out; }
-@keyframes pulseGlow { 0%,100%{box-shadow:0 0 18px rgba(99,102,241,.35)} 50%{box-shadow:0 0 36px rgba(236,72,153,.45)} }
-.lock-logo-glow { animation: pulseGlow 3.2s ease-in-out infinite; }
 .view-hidden { display:none !important; }
 .view-animate-in { animation: viewZoomIn .45s cubic-bezier(.22,1,.36,1) forwards; }
 @keyframes viewZoomIn { from{opacity:0; transform:scale(.96) translateY(16px)} to{opacity:1; transform:scale(1) translateY(0)} }
@@ -88,12 +86,9 @@ body {
 ::-webkit-scrollbar { width:7px; height:7px; }
 ::-webkit-scrollbar-track { background: rgba(15,23,42,.4); }
 ::-webkit-scrollbar-thumb { background: rgba(99,102,241,.4); border-radius:99px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,.7); }
 
 /* ===== DARK PRO LOGIN ===== */
-.login-bg {
-  background: radial-gradient(ellipse at top, #0f172a 0%, #020617 50%, #000 100%);
-}
+.login-bg { background: radial-gradient(ellipse at top, #0f172a 0%, #020617 50%, #000 100%); }
 .login-matrix {
   position: absolute; inset: 0; overflow: hidden; pointer-events: none;
   background-image:
@@ -107,11 +102,7 @@ body {
 .login-card-pro {
   background: linear-gradient(145deg, rgba(15,23,42,.92), rgba(2,6,23,.95));
   border: 1px solid rgba(56,189,248,.18);
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,.04),
-    0 30px 80px -20px rgba(0,0,0,.9),
-    0 0 80px -20px rgba(56,189,248,.35),
-    inset 0 1px 0 rgba(255,255,255,.1);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 30px 80px -20px rgba(0,0,0,.9), 0 0 80px -20px rgba(56,189,248,.35), inset 0 1px 0 rgba(255,255,255,.1);
   backdrop-filter: blur(24px);
 }
 .login-input {
@@ -130,11 +121,7 @@ body {
   transition: all .4s ease;
   box-shadow: 0 10px 30px -5px rgba(99,102,241,.6), inset 0 1px 0 rgba(255,255,255,.2);
 }
-.login-btn:hover {
-  background-position: 100% 0;
-  box-shadow: 0 15px 40px -5px rgba(168,85,247,.7), inset 0 1px 0 rgba(255,255,255,.3);
-  transform: translateY(-2px);
-}
+.login-btn:hover { background-position: 100% 0; box-shadow: 0 15px 40px -5px rgba(168,85,247,.7); transform: translateY(-2px); }
 .login-btn:active { transform: translateY(0) scale(.98); }
 .scanline {
   position: absolute; left: 0; right: 0; height: 2px;
@@ -144,24 +131,17 @@ body {
 }
 @keyframes scanline { 0%,100%{top:0; opacity:0} 50%{top:100%; opacity:1} }
 
-@keyframes shimmerBar { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
-.skeleton-bar { background: linear-gradient(90deg, rgba(255,255,255,.03) 25%, rgba(255,255,255,.09) 50%, rgba(255,255,255,.03) 75%); background-size: 200% 100%; animation: shimmerBar 2.2s infinite linear; }
-
-/* Table styles */
 .data-table { width:100%; border-collapse: collapse; }
-.data-table th { padding: 12px; text-align: right; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,.08); font-weight: 700; }
+.data-table th { padding: 12px; text-align: right; font-size: 11px; text-transform: uppercase; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,.08); font-weight: 700; }
 .data-table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 13px; color: #e2e8f0; }
 .data-table tr:hover td { background: rgba(56,189,248,.04); }
 
-/* Toast */
 #toast { transition: all .35s cubic-bezier(.22,1,.36,1); }
 
-/* Print receipt */
 @media print {
   body * { visibility: hidden; }
   #receiptPrint, #receiptPrint * { visibility: visible; }
   #receiptPrint { position: absolute; left: 0; top: 0; width: 100%; color: #000 !important; background: #fff !important; padding: 20px; font-family: 'Vazirmatn', sans-serif; }
-  #receiptPrint .no-print { display: none !important; }
 }
 </style>
 </head>
@@ -187,7 +167,6 @@ body {
     <div class="scanline"></div>
     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-1 rounded-b-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500"></div>
 
-    <!-- Emblem -->
     <div class="mx-auto mb-6 relative">
       <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-cyan-500 to-purple-600 blur-2xl opacity-50 animate-pulse"></div>
       <div class="relative w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 flex items-center justify-center text-white text-3xl shadow-2xl">
@@ -282,7 +261,6 @@ body {
     </div>
   </header>
 
-  <!-- HOME VIEW -->
   <main id="homeView" class="flex-1 flex flex-col items-center justify-center w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <div class="text-center mb-10 stagger-in" style="animation-delay:.05s">
       <span class="inline-flex items-center gap-2 text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-3">
@@ -293,7 +271,6 @@ body {
     <div id="appGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-7"></div>
   </main>
 
-  <!-- SECTION VIEW -->
   <section id="sectionView" class="view-hidden flex-1 flex flex-col w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
@@ -317,7 +294,6 @@ body {
   </footer>
 </div>
 
-<!-- Toast -->
 <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4">
   <div class="glass-panel rounded-2xl px-5 py-3 flex items-center gap-3 border border-white/15 shadow-2xl">
     <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
@@ -325,20 +301,19 @@ body {
   </div>
 </div>
 
-<!-- Hidden Receipt Print -->
 <div id="receiptPrint" style="display:none;"></div>
 
 <script>
 /* ============================================================
    CONFIG
    ============================================================ */
-const SYSTEM_PASSWORD = "farzad1234";
-const FIREBASE_DB_URL = "https://systam-mobil-default-rtdb.firebaseio.com";
+var SYSTEM_PASSWORD = "farzad1234";
+var FIREBASE_DB_URL = "https://systam-mobil-default-rtdb.firebaseio.com";
 
 /* ============================================================
    APP MODULES
    ============================================================ */
-const APP_MODULES = [
+var APP_MODULES = [
   { id:'sales',      title:'فرۆشتن',              subtitle:'فرۆشتن و وەسڵ',             icon:'fa-solid fa-cart-shopping',    gradient:'from-emerald-500 to-teal-400', glowColor:'#10b981', glowShadow:'rgba(16,185,129,.42)' },
   { id:'purchases',  title:'کڕین',               subtitle:'کڕینی کاڵا',                icon:'fa-solid fa-bag-shopping',     gradient:'from-sky-500 to-blue-600',     glowColor:'#3b82f6', glowShadow:'rgba(59,130,246,.42)' },
   { id:'products',   title:'کاڵاکان',            subtitle:'لیستی کاڵاکان',             icon:'fa-solid fa-boxes-stacked',    gradient:'from-fuchsia-500 to-purple-600', glowColor:'#d946ef', glowShadow:'rgba(217,70,239,.42)' },
@@ -351,19 +326,26 @@ const APP_MODULES = [
 ];
 
 /* ============================================================
-   GLOBAL STATE (localStorage persistent)
+   GLOBAL STATE
    ============================================================ */
-let products = JSON.parse(localStorage.getItem('mc_products') || '[]');
-let sales = JSON.parse(localStorage.getItem('mc_sales') || '[]');
-let purchases = JSON.parse(localStorage.getItem('mc_purchases') || '[]');
-let cart = [];
-let shopName = localStorage.getItem('mc_shopName') || 'دوکانی بەرگە مۆبایل';
+var products = [];
+var sales = [];
+var purchases = [];
+var cart = [];
+var shopName = 'دوکانی بەرگە مۆبایل';
+
+try { products = JSON.parse(localStorage.getItem('mc_products') || '[]'); } catch(e){ products = []; }
+try { sales = JSON.parse(localStorage.getItem('mc_sales') || '[]'); } catch(e){ sales = []; }
+try { purchases = JSON.parse(localStorage.getItem('mc_purchases') || '[]'); } catch(e){ purchases = []; }
+shopName = localStorage.getItem('mc_shopName') || 'دوکانی بەرگە مۆبایل';
 
 function saveAll() {
-  localStorage.setItem('mc_products', JSON.stringify(products));
-  localStorage.setItem('mc_sales', JSON.stringify(sales));
-  localStorage.setItem('mc_purchases', JSON.stringify(purchases));
-  localStorage.setItem('mc_shopName', shopName);
+  try {
+    localStorage.setItem('mc_products', JSON.stringify(products));
+    localStorage.setItem('mc_sales', JSON.stringify(sales));
+    localStorage.setItem('mc_purchases', JSON.stringify(purchases));
+    localStorage.setItem('mc_shopName', shopName);
+  } catch(e) { console.warn('Storage error:', e); }
 }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
@@ -372,20 +354,21 @@ function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
    RENDER APP GRID
    ============================================================ */
 function renderAppGrid() {
-  const grid = document.getElementById('appGrid');
+  var grid = document.getElementById('appGrid');
+  if (!grid) return;
   grid.innerHTML = '';
-  APP_MODULES.forEach((mod, i) => {
-    const delay = (i * 0.06 + 0.1).toFixed(2);
-    const card = document.createElement('div');
+  APP_MODULES.forEach(function(mod, i) {
+    var delay = (i * 0.06 + 0.1).toFixed(2);
+    var card = document.createElement('div');
     card.className = 'app-card stagger-in p-6 sm:p-7 flex flex-col items-center justify-center text-center group';
-    card.style.cssText = `animation-delay:${delay}s; --glow-color:${mod.glowColor}; --glow-shadow:${mod.glowShadow};`;
-    card.onclick = () => openSection(mod);
-    card.innerHTML = `
-      <div class="icon-box w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4" style="box-shadow:0 12px 28px -6px ${mod.glowShadow}">
-        <i class="${mod.icon}"></i>
-      </div>
-      <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-100 transition-colors">${mod.title}</h3>
-      <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 line-clamp-1">${mod.subtitle}</p>`;
+    card.style.cssText = 'animation-delay:' + delay + 's; --glow-color:' + mod.glowColor + '; --glow-shadow:' + mod.glowShadow + ';';
+    card.onclick = function(){ openSection(mod); };
+    card.innerHTML =
+      '<div class="icon-box w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ' + mod.gradient + ' flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4" style="box-shadow:0 12px 28px -6px ' + mod.glowShadow + '">' +
+        '<i class="' + mod.icon + '"></i>' +
+      '</div>' +
+      '<h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-100 transition-colors">' + mod.title + '</h3>' +
+      '<p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 line-clamp-1">' + mod.subtitle + '</p>';
     grid.appendChild(card);
   });
 }
@@ -396,13 +379,13 @@ function renderAppGrid() {
 function openSection(mod) {
   document.getElementById('secTitle').textContent = mod.title;
   document.getElementById('secSubtitle').textContent = mod.subtitle;
-  const iconBox = document.getElementById('secIconBox');
-  iconBox.className = `w-14 h-14 rounded-2xl bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl shadow-lg`;
-  iconBox.style.boxShadow = `0 10px 25px -5px ${mod.glowShadow}`;
+  var iconBox = document.getElementById('secIconBox');
+  iconBox.className = 'w-14 h-14 rounded-2xl bg-gradient-to-br ' + mod.gradient + ' flex items-center justify-center text-white text-2xl shadow-lg';
+  iconBox.style.boxShadow = '0 10px 25px -5px ' + mod.glowShadow;
   document.getElementById('secIcon').className = mod.icon;
 
   document.getElementById('homeView').classList.add('view-hidden');
-  const sv = document.getElementById('sectionView');
+  var sv = document.getElementById('sectionView');
   sv.classList.remove('view-hidden','view-animate-in');
   void sv.offsetWidth;
   sv.classList.add('view-animate-in');
@@ -412,7 +395,7 @@ function openSection(mod) {
 
 function goHome() {
   document.getElementById('sectionView').classList.add('view-hidden');
-  const hv = document.getElementById('homeView');
+  var hv = document.getElementById('homeView');
   hv.classList.remove('view-hidden','view-animate-in');
   void hv.offsetWidth;
   hv.classList.add('view-animate-in');
@@ -422,7 +405,7 @@ function goHome() {
    SECTION ROUTER
    ============================================================ */
 function renderSectionContent(id) {
-  const c = document.getElementById('sectionContent');
+  var c = document.getElementById('sectionContent');
   if (id === 'products')   return renderProducts(c);
   if (id === 'sales')      return renderSales(c);
   if (id === 'purchases')  return renderPurchases(c);
@@ -435,144 +418,132 @@ function renderSectionContent(id) {
 }
 
 /* ============================================================
-   PRODUCTS MODULE (کاڵاکان)
+   PRODUCTS MODULE
    ============================================================ */
-let productSearch = '';
+var productSearch = '';
 function renderProducts(c) {
-  c.innerHTML = `
-    <div class="glass-panel rounded-[2rem] p-5 sm:p-7">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div class="flex items-center gap-3 flex-1 min-w-[260px]">
-          <div class="relative flex-1">
-            <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
-            <input id="prodSearch" placeholder="گەڕان بە ناو یان بارکۆد..." value="${productSearch}"
-              oninput="productSearch=this.value; drawProductRows()"
-              class="w-full bg-slate-950/60 border border-white/10 rounded-2xl py-3 pr-11 pl-4 text-white placeholder-slate-500 outline-none focus:border-cyan-500/60">
-          </div>
-          <button onclick="openProductModal()" class="flex items-center gap-2 bg-gradient-to-l from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold px-5 py-3 rounded-2xl shadow-lg shadow-fuchsia-500/30 transition-all active:scale-95 whitespace-nowrap">
-            <i class="fa-solid fa-plus"></i> <span>زیادکردنی کاڵا</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="overflow-x-auto rounded-2xl border border-white/5">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>وێنە</th><th>ناوی کاڵا</th><th>بارکۆد</th>
-              <th>نرخی کڕین</th><th>نرخی فرۆشن</th><th>بڕی بەردەست</th><th>کردار</th>
-            </tr>
-          </thead>
-          <tbody id="prodTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  `;
+  c.innerHTML =
+    '<div class="glass-panel rounded-[2rem] p-5 sm:p-7">' +
+      '<div class="flex flex-wrap items-center justify-between gap-3 mb-5">' +
+        '<div class="flex items-center gap-3 flex-1 min-w-[260px]">' +
+          '<div class="relative flex-1">' +
+            '<i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"></i>' +
+            '<input id="prodSearch" placeholder="گەڕان بە ناو یان بارکۆد..." value="' + productSearch + '" ' +
+              'oninput="productSearch=this.value; drawProductRows()" ' +
+              'class="w-full bg-slate-950/60 border border-white/10 rounded-2xl py-3 pr-11 pl-4 text-white placeholder-slate-500 outline-none focus:border-cyan-500/60">' +
+          '</div>' +
+          '<button onclick="openProductModal()" class="flex items-center gap-2 bg-gradient-to-l from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold px-5 py-3 rounded-2xl shadow-lg shadow-fuchsia-500/30 transition-all active:scale-95 whitespace-nowrap">' +
+            '<i class="fa-solid fa-plus"></i> <span>زیادکردنی کاڵا</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="overflow-x-auto rounded-2xl border border-white/5">' +
+        '<table class="data-table">' +
+          '<thead><tr>' +
+            '<th>وێنە</th><th>ناوی کاڵا</th><th>بارکۆد</th>' +
+            '<th>نرخی کڕین</th><th>نرخی فرۆشن</th><th>بڕی بەردەست</th><th>کردار</th>' +
+          '</tr></thead>' +
+          '<tbody id="prodTbody"></tbody>' +
+        '</table>' +
+      '</div>' +
+    '</div>';
   drawProductRows();
 }
 
 function drawProductRows() {
-  const tbody = document.getElementById('prodTbody');
+  var tbody = document.getElementById('prodTbody');
   if (!tbody) return;
-  const q = productSearch.trim().toLowerCase();
-  const list = products.filter(p =>
-    !q || (p.name||'').toLowerCase().includes(q) || (p.barcode||'').toLowerCase().includes(q)
-  );
+  var q = productSearch.trim().toLowerCase();
+  var list = products.filter(function(p){
+    return !q || (p.name||'').toLowerCase().indexOf(q) > -1 || (p.barcode||'').toLowerCase().indexOf(q) > -1;
+  });
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-slate-500 py-10">
-      <i class="fa-solid fa-box-open text-4xl mb-2 block opacity-30"></i>
-      هیچ کاڵایەک نییە. کلیک لە "زیادکردنی کاڵا" بکە.
-    </td></tr>`;
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-slate-500 py-10">' +
+      '<i class="fa-solid fa-box-open text-4xl mb-2 block opacity-30"></i>' +
+      'هیچ کاڵایەک نییە. کلیک لە "زیادکردنی کاڵا" بکە.' +
+    '</td></tr>';
     return;
   }
-  tbody.innerHTML = list.map(p => `
-    <tr>
-      <td>${ p.image ? `<img src="${p.image}" class="w-12 h-12 rounded-xl object-cover border border-white/10">` : `<div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-slate-600"><i class="fa-solid fa-image"></i></div>` }</td>
-      <td class="font-bold text-white">${p.name}</td>
-      <td class="text-cyan-300 font-mono text-xs">${p.barcode||'—'}</td>
-      <td class="text-amber-300">${fmt(p.buyPrice)} د.ع</td>
-      <td class="text-emerald-300 font-bold">${fmt(p.sellPrice)} د.ع</td>
-      <td>
-        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${p.qty > 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">${fmt(p.qty)}</span>
-      </td>
-      <td>
-        <div class="flex items-center gap-2">
-          <button onclick="openProductModal('${p.id}')" class="w-9 h-9 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 flex items-center justify-center transition-all" title="گۆڕانکاری">
-            <i class="fa-solid fa-pen"></i>
-          </button>
-          <button onclick="deleteProduct('${p.id}')" class="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 flex items-center justify-center transition-all" title="سڕینەوە">
-            <i class="fa-solid fa-trash"></i>
-          </button>
-        </div>
-      </td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = list.map(function(p){
+    var imgHtml = p.image
+      ? '<img src="' + p.image + '" class="w-12 h-12 rounded-xl object-cover border border-white/10">'
+      : '<div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-slate-600"><i class="fa-solid fa-image"></i></div>';
+    var qtyClass = p.qty > 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300';
+    return '<tr>' +
+      '<td>' + imgHtml + '</td>' +
+      '<td class="font-bold text-white">' + p.name + '</td>' +
+      '<td class="text-cyan-300 font-mono text-xs">' + (p.barcode||'—') + '</td>' +
+      '<td class="text-amber-300">' + fmt(p.buyPrice) + ' د.ع</td>' +
+      '<td class="text-emerald-300 font-bold">' + fmt(p.sellPrice) + ' د.ع</td>' +
+      '<td><span class="px-2.5 py-1 rounded-full text-xs font-bold ' + qtyClass + '">' + fmt(p.qty) + '</span></td>' +
+      '<td><div class="flex items-center gap-2">' +
+        '<button onclick="openProductModal(\'' + p.id + '\')" class="w-9 h-9 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 flex items-center justify-center transition-all" title="گۆڕانکاری"><i class="fa-solid fa-pen"></i></button>' +
+        '<button onclick="deleteProduct(\'' + p.id + '\')" class="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 flex items-center justify-center transition-all" title="سڕینەوە"><i class="fa-solid fa-trash"></i></button>' +
+      '</div></td>' +
+    '</tr>';
+  }).join('');
 }
 
 function openProductModal(id) {
-  const existing = id ? products.find(p => p.id === id) : null;
-  const modal = document.createElement('div');
+  var existing = id ? products.find(function(p){ return p.id === id; }) : null;
+  var modal = document.createElement('div');
   modal.id = 'productModal';
   modal.className = 'fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md';
-  modal.innerHTML = `
-    <div class="glass-panel rounded-[2rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
-      <button onclick="document.getElementById('productModal').remove()" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h3 class="text-xl font-black text-white mb-5">${existing ? 'گۆڕانکاری کاڵا' : 'زیادکردنی کاڵای نوێ'}</h3>
-      <form onsubmit="saveProduct(event, '${existing ? existing.id : ''}')" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="sm:col-span-2">
-          <label class="text-xs text-slate-400 mb-1.5 block">ناوی کاڵا</label>
-          <input id="pName" required value="${existing?.name||''}" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">
-        </div>
-        <div>
-          <label class="text-xs text-slate-400 mb-1.5 block">بارکۆد</label>
-          <input id="pBarcode" value="${existing?.barcode||''}" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60 font-mono">
-        </div>
-        <div>
-          <label class="text-xs text-slate-400 mb-1.5 block">بڕی بەردەست</label>
-          <input id="pQty" type="number" min="0" required value="${existing?.qty||0}" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">
-        </div>
-        <div>
-          <label class="text-xs text-slate-400 mb-1.5 block">نرخی کڕین (دینار)</label>
-          <input id="pBuy" type="number" min="0" required value="${existing?.buyPrice||0}" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">
-        </div>
-        <div>
-          <label class="text-xs text-slate-400 mb-1.5 block">نرخی فرۆشن (دینار)</label>
-          <input id="pSell" type="number" min="0" required value="${existing?.sellPrice||0}" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">
-        </div>
-        <div class="sm:col-span-2">
-          <label class="text-xs text-slate-400 mb-1.5 block">وێنەی کاڵا</label>
-          <input type="file" accept="image/*" onchange="previewProductImage(event)"
-            class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-4 text-white outline-none text-sm file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-fuchsia-500/20 file:text-fuchsia-300">
-          <div id="pImgPreview" class="mt-3">${existing?.image ? `<img src="${existing.image}" class="w-24 h-24 rounded-xl object-cover border border-white/10">` : ''}</div>
-          <input type="hidden" id="pImage" value="${existing?.image||''}">
-        </div>
-        <div class="sm:col-span-2 flex gap-3 pt-3">
-          <button type="submit" class="flex-1 bg-gradient-to-l from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-fuchsia-500/30 transition-all active:scale-95">
-            <i class="fa-solid fa-floppy-disk ml-2"></i> پاشەکەوتکردن
-          </button>
-          <button type="button" onclick="document.getElementById('productModal').remove()" class="px-6 bg-white/10 hover:bg-white/20 text-white font-bold rounded-2xl">پاشگەزبوونەوە</button>
-        </div>
-      </form>
-    </div>`;
+  var ev = existing || {};
+  modal.innerHTML =
+    '<div class="glass-panel rounded-[2rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">' +
+      '<button onclick="document.getElementById(\'productModal\').remove()" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"><i class="fa-solid fa-xmark"></i></button>' +
+      '<h3 class="text-xl font-black text-white mb-5">' + (existing ? 'گۆڕانکاری کاڵا' : 'زیادکردنی کاڵای نوێ') + '</h3>' +
+      '<form onsubmit="saveProduct(event, \'' + (existing ? existing.id : '') + '\')" class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+        '<div class="sm:col-span-2">' +
+          '<label class="text-xs text-slate-400 mb-1.5 block">ناوی کاڵا</label>' +
+          '<input id="pName" required value="' + (ev.name||'') + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">' +
+        '</div>' +
+        '<div>' +
+          '<label class="text-xs text-slate-400 mb-1.5 block">بارکۆد</label>' +
+          '<input id="pBarcode" value="' + (ev.barcode||'') + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60 font-mono">' +
+        '</div>' +
+        '<div>' +
+          '<label class="text-xs text-slate-400 mb-1.5 block">بڕی بەردەست</label>' +
+          '<input id="pQty" type="number" min="0" required value="' + (ev.qty||0) + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">' +
+        '</div>' +
+        '<div>' +
+          '<label class="text-xs text-slate-400 mb-1.5 block">نرخی کڕین (دینار)</label>' +
+          '<input id="pBuy" type="number" min="0" required value="' + (ev.buyPrice||0) + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">' +
+        '</div>' +
+        '<div>' +
+          '<label class="text-xs text-slate-400 mb-1.5 block">نرخی فرۆشن (دینار)</label>' +
+          '<input id="pSell" type="number" min="0" required value="' + (ev.sellPrice||0) + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60">' +
+        '</div>' +
+        '<div class="sm:col-span-2">' +
+          '<label class="text-xs text-slate-400 mb-1.5 block">وێنەی کاڵا</label>' +
+          '<input type="file" accept="image/*" onchange="previewProductImage(event)" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-4 text-white outline-none text-sm">' +
+          '<div id="pImgPreview" class="mt-3">' + (ev.image ? '<img src="' + ev.image + '" class="w-24 h-24 rounded-xl object-cover border border-white/10">' : '') + '</div>' +
+          '<input type="hidden" id="pImage" value="' + (ev.image||'') + '">' +
+        '</div>' +
+        '<div class="sm:col-span-2 flex gap-3 pt-3">' +
+          '<button type="submit" class="flex-1 bg-gradient-to-l from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-fuchsia-500/30 transition-all active:scale-95"><i class="fa-solid fa-floppy-disk ml-2"></i> پاشەکەوتکردن</button>' +
+          '<button type="button" onclick="document.getElementById(\'productModal\').remove()" class="px-6 bg-white/10 hover:bg-white/20 text-white font-bold rounded-2xl">پاشگەزبوونەوە</button>' +
+        '</div>' +
+      '</form>' +
+    '</div>';
   document.body.appendChild(modal);
 }
 
 function previewProductImage(e) {
-  const f = e.target.files[0];
+  var f = e.target.files[0];
   if (!f) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
+  var reader = new FileReader();
+  reader.onload = function(ev) {
     document.getElementById('pImage').value = ev.target.result;
-    document.getElementById('pImgPreview').innerHTML = `<img src="${ev.target.result}" class="w-24 h-24 rounded-xl object-cover border border-white/10">`;
+    document.getElementById('pImgPreview').innerHTML = '<img src="' + ev.target.result + '" class="w-24 h-24 rounded-xl object-cover border border-white/10">';
   };
   reader.readAsDataURL(f);
 }
 
 function saveProduct(e, id) {
   e.preventDefault();
-  const data = {
+  var data = {
     id: id || uid(),
     name: document.getElementById('pName').value.trim(),
     barcode: document.getElementById('pBarcode').value.trim(),
@@ -582,7 +553,7 @@ function saveProduct(e, id) {
     image: document.getElementById('pImage').value || ''
   };
   if (id) {
-    const idx = products.findIndex(p => p.id === id);
+    var idx = products.findIndex(function(p){ return p.id === id; });
     if (idx > -1) products[idx] = data;
   } else {
     products.push(data);
@@ -595,90 +566,77 @@ function saveProduct(e, id) {
 
 function deleteProduct(id) {
   if (!confirm('دڵنیایی؟ ئەم کاڵا دەسڕێتەوە.')) return;
-  products = products.filter(p => p.id !== id);
+  products = products.filter(function(p){ return p.id !== id; });
   saveAll();
   drawProductRows();
   showToast('کاڵا سڕایەوە', 'success');
 }
 
 /* ============================================================
-   SALES MODULE (فرۆشتن + سەبەتە + پرێنت)
+   SALES MODULE
    ============================================================ */
-let saleCategory = '';
-let saleSearch = '';
+var saleCategory = '';
+var saleSearch = '';
 function renderSales(c) {
-  const cats = [...new Set(products.map(p => p.category).filter(Boolean))];
-  c.innerHTML = `
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      <!-- Products side -->
-      <div class="lg:col-span-2 glass-panel rounded-[2rem] p-5 sm:p-6">
-        <div class="flex flex-wrap gap-3 mb-4">
-          <div class="relative flex-1 min-w-[200px]">
-            <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
-            <input id="saleSearchInput" placeholder="گەڕان لە کاڵاکان..." value="${saleSearch}"
-              oninput="saleSearch=this.value; drawSaleProducts()"
-              class="w-full bg-slate-950/60 border border-white/10 rounded-2xl py-3 pr-11 pl-4 text-white outline-none focus:border-emerald-500/60">
-          </div>
-          <select onchange="saleCategory=this.value; drawSaleProducts()" class="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-4 text-white outline-none focus:border-emerald-500/60">
-            <option value="">هەموو جۆرەکان</option>
-            ${cats.map(cat => `<option value="${cat}" ${saleCategory===cat?'selected':''}>${cat}</option>`).join('')}
-          </select>
-        </div>
-        <div id="saleProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[60vh] overflow-y-auto pl-1"></div>
-      </div>
-
-      <!-- Cart side -->
-      <div class="glass-panel rounded-[2rem] p-5 sm:p-6 flex flex-col">
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-black text-white"><i class="fa-solid fa-basket-shopping text-emerald-400 ml-2"></i> سەبەتە</h3>
-          <button onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash-can"></i> پاککردنەوە</button>
-        </div>
-        <div id="cartItems" class="flex-1 overflow-y-auto space-y-2 min-h-[160px]"></div>
-        <div class="border-t border-white/10 pt-4 mt-3 space-y-2 text-sm">
-          <div class="flex justify-between text-slate-400"><span>کۆی گشتی</span><span id="cartTotal" class="text-emerald-300 font-black text-lg">0 د.ع</span></div>
-          <button onclick="checkout()" class="w-full mt-2 bg-gradient-to-l from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-emerald-500/30 transition-all active:scale-95">
-            <i class="fa-solid fa-print ml-2"></i> تەواوکردن و پرێنت
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
+  c.innerHTML =
+    '<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">' +
+      '<div class="lg:col-span-2 glass-panel rounded-[2rem] p-5 sm:p-6">' +
+        '<div class="flex flex-wrap gap-3 mb-4">' +
+          '<div class="relative flex-1 min-w-[200px]">' +
+            '<i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"></i>' +
+            '<input id="saleSearchInput" placeholder="گەڕان لە کاڵاکان..." value="' + saleSearch + '" oninput="saleSearch=this.value; drawSaleProducts()" class="w-full bg-slate-950/60 border border-white/10 rounded-2xl py-3 pr-11 pl-4 text-white outline-none focus:border-emerald-500/60">' +
+          '</div>' +
+        '</div>' +
+        '<div id="saleProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[60vh] overflow-y-auto pl-1"></div>' +
+      '</div>' +
+      '<div class="glass-panel rounded-[2rem] p-5 sm:p-6 flex flex-col">' +
+        '<div class="flex items-center justify-between mb-4">' +
+          '<h3 class="text-lg font-black text-white"><i class="fa-solid fa-basket-shopping text-emerald-400 ml-2"></i> سەبەتە</h3>' +
+          '<button onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash-can"></i> پاککردنەوە</button>' +
+        '</div>' +
+        '<div id="cartItems" class="flex-1 overflow-y-auto space-y-2 min-h-[160px]"></div>' +
+        '<div class="border-t border-white/10 pt-4 mt-3 space-y-2 text-sm">' +
+          '<div class="flex justify-between text-slate-400"><span>کۆی گشتی</span><span id="cartTotal" class="text-emerald-300 font-black text-lg">0 د.ع</span></div>' +
+          '<button onclick="checkout()" class="w-full mt-2 bg-gradient-to-l from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-emerald-500/30 transition-all active:scale-95"><i class="fa-solid fa-print ml-2"></i> تەواوکردن و پرێنت</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
   drawSaleProducts();
   drawCart();
 }
 
 function drawSaleProducts() {
-  const grid = document.getElementById('saleProductsGrid');
+  var grid = document.getElementById('saleProductsGrid');
   if (!grid) return;
-  const q = saleSearch.trim().toLowerCase();
-  const list = products.filter(p => {
-    if (saleCategory && p.category !== saleCategory) return false;
-    if (q && !(p.name||'').toLowerCase().includes(q) && !(p.barcode||'').toLowerCase().includes(q)) return false;
+  var q = saleSearch.trim().toLowerCase();
+  var list = products.filter(function(p){
+    if (q && (p.name||'').toLowerCase().indexOf(q) === -1 && (p.barcode||'').toLowerCase().indexOf(q) === -1) return false;
     return true;
   });
   if (!list.length) {
-    grid.innerHTML = `<div class="col-span-full text-center text-slate-500 py-10"><i class="fa-solid fa-box-open text-3xl mb-2 block opacity-30"></i>هیچ کاڵایەک نەدۆزرایەوە</div>`;
+    grid.innerHTML = '<div class="col-span-full text-center text-slate-500 py-10"><i class="fa-solid fa-box-open text-3xl mb-2 block opacity-30"></i>هیچ کاڵایەک نەدۆزرایەوە</div>';
     return;
   }
-  grid.innerHTML = list.map(p => `
-    <div onclick="addToCart('${p.id}')" class="cursor-pointer bg-slate-900/60 hover:bg-slate-800/80 border border-white/8 hover:border-emerald-500/40 rounded-2xl p-3 transition-all active:scale-95 group">
-      <div class="w-full h-24 rounded-xl bg-slate-950/60 flex items-center justify-center overflow-hidden mb-2">
-        ${ p.image ? `<img src="${p.image}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-mobile-screen text-3xl text-slate-700"></i>` }
-      </div>
-      <div class="text-xs font-bold text-white truncate">${p.name}</div>
-      <div class="flex justify-between items-center mt-1">
-        <span class="text-emerald-300 text-xs font-black">${fmt(p.sellPrice)}</span>
-        <span class="text-[10px] text-slate-500">${fmt(p.qty)} بڕ</span>
-      </div>
-    </div>
-  `).join('');
+  grid.innerHTML = list.map(function(p){
+    var imgHtml = p.image
+      ? '<img src="' + p.image + '" class="w-full h-full object-cover">'
+      : '<i class="fa-solid fa-mobile-screen text-3xl text-slate-700"></i>';
+    return '<div onclick="addToCart(\'' + p.id + '\')" class="cursor-pointer bg-slate-900/60 hover:bg-slate-800/80 border border-white/8 hover:border-emerald-500/40 rounded-2xl p-3 transition-all active:scale-95">' +
+      '<div class="w-full h-24 rounded-xl bg-slate-950/60 flex items-center justify-center overflow-hidden mb-2">' + imgHtml + '</div>' +
+      '<div class="text-xs font-bold text-white truncate">' + p.name + '</div>' +
+      '<div class="flex justify-between items-center mt-1">' +
+        '<span class="text-emerald-300 text-xs font-black">' + fmt(p.sellPrice) + '</span>' +
+        '<span class="text-[10px] text-slate-500">' + fmt(p.qty) + ' بڕ</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
 }
 
 function addToCart(id) {
-  const p = products.find(x => x.id === id);
+  var p = products.find(function(x){ return x.id === id; });
   if (!p) return;
   if (p.qty <= 0) { showToast('بڕی ئەم کاڵا تەواو بووە', 'error'); return; }
-  const item = cart.find(i => i.id === id);
+  var item = cart.find(function(i){ return i.id === id; });
   if (item) {
     if (item.qty >= p.qty) { showToast('بڕی پێویست بەردەست نییە', 'error'); return; }
     item.qty++;
@@ -689,56 +647,57 @@ function addToCart(id) {
 }
 
 function drawCart() {
-  const box = document.getElementById('cartItems');
+  var box = document.getElementById('cartItems');
   if (!box) return;
   if (!cart.length) {
-    box.innerHTML = `<div class="text-center text-slate-500 text-xs py-10"><i class="fa-solid fa-cart-shopping text-2xl block mb-2 opacity-30"></i>سەبەتە بەتاڵە</div>`;
+    box.innerHTML = '<div class="text-center text-slate-500 text-xs py-10"><i class="fa-solid fa-cart-shopping text-2xl block mb-2 opacity-30"></i>سەبەتە بەتاڵە</div>';
   } else {
-    box.innerHTML = cart.map(i => `
-      <div class="flex items-center gap-3 bg-slate-900/60 rounded-xl p-2">
-        <div class="w-11 h-11 rounded-lg bg-slate-950/60 flex items-center justify-center overflow-hidden flex-shrink-0">
-          ${ i.image ? `<img src="${i.image}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-image text-slate-700"></i>` }
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="text-xs font-bold text-white truncate">${i.name}</div>
-          <div class="text-[10px] text-slate-400">${fmt(i.price)} × ${i.qty} = <span class="text-emerald-300 font-bold">${fmt(i.price*i.qty)}</span></div>
-        </div>
-        <div class="flex items-center gap-1">
-          <button onclick="changeCartQty('${i.id}', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs">−</button>
-          <span class="text-white text-xs w-6 text-center font-bold">${i.qty}</span>
-          <button onclick="changeCartQty('${i.id}', 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs">+</button>
-        </div>
-      </div>
-    `).join('');
+    box.innerHTML = cart.map(function(i){
+      var imgHtml = i.image
+        ? '<img src="' + i.image + '" class="w-full h-full object-cover">'
+        : '<i class="fa-solid fa-image text-slate-700"></i>';
+      return '<div class="flex items-center gap-3 bg-slate-900/60 rounded-xl p-2">' +
+        '<div class="w-11 h-11 rounded-lg bg-slate-950/60 flex items-center justify-center overflow-hidden flex-shrink-0">' + imgHtml + '</div>' +
+        '<div class="flex-1 min-w-0">' +
+          '<div class="text-xs font-bold text-white truncate">' + i.name + '</div>' +
+          '<div class="text-[10px] text-slate-400">' + fmt(i.price) + ' × ' + i.qty + ' = <span class="text-emerald-300 font-bold">' + fmt(i.price*i.qty) + '</span></div>' +
+        '</div>' +
+        '<div class="flex items-center gap-1">' +
+          '<button onclick="changeCartQty(\'' + i.id + '\', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs">−</button>' +
+          '<span class="text-white text-xs w-6 text-center font-bold">' + i.qty + '</span>' +
+          '<button onclick="changeCartQty(\'' + i.id + '\', 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs">+</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
   }
-  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
-  const totalEl = document.getElementById('cartTotal');
+  var total = cart.reduce(function(s,i){ return s + i.price * i.qty; }, 0);
+  var totalEl = document.getElementById('cartTotal');
   if (totalEl) totalEl.textContent = fmt(total) + ' د.ع';
 }
 
 function changeCartQty(id, delta) {
-  const item = cart.find(i => i.id === id);
+  var item = cart.find(function(i){ return i.id === id; });
   if (!item) return;
-  const p = products.find(x => x.id === id);
+  var p = products.find(function(x){ return x.id === id; });
   item.qty += delta;
-  if (item.qty <= 0) { cart = cart.filter(i => i.id !== id); }
-  else if (item.qty > p.qty) { item.qty = p.qty; showToast('بڕی بەردەست ئەوەندەیە', 'error'); }
+  if (item.qty <= 0) { cart = cart.filter(function(i){ return i.id !== id; }); }
+  else if (p && item.qty > p.qty) { item.qty = p.qty; showToast('بڕی بەردەست ئەوەندەیە', 'error'); }
   drawCart();
 }
 function clearCart() { cart = []; drawCart(); }
 
 function checkout() {
   if (!cart.length) { showToast('سەبەتە بەتاڵە', 'error'); return; }
-  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
-  const sale = {
+  var total = cart.reduce(function(s,i){ return s + i.price * i.qty; }, 0);
+  var sale = {
     id: uid(),
     date: new Date().toISOString(),
     items: JSON.parse(JSON.stringify(cart)),
-    total,
-    shopName
+    total: total,
+    shopName: shopName
   };
-  cart.forEach(i => {
-    const p = products.find(x => x.id === i.id);
+  cart.forEach(function(i){
+    var p = products.find(function(x){ return x.id === i.id; });
     if (p) p.qty -= i.qty;
   });
   sales.push(sale);
@@ -753,88 +712,85 @@ function checkout() {
    RECEIPT PRINT
    ============================================================ */
 function printReceipt(sale) {
-  const rp = document.getElementById('receiptPrint');
-  const now = new Date(sale.date);
-  const dateStr = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
-  const rows = sale.items.map(i => `
-    <tr>
-      <td style="padding:6px 4px;border-bottom:1px dashed #ccc;">${i.name}</td>
-      <td style="padding:6px 4px;border-bottom:1px dashed #ccc;text-align:center;">${i.qty}</td>
-      <td style="padding:6px 4px;border-bottom:1px dashed #ccc;text-align:center;">${fmt(i.price)}</td>
-      <td style="padding:6px 4px;border-bottom:1px dashed #ccc;text-align:center;">${fmt(i.price*i.qty)}</td>
-    </tr>`).join('');
+  var rp = document.getElementById('receiptPrint');
+  var now = new Date(sale.date);
+  var dateStr = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+  var rows = sale.items.map(function(i){
+    return '<tr>' +
+      '<td style="padding:6px 4px;border-bottom:1px dashed #ccc;">' + i.name + '</td>' +
+      '<td style="padding:6px 4px;border-bottom:1px dashed #ccc;text-align:center;">' + i.qty + '</td>' +
+      '<td style="padding:6px 4px;border-bottom:1px dashed #ccc;text-align:center;">' + fmt(i.price) + '</td>' +
+      '<td style="padding:6px 4px;border-bottom:1px dashed #ccc;text-align:center;">' + fmt(i.price*i.qty) + '</td>' +
+    '</tr>';
+  }).join('');
 
-  rp.innerHTML = `
-    <div style="max-width:420px;margin:0 auto;font-family:'Vazirmatn',sans-serif;direction:rtl;">
-      <div style="text-align:center;padding-bottom:12px;border-bottom:2px solid #111;">
-        <div style="font-size:36px;line-height:1;"><i class="fa-solid fa-mobile-screen-button"></i></div>
-        <h1 style="font-size:22px;font-weight:900;margin:6px 0 2px;">${sale.shopName}</h1>
-        <p style="font-size:11px;color:#555;margin:0;">وەسڵی فرۆشتن</p>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin:12px 0;color:#333;">
-        <span>ژمارەی وەسڵ: ${sale.id.slice(0,6).toUpperCase()}</span>
-        <span>${dateStr}</span>
-      </div>
-      <table style="width:100%;border-collapse:collapse;font-size:12px;">
-        <thead>
-          <tr style="background:#111;color:#fff;">
-            <th style="padding:8px 4px;text-align:right;">کاڵا</th>
-            <th style="padding:8px 4px;text-align:center;">بڕ</th>
-            <th style="padding:8px 4px;text-align:center;">نرخی یەک</th>
-            <th style="padding:8px 4px;text-align:center;">کۆی گشتی</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <div style="margin-top:14px;padding:12px;background:#111;color:#fff;border-radius:12px;display:flex;justify-content:space-between;font-size:16px;font-weight:900;">
-        <span>کۆی گشتی</span>
-        <span>${fmt(sale.total)} د.ع</span>
-      </div>
-      <p style="text-align:center;font-size:11px;color:#666;margin-top:18px;">
-        سوپاس بۆ سەردانەکەت — ${sale.shopName}
-      </p>
-    </div>`;
+  rp.innerHTML =
+    '<div style="max-width:420px;margin:0 auto;font-family:\'Vazirmatn\',sans-serif;direction:rtl;">' +
+      '<div style="text-align:center;padding-bottom:12px;border-bottom:2px solid #111;">' +
+        '<div style="font-size:36px;line-height:1;">&#128241;</div>' +
+        '<h1 style="font-size:22px;font-weight:900;margin:6px 0 2px;">' + sale.shopName + '</h1>' +
+        '<p style="font-size:11px;color:#555;margin:0;">وەسڵی فرۆشتن</p>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:12px;margin:12px 0;color:#333;">' +
+        '<span>ژمارەی وەسڵ: ' + sale.id.slice(0,6).toUpperCase() + '</span>' +
+        '<span>' + dateStr + '</span>' +
+      '</div>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:12px;">' +
+        '<thead><tr style="background:#111;color:#fff;">' +
+          '<th style="padding:8px 4px;text-align:right;">کاڵا</th>' +
+          '<th style="padding:8px 4px;text-align:center;">بڕ</th>' +
+          '<th style="padding:8px 4px;text-align:center;">نرخی یەک</th>' +
+          '<th style="padding:8px 4px;text-align:center;">کۆی گشتی</th>' +
+        '</tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table>' +
+      '<div style="margin-top:14px;padding:12px;background:#111;color:#fff;border-radius:12px;display:flex;justify-content:space-between;font-size:16px;font-weight:900;">' +
+        '<span>کۆی گشتی</span>' +
+        '<span>' + fmt(sale.total) + ' د.ع</span>' +
+      '</div>' +
+      '<p style="text-align:center;font-size:11px;color:#666;margin-top:18px;">سوپاس بۆ سەردانەکەت — ' + sale.shopName + '</p>' +
+    '</div>';
 
   rp.style.display = 'block';
-  setTimeout(() => {
+  setTimeout(function(){
     window.print();
-    setTimeout(() => { rp.style.display = 'none'; }, 500);
+    setTimeout(function(){ rp.style.display = 'none'; }, 500);
   }, 100);
 }
 
 /* ============================================================
-   PURCHASES MODULE (کڕین)
+   PURCHASES MODULE
    ============================================================ */
 function renderPurchases(c) {
-  c.innerHTML = `
-    <div class="glass-panel rounded-[2rem] p-6 sm:p-8">
-      <div class="flex items-center gap-3 mb-5">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white"><i class="fa-solid fa-bag-shopping"></i></div>
-        <h3 class="text-xl font-black text-white">تۆماری کڕین</h3>
-      </div>
-      <form onsubmit="savePurchase(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6">
-        <input id="purName" required placeholder="ناوی کاڵا" class="bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-blue-500/60">
-        <input id="purQty" type="number" min="1" required placeholder="بڕ" class="bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-blue-500/60">
-        <input id="purCost" type="number" min="0" required placeholder="کۆی تێچوو (د.ع)" class="bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-blue-500/60">
-        <button type="submit" class="bg-gradient-to-l from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-black rounded-xl py-3 shadow-lg shadow-blue-500/30 transition-all active:scale-95">
-          <i class="fa-solid fa-plus ml-2"></i> زیادکردن
-        </button>
-      </form>
-      <div class="overflow-x-auto rounded-2xl border border-white/5">
-        <table class="data-table">
-          <thead><tr><th>کاڵا</th><th>بڕ</th><th>کۆی تێچوو</th><th>بەروار</th><th>کردار</th></tr></thead>
-          <tbody>${purchases.length ? purchases.map(p => `
-            <tr>
-              <td class="font-bold text-white">${p.name}</td>
-              <td>${fmt(p.qty)}</td>
-              <td class="text-amber-300 font-bold">${fmt(p.cost)} د.ع</td>
-              <td class="text-slate-400 text-xs">${new Date(p.date).toLocaleDateString('en-GB')}</td>
-              <td><button onclick="deletePurchase('${p.id}')" class="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 flex items-center justify-center"><i class="fa-solid fa-trash"></i></button></td>
-            </tr>`).join('') : `<tr><td colspan="5" class="text-center text-slate-500 py-8">هیچ کڕینێک نییە</td></tr>`}
-          </tbody>
-        </table>
-      </div>
-    </div>`;
+  var rows = purchases.length ? purchases.map(function(p){
+    return '<tr>' +
+      '<td class="font-bold text-white">' + p.name + '</td>' +
+      '<td>' + fmt(p.qty) + '</td>' +
+      '<td class="text-amber-300 font-bold">' + fmt(p.cost) + ' د.ع</td>' +
+      '<td class="text-slate-400 text-xs">' + new Date(p.date).toLocaleDateString('en-GB') + '</td>' +
+      '<td><button onclick="deletePurchase(\'' + p.id + '\')" class="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 flex items-center justify-center"><i class="fa-solid fa-trash"></i></button></td>' +
+    '</tr>';
+  }).join('') : '<tr><td colspan="5" class="text-center text-slate-500 py-8">هیچ کڕینێک نییە</td></tr>';
+
+  c.innerHTML =
+    '<div class="glass-panel rounded-[2rem] p-6 sm:p-8">' +
+      '<div class="flex items-center gap-3 mb-5">' +
+        '<div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white"><i class="fa-solid fa-bag-shopping"></i></div>' +
+        '<h3 class="text-xl font-black text-white">تۆماری کڕین</h3>' +
+      '</div>' +
+      '<form onsubmit="savePurchase(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6">' +
+        '<input id="purName" required placeholder="ناوی کاڵا" class="bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-blue-500/60">' +
+        '<input id="purQty" type="number" min="1" required placeholder="بڕ" class="bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-blue-500/60">' +
+        '<input id="purCost" type="number" min="0" required placeholder="کۆی تێچوو (د.ع)" class="bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-blue-500/60">' +
+        '<button type="submit" class="bg-gradient-to-l from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-black rounded-xl py-3 shadow-lg shadow-blue-500/30 transition-all active:scale-95"><i class="fa-solid fa-plus ml-2"></i> زیادکردن</button>' +
+      '</form>' +
+      '<div class="overflow-x-auto rounded-2xl border border-white/5">' +
+        '<table class="data-table">' +
+          '<thead><tr><th>کاڵا</th><th>بڕ</th><th>کۆی تێچوو</th><th>بەروار</th><th>کردار</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>' +
+      '</div>' +
+    '</div>';
 }
 
 function savePurchase(e) {
@@ -851,28 +807,28 @@ function savePurchase(e) {
   showToast('کڕین تۆمارکرا', 'success');
 }
 function deletePurchase(id) {
-  purchases = purchases.filter(p => p.id !== id);
+  purchases = purchases.filter(function(p){ return p.id !== id; });
   saveAll();
   renderPurchases(document.getElementById('sectionContent'));
   showToast('سڕایەوە', 'success');
 }
 
 /* ============================================================
-   DASHBOARD MODULE (داشبۆرد + قازانج)
+   DASHBOARD MODULE
    ============================================================ */
 function renderDashboard(c) {
-  const today = new Date().toDateString();
-  const todaySales = sales.filter(s => new Date(s.date).toDateString() === today);
-  const totalSales = sales.reduce((s,x) => s + x.total, 0);
-  const todaySalesTotal = todaySales.reduce((s,x) => s + x.total, 0);
-  const totalPurchases = purchases.reduce((s,x) => s + x.cost, 0);
-  const todayPurchases = purchases.filter(p => new Date(p.date).toDateString() === today).reduce((s,x) => s + x.cost, 0);
-  const damagedCost = 0;
-  const cashSpent = 0;
-  const profit = cashSpent + totalPurchases + damagedCost - totalSales;
-  const todayProfit = 0 + todayPurchases + 0 - todaySalesTotal;
+  var today = new Date().toDateString();
+  var todaySales = sales.filter(function(s){ return new Date(s.date).toDateString() === today; });
+  var totalSales = sales.reduce(function(s,x){ return s + x.total; }, 0);
+  var todaySalesTotal = todaySales.reduce(function(s,x){ return s + x.total; }, 0);
+  var totalPurchases = purchases.reduce(function(s,x){ return s + x.cost; }, 0);
+  var todayPurchases = purchases.filter(function(p){ return new Date(p.date).toDateString() === today; }).reduce(function(s,x){ return s + x.cost; }, 0);
+  var damagedCost = 0;
+  var cashSpent = 0;
+  var profit = cashSpent + totalPurchases + damagedCost - totalSales;
+  var todayProfit = 0 + todayPurchases + 0 - todaySalesTotal;
 
-  const cards = [
+  var cards = [
     { t:'کۆی گشتی فرۆشتن', v:fmt(totalSales)+' د.ع', i:'fa-solid fa-sack-dollar', g:'from-emerald-500 to-teal-400', s:'rgba(16,185,129,.42)' },
     { t:'فرۆشتنی ئەمڕۆ', v:fmt(todaySalesTotal)+' د.ع', i:'fa-solid fa-calendar-day', g:'from-cyan-500 to-blue-500', s:'rgba(6,182,212,.42)' },
     { t:'کۆی کڕینی نەقدی', v:fmt(totalPurchases)+' د.ع', i:'fa-solid fa-money-bill-wave', g:'from-amber-500 to-orange-500', s:'rgba(245,158,11,.42)' },
@@ -881,103 +837,96 @@ function renderDashboard(c) {
     { t:'قازانجی ئەمڕۆ', v:fmt(todayProfit)+' د.ع', i:'fa-solid fa-arrow-trend-up', g:'from-purple-500 to-indigo-600', s:'rgba(139,92,246,.42)' }
   ];
 
-  const formulas = `<div class="mt-6 glass-panel rounded-2xl p-5 border border-cyan-500/15">
-    <div class="flex items-center gap-2 mb-2 text-cyan-300 font-bold text-sm"><i class="fa-solid fa-calculator"></i> فۆرمولای قازانج</div>
-    <p class="text-xs text-slate-400 leading-relaxed">
-      <span class="text-amber-300">قازانج</span> =
-      <span class="text-slate-300">کۆی پارەی سەرف کراو</span> +
-      <span class="text-slate-300">کۆی کڕینی نەقدی</span> +
-      <span class="text-slate-300">کۆی کاڵای تێکچوو</span> −
-      <span class="text-emerald-300">کۆی فرۆشتن</span>
-    </p>
-  </div>`;
+  var cardsHtml = cards.map(function(k){
+    return '<div class="glass-panel rounded-[1.75rem] p-6 relative overflow-hidden group hover:scale-[1.02] transition-transform">' +
+      '<div class="absolute -top-8 -left-8 w-32 h-32 rounded-full bg-gradient-to-br ' + k.g + ' opacity-15 blur-2xl"></div>' +
+      '<div class="relative flex items-start justify-between">' +
+        '<div>' +
+          '<p class="text-xs text-slate-400 mb-1.5">' + k.t + '</p>' +
+          '<p class="text-2xl font-black text-white">' + k.v + '</p>' +
+        '</div>' +
+        '<div class="w-12 h-12 rounded-2xl bg-gradient-to-br ' + k.g + ' flex items-center justify-center text-white text-xl shadow-lg" style="box-shadow:0 10px 25px -5px ' + k.s + '"><i class="' + k.i + '"></i></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
 
-  c.innerHTML = `
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      ${cards.map(k => `
-        <div class="glass-panel rounded-[1.75rem] p-6 relative overflow-hidden group hover:scale-[1.02] transition-transform">
-          <div class="absolute -top-8 -left-8 w-32 h-32 rounded-full bg-gradient-to-br ${k.g} opacity-15 blur-2xl"></div>
-          <div class="relative flex items-start justify-between">
-            <div>
-              <p class="text-xs text-slate-400 mb-1.5">${k.t}</p>
-              <p class="text-2xl font-black text-white">${k.v}</p>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${k.g} flex items-center justify-center text-white text-xl shadow-lg" style="box-shadow:0 10px 25px -5px ${k.s}">
-              <i class="${k.i}"></i>
-            </div>
-          </div>
-        </div>`).join('')}
-    </div>
-    ${formulas}
-    <div class="mt-6 glass-panel rounded-[1.75rem] p-6">
-      <h3 class="text-lg font-black text-white mb-4"><i class="fa-solid fa-receipt text-emerald-400 ml-2"></i> دوایین فرۆشتنەکان</h3>
-      ${ sales.length ? `<div class="overflow-x-auto"><table class="data-table">
-        <thead><tr><th>ژمارە</th><th>بەروار</th><th>ژمارەی کاڵا</th><th>کۆی گشتی</th></tr></thead>
-        <tbody>${[...sales].reverse().slice(0,10).map(s => `
-          <tr>
-            <td class="font-mono text-xs text-cyan-300">#${s.id.slice(0,6).toUpperCase()}</td>
-            <td class="text-xs text-slate-400">${new Date(s.date).toLocaleString('en-GB')}</td>
-            <td>${s.items.reduce((a,i)=>a+i.qty,0)}</td>
-            <td class="text-emerald-300 font-bold">${fmt(s.total)} د.ع</td>
-          </tr>`).join('')}</tbody>
-      </table></div>` : `<p class="text-center text-slate-500 py-6 text-sm">هیچ فرۆشتنێک نییە</p>` }
-    </div>`;
+  var salesHtml = sales.length ? '<div class="overflow-x-auto"><table class="data-table"><thead><tr><th>ژمارە</th><th>بەروار</th><th>ژمارەی کاڵا</th><th>کۆی گشتی</th></tr></thead><tbody>' +
+    sales.slice().reverse().slice(0,10).map(function(s){
+      return '<tr>' +
+        '<td class="font-mono text-xs text-cyan-300">#' + s.id.slice(0,6).toUpperCase() + '</td>' +
+        '<td class="text-xs text-slate-400">' + new Date(s.date).toLocaleString('en-GB') + '</td>' +
+        '<td>' + s.items.reduce(function(a,i){ return a+i.qty; }, 0) + '</td>' +
+        '<td class="text-emerald-300 font-bold">' + fmt(s.total) + ' د.ع</td>' +
+      '</tr>';
+    }).join('') + '</tbody></table></div>' : '<p class="text-center text-slate-500 py-6 text-sm">هیچ فرۆشتنێک نییە</p>';
+
+  c.innerHTML =
+    '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">' + cardsHtml + '</div>' +
+    '<div class="mt-6 glass-panel rounded-2xl p-5 border border-cyan-500/15">' +
+      '<div class="flex items-center gap-2 mb-2 text-cyan-300 font-bold text-sm"><i class="fa-solid fa-calculator"></i> فۆرمولای قازانج</div>' +
+      '<p class="text-xs text-slate-400 leading-relaxed"><span class="text-amber-300">قازانج</span> = <span class="text-slate-300">کۆی پارەی سەرف کراو</span> + <span class="text-slate-300">کۆی کڕینی نەقدی</span> + <span class="text-slate-300">کۆی کاڵای تێکچوو</span> − <span class="text-emerald-300">کۆی فرۆشتن</span></p>' +
+    '</div>' +
+    '<div class="mt-6 glass-panel rounded-[1.75rem] p-6">' +
+      '<h3 class="text-lg font-black text-white mb-4"><i class="fa-solid fa-receipt text-emerald-400 ml-2"></i> دوایین فرۆشتنەکان</h3>' +
+      salesHtml +
+    '</div>';
 }
 
 /* ============================================================
-   SIMPLE PLACEHOLDER SECTIONS
+   PLACEHOLDER SECTIONS
    ============================================================ */
 function renderContacts(c) {
-  c.innerHTML = `<div class="glass-panel rounded-[2rem] p-10 text-center"><i class="fa-solid fa-users text-5xl text-violet-400/40 mb-4 block"></i><h3 class="text-xl font-black text-white mb-2">شەریکەکان و کەسەکان</h3><p class="text-slate-400 text-sm">ئەم بەشە لە وەشانی داهاتوودا تەواو دەکرێت.</p></div>`;
+  c.innerHTML = '<div class="glass-panel rounded-[2rem] p-10 text-center"><i class="fa-solid fa-users text-5xl text-violet-400/40 mb-4 block"></i><h3 class="text-xl font-black text-white mb-2">شەریکەکان و کەسەکان</h3><p class="text-slate-400 text-sm">ئەم بەشە لە وەشانی داهاتوودا تەواو دەکرێت.</p></div>';
 }
 function renderReturns(c) {
-  c.innerHTML = `<div class="glass-panel rounded-[2rem] p-10 text-center"><i class="fa-solid fa-rotate-left text-5xl text-amber-400/40 mb-4 block"></i><h3 class="text-xl font-black text-white mb-2">کاڵای گەڕاوە</h3><p class="text-slate-400 text-sm">ئەم بەشە لە وەشانی داهاتوودا تەواو دەکرێت.</p></div>`;
+  c.innerHTML = '<div class="glass-panel rounded-[2rem] p-10 text-center"><i class="fa-solid fa-rotate-left text-5xl text-amber-400/40 mb-4 block"></i><h3 class="text-xl font-black text-white mb-2">کاڵای گەڕاوە</h3><p class="text-slate-400 text-sm">ئەم بەشە لە وەشانی داهاتوودا تەواو دەکرێت.</p></div>';
 }
 function renderBarcode(c) {
-  c.innerHTML = `<div class="glass-panel rounded-[2rem] p-10 text-center"><i class="fa-solid fa-barcode text-5xl text-cyan-400/40 mb-4 block"></i><h3 class="text-xl font-black text-white mb-2">دروستکردنی بارکۆد</h3><p class="text-slate-400 text-sm">ئەم بەشە لە وەشانی داهاتوودا تەواو دەکرێت.</p></div>`;
+  c.innerHTML = '<div class="glass-panel rounded-[2rem] p-10 text-center"><i class="fa-solid fa-barcode text-5xl text-cyan-400/40 mb-4 block"></i><h3 class="text-xl font-black text-white mb-2">دروستکردنی بارکۆد</h3><p class="text-slate-400 text-sm">ئەم بەشە لە وەشانی داهاتوودا تەواو دەکرێت.</p></div>';
 }
 function renderSettings(c) {
-  c.innerHTML = `
-    <div class="glass-panel rounded-[2rem] p-6 sm:p-8 max-w-2xl mx-auto">
-      <h3 class="text-xl font-black text-white mb-5"><i class="fa-solid fa-gear text-slate-400 ml-2"></i> ڕێکخستنی گشتی</h3>
-      <label class="text-xs text-slate-400 mb-1.5 block">ناوی دوکان</label>
-      <input id="setShopName" value="${shopName}" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60 mb-4">
-      <button onclick="shopName=document.getElementById('setShopName').value.trim()||'دوکانی بەرگە مۆبایل'; saveAll(); showToast('ڕێکخستن پاشەکەوتکرا','success');" class="bg-gradient-to-l from-slate-600 to-slate-500 hover:from-slate-500 hover:to-slate-400 text-white font-black px-6 py-3 rounded-2xl transition-all active:scale-95">
-        <i class="fa-solid fa-floppy-disk ml-2"></i> پاشەکەوتکردن
-      </button>
-    </div>`;
+  c.innerHTML =
+    '<div class="glass-panel rounded-[2rem] p-6 sm:p-8 max-w-2xl mx-auto">' +
+      '<h3 class="text-xl font-black text-white mb-5"><i class="fa-solid fa-gear text-slate-400 ml-2"></i> ڕێکخستنی گشتی</h3>' +
+      '<label class="text-xs text-slate-400 mb-1.5 block">ناوی دوکان</label>' +
+      '<input id="setShopName" value="' + shopName + '" class="w-full bg-slate-950/60 border border-white/10 rounded-xl py-3 px-4 text-white outline-none focus:border-cyan-500/60 mb-4">' +
+      '<button onclick="saveShopName()" class="bg-gradient-to-l from-slate-600 to-slate-500 hover:from-slate-500 hover:to-slate-400 text-white font-black px-6 py-3 rounded-2xl transition-all active:scale-95"><i class="fa-solid fa-floppy-disk ml-2"></i> پاشەکەوتکردن</button>' +
+    '</div>';
+}
+function saveShopName() {
+  var v = document.getElementById('setShopName').value.trim();
+  shopName = v || 'دوکانی بەرگە مۆبایل';
+  saveAll();
+  showToast('ڕێکخستن پاشەکەوتکرا', 'success');
 }
 function renderBackup(c) {
-  c.innerHTML = `
-    <div class="glass-panel rounded-[2rem] p-6 sm:p-8 max-w-2xl mx-auto text-center">
-      <i class="fa-solid fa-cloud-arrow-up text-5xl text-teal-400/40 mb-4 block"></i>
-      <h3 class="text-xl font-black text-white mb-2">باکەپ و گەڕاندنەوە</h3>
-      <p class="text-slate-400 text-sm mb-6">داتاکان لە localStorage هەڵدەگیرێن. دەتوانیت پاشەکەوت بکەیت یان گەڕێنیتەوە.</p>
-      <div class="flex flex-wrap gap-3 justify-center">
-        <button onclick="exportBackup()" class="bg-gradient-to-l from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-black px-6 py-3 rounded-2xl transition-all active:scale-95"><i class="fa-solid fa-download ml-2"></i> هەناردەکردن</button>
-        <label class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-2xl cursor-pointer transition-all">
-          <i class="fa-solid fa-upload ml-2"></i> هاوردەکردن
-          <input type="file" accept=".json" class="hidden" onchange="importBackup(event)">
-        </label>
-      </div>
-    </div>`;
+  c.innerHTML =
+    '<div class="glass-panel rounded-[2rem] p-6 sm:p-8 max-w-2xl mx-auto text-center">' +
+      '<i class="fa-solid fa-cloud-arrow-up text-5xl text-teal-400/40 mb-4 block"></i>' +
+      '<h3 class="text-xl font-black text-white mb-2">باکەپ و گەڕاندنەوە</h3>' +
+      '<p class="text-slate-400 text-sm mb-6">داتاکان لە localStorage هەڵدەگیرێن.</p>' +
+      '<div class="flex flex-wrap gap-3 justify-center">' +
+        '<button onclick="exportBackup()" class="bg-gradient-to-l from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-black px-6 py-3 rounded-2xl transition-all active:scale-95"><i class="fa-solid fa-download ml-2"></i> هەناردەکردن</button>' +
+        '<label class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-2xl cursor-pointer transition-all"><i class="fa-solid fa-upload ml-2"></i> هاوردەکردن<input type="file" accept=".json" class="hidden" onchange="importBackup(event)"></label>' +
+      '</div>' +
+    '</div>';
 }
 function exportBackup() {
-  const data = { products, sales, purchases, shopName };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
-  const a = document.createElement('a');
+  var data = { products: products, sales: sales, purchases: purchases, shopName: shopName };
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+  var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `backup-${Date.now()}.json`;
+  a.download = 'backup-' + Date.now() + '.json';
   a.click();
   showToast('باکەپ هەناردە کرا', 'success');
 }
 function importBackup(e) {
-  const f = e.target.files[0];
+  var f = e.target.files[0];
   if (!f) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
+  var reader = new FileReader();
+  reader.onload = function(ev) {
     try {
-      const d = JSON.parse(ev.target.result);
+      var d = JSON.parse(ev.target.result);
       if (d.products) products = d.products;
       if (d.sales) sales = d.sales;
       if (d.purchases) purchases = d.purchases;
@@ -995,14 +944,14 @@ function importBackup(e) {
    ============================================================ */
 function handleLogin(e) {
   e.preventDefault();
-  const input = document.getElementById('passwordInput');
-  const errorBox = document.getElementById('loginError');
-  const loginCard = document.getElementById('loginCard');
+  var input = document.getElementById('passwordInput');
+  var errorBox = document.getElementById('loginError');
+  var loginCard = document.getElementById('loginCard');
   if (input.value === SYSTEM_PASSWORD) {
     errorBox.classList.add('hidden');
-    const lockScreen = document.getElementById('lockScreen');
-    lockScreen.classList.add('opacity-0','pointer-events-none','scale-105');
-    const mainApp = document.getElementById('mainApp');
+    var lockScreen = document.getElementById('lockScreen');
+    lockScreen.classList.add('opacity-0','pointer-events-none');
+    var mainApp = document.getElementById('mainApp');
     mainApp.classList.remove('opacity-0','pointer-events-none');
     renderAppGrid();
     showToast('بەخێربێیت! بە سەرکەوتوویی چوویتە ژوورەوە.', 'success');
@@ -1016,18 +965,18 @@ function handleLogin(e) {
   }
 }
 function lockSystem() {
-  const lockScreen = document.getElementById('lockScreen');
-  const mainApp = document.getElementById('mainApp');
+  var lockScreen = document.getElementById('lockScreen');
+  var mainApp = document.getElementById('mainApp');
   document.getElementById('passwordInput').value = '';
   document.getElementById('loginError').classList.add('hidden');
   goHome();
   mainApp.classList.add('opacity-0','pointer-events-none');
-  lockScreen.classList.remove('opacity-0','pointer-events-none','scale-105');
-  setTimeout(() => document.getElementById('passwordInput').focus(), 300);
+  lockScreen.classList.remove('opacity-0','pointer-events-none');
+  setTimeout(function(){ document.getElementById('passwordInput').focus(); }, 300);
 }
 function togglePasswordVisibility() {
-  const input = document.getElementById('passwordInput');
-  const icon = document.getElementById('eyeIcon');
+  var input = document.getElementById('passwordInput');
+  var icon = document.getElementById('eyeIcon');
   if (input.type === 'password') { input.type = 'text'; icon.className = 'fa-regular fa-eye-slash'; }
   else { input.type = 'password'; icon.className = 'fa-regular fa-eye'; }
 }
@@ -1036,12 +985,12 @@ function togglePasswordVisibility() {
    FIREBASE
    ============================================================ */
 function updateDbStatusUI(status) {
-  const lockDot = document.getElementById('lockDbDot');
-  const lockPing = document.getElementById('lockDbPing');
-  const lockText = document.getElementById('lockDbText');
-  const headerDot = document.getElementById('headerDbDot');
-  const headerPing = document.getElementById('headerDbPing');
-  const headerText = document.getElementById('headerDbText');
+  var lockDot = document.getElementById('lockDbDot');
+  var lockPing = document.getElementById('lockDbPing');
+  var lockText = document.getElementById('lockDbText');
+  var headerDot = document.getElementById('headerDbDot');
+  var headerPing = document.getElementById('headerDbPing');
+  var headerText = document.getElementById('headerDbText');
 
   if (status === 'connected') {
     lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
@@ -1060,53 +1009,56 @@ function updateDbStatusUI(status) {
     headerText.className = 'text-rose-400 font-medium';
   }
 }
-async function testFirebaseConnection(showNotice = false) {
+function testFirebaseConnection(showNotice) {
   updateDbStatusUI('checking');
-  try {
-    const response = await fetch(`${FIREBASE_DB_URL}/system_status.json`);
-    if (response.ok) {
-      updateDbStatusUI('connected');
-      if (showNotice) showToast('پەیوەندی بە Firebase سەرکەوتووە!', 'success');
-    } else throw new Error();
-  } catch (err) {
-    updateDbStatusUI('error');
-    if (showNotice) showToast('نەتوانرا پەیوەندی بە Firebase بکرێت.', 'error');
-  }
-}
-async function recordLoginToFirebase() {
-  try {
-    await fetch(`${FIREBASE_DB_URL}/system_status.json`, {
-      method:'PATCH',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({ last_login:new Date().toISOString(), status:'online', app_name:'Mobile Cover Shop System' })
+  fetch(FIREBASE_DB_URL + '/system_status.json')
+    .then(function(response){
+      if (response.ok) {
+        updateDbStatusUI('connected');
+        if (showNotice) showToast('پەیوەندی بە Firebase سەرکەوتووە!', 'success');
+      } else { throw new Error(); }
+    })
+    .catch(function(){
+      updateDbStatusUI('error');
+      if (showNotice) showToast('نەتوانرا پەیوەندی بە Firebase بکرێت.', 'error');
     });
-    updateDbStatusUI('connected');
-  } catch (err) { updateDbStatusUI('error'); }
+}
+function recordLoginToFirebase() {
+  fetch(FIREBASE_DB_URL + '/system_status.json', {
+    method: 'PATCH',
+    headers: { 'Content-Type':'application/json' },
+    body: JSON.stringify({ last_login: new Date().toISOString(), status:'online', app_name:'Mobile Cover Shop System' })
+  }).then(function(){ updateDbStatusUI('connected'); })
+    .catch(function(){ updateDbStatusUI('error'); });
 }
 
 /* ============================================================
    CLOCK + TOAST + INIT
    ============================================================ */
 function updateClock() {
-  const now = new Date();
-  document.getElementById('liveClock').textContent = now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  document.getElementById('liveDate').textContent = now.toLocaleDateString('en-GB',{year:'numeric',month:'2-digit',day:'2-digit'});
+  var now = new Date();
+  var c = document.getElementById('liveClock');
+  var d = document.getElementById('liveDate');
+  if (c) c.textContent = now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  if (d) d.textContent = now.toLocaleDateString('en-GB',{year:'numeric',month:'2-digit',day:'2-digit'});
 }
-let toastTimer;
-function showToast(message, type='success') {
-  const toast = document.getElementById('toast');
-  const toastMsg = document.getElementById('toastMessage');
-  const toastIcon = document.getElementById('toastIcon');
+var toastTimer;
+function showToast(message, type) {
+  type = type || 'success';
+  var toast = document.getElementById('toast');
+  var toastMsg = document.getElementById('toastMessage');
+  var toastIcon = document.getElementById('toastIcon');
+  if (!toast) return;
   toastMsg.textContent = message;
   toastIcon.className = type === 'success'
     ? 'fa-solid fa-circle-check text-emerald-400 text-lg'
     : 'fa-solid fa-circle-exclamation text-rose-400 text-lg';
   toast.classList.remove('opacity-0','translate-y-4');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.add('opacity-0','translate-y-4'), 3000);
+  toastTimer = setTimeout(function(){ toast.classList.add('opacity-0','translate-y-4'); }, 3000);
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', function() {
   updateClock();
   setInterval(updateClock, 1000);
   testFirebaseConnection(false);

@@ -163,7 +163,6 @@ body {
   #receiptPrint { position: absolute; left: 0; top: 0; width: 100%; color: #000 !important; background: #fff !important; padding: 20px; font-family: 'Vazirmatn', sans-serif; }
   #receiptPrint .no-print { display: none !important; }
 }
-.receipt-logo-img { filter: none; }
 </style>
 </head>
 <body class="relative flex flex-col justify-between">
@@ -447,7 +446,7 @@ function renderProducts(c) {
           <div class="relative flex-1">
             <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
             <input id="prodSearch" placeholder="گەڕان بە ناو یان بارکۆد..." value="${productSearch}"
-              oninput="productSearch=this.value; renderProducts(document.getElementById('sectionContent'))"
+              oninput="productSearch=this.value; drawProductRows()"
               class="w-full bg-slate-950/60 border border-white/10 rounded-2xl py-3 pr-11 pl-4 text-white placeholder-slate-500 outline-none focus:border-cyan-500/60">
           </div>
           <button onclick="openProductModal()" class="flex items-center gap-2 bg-gradient-to-l from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold px-5 py-3 rounded-2xl shadow-lg shadow-fuchsia-500/30 transition-all active:scale-95 whitespace-nowrap">
@@ -738,7 +737,6 @@ function checkout() {
     total,
     shopName
   };
-  // Decrement stock
   cart.forEach(i => {
     const p = products.find(x => x.id === i.id);
     if (p) p.qty -= i.qty;
@@ -869,8 +867,8 @@ function renderDashboard(c) {
   const todaySalesTotal = todaySales.reduce((s,x) => s + x.total, 0);
   const totalPurchases = purchases.reduce((s,x) => s + x.cost, 0);
   const todayPurchases = purchases.filter(p => new Date(p.date).toDateString() === today).reduce((s,x) => s + x.cost, 0);
-  const damagedCost = 0; // placeholder future
-  const cashSpent = 0;   // placeholder future
+  const damagedCost = 0;
+  const cashSpent = 0;
   const profit = cashSpent + totalPurchases + damagedCost - totalSales;
   const todayProfit = 0 + todayPurchases + 0 - todaySalesTotal;
 

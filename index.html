@@ -5,13 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سیستەمی دوکانی بەرگە مۆبایل</title>
     
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- FontAwesome 6 CDN for crisp icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Google Fonts: Vazirmatn (Clean & Modern Kurdish/Arabic Font) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,27 +16,15 @@
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Vazirmatn', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: '#06080f',
-                        glass: 'rgba(17, 24, 39, 0.55)',
-                    }
+                    fontFamily: { sans: ['Vazirmatn', 'sans-serif'] },
+                    colors: { obsidian: '#06080f', glass: 'rgba(17, 24, 39, 0.55)' }
                 }
             }
         }
     </script>
 
     <style>
-        /* =========================================
-           Global Styling & Animated Background
-           ========================================= */
-        * {
-            font-family: 'Vazirmatn', sans-serif;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
+        * { font-family: 'Vazirmatn', sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
 
         body {
             background-color: #05070e;
@@ -54,48 +37,25 @@
                 radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
         }
 
-        /* Subtle Futuristic Grid Overlay */
         .bg-grid {
-            position: fixed;
-            inset: 0;
+            position: fixed; inset: 0;
             background-image: 
                 linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             background-size: 48px 48px;
-            pointer-events: none;
-            z-index: 0;
+            pointer-events: none; z-index: 0;
             mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
         }
 
-        /* Floating Glowing Ambient Orbs */
         .orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(110px);
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0.45;
+            position: fixed; border-radius: 50%; filter: blur(110px);
+            z-index: 0; pointer-events: none; opacity: 0.45;
             animation: floatOrb 18s ease-in-out infinite alternate;
+            will-change: transform;
         }
-        .orb-1 {
-            width: 420px; height: 420px;
-            background: linear-gradient(135deg, #4f46e5, #06b6d4);
-            top: -100px; right: -80px;
-            animation-delay: 0s;
-        }
-        .orb-2 {
-            width: 380px; height: 380px;
-            background: linear-gradient(135deg, #ec4899, #8b5cf6);
-            bottom: -100px; left: -60px;
-            animation-delay: -6s;
-        }
-        .orb-3 {
-            width: 300px; height: 300px;
-            background: linear-gradient(135deg, #10b981, #3b82f6);
-            top: 40%; left: 35%;
-            opacity: 0.22;
-            animation-delay: -11s;
-        }
+        .orb-1 { width: 420px; height: 420px; background: linear-gradient(135deg, #4f46e5, #06b6d4); top: -100px; right: -80px; }
+        .orb-2 { width: 380px; height: 380px; background: linear-gradient(135deg, #ec4899, #8b5cf6); bottom: -100px; left: -60px; animation-delay: -6s; }
+        .orb-3 { width: 300px; height: 300px; background: linear-gradient(135deg, #10b981, #3b82f6); top: 40%; left: 35%; opacity: 0.22; animation-delay: -11s; }
 
         @keyframes floatOrb {
             0% { transform: translate(0, 0) scale(1); }
@@ -103,13 +63,9 @@
             100% { transform: translate(-35px, 40px) scale(0.95); }
         }
 
-        /* =========================================
-           Glassmorphism & App Icon Cards
-           ========================================= */
         .glass-panel {
             background: rgba(15, 23, 42, 0.58);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
@@ -117,29 +73,21 @@
         .app-card {
             position: relative;
             background: rgba(15, 23, 42, 0.62);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 1.75rem;
             transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-            overflow: hidden;
-            cursor: pointer;
+            overflow: hidden; cursor: pointer;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transform: translateZ(0);
         }
 
         .app-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 1.75rem;
-            padding: 1.5px;
+            content: ''; position: absolute; inset: 0; border-radius: 1.75rem; padding: 1.5px;
             background: linear-gradient(135deg, rgba(255,255,255,0.22), transparent 45%, var(--glow-color, #6366f1));
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
         }
 
         .app-card:hover {
@@ -147,58 +95,27 @@
             background: rgba(22, 33, 58, 0.78);
             box-shadow: 0 24px 55px -12px var(--glow-shadow, rgba(99, 102, 241, 0.38)), inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
-
-        .app-card:hover::before {
-            opacity: 1;
-        }
-
-        .app-card:active {
-            transform: translateY(-4px) scale(0.98);
-        }
+        .app-card:hover::before { opacity: 1; }
+        .app-card:active { transform: translateY(-4px) scale(0.98); }
 
         .app-card .icon-box {
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
         }
+        .app-card:hover .icon-box { transform: scale(1.12) rotate(-3deg); }
 
-        .app-card:hover .icon-box {
-            transform: scale(1.12) rotate(-3deg);
-        }
-
-        /* Shimmer effect on card hover */
         .app-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 60%;
-            height: 100%;
+            content: ''; position: absolute; top: 0; left: -120%;
+            width: 60%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-            transform: skewX(-25deg);
-            transition: 0.7s;
-            pointer-events: none;
+            transform: skewX(-25deg); transition: 0.7s; pointer-events: none;
         }
-        .app-card:hover::after {
-            left: 140%;
-        }
+        .app-card:hover::after { left: 140%; }
 
-        /* =========================================
-           Entrance & State Animations
-           ========================================= */
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(28px) scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(28px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
-
-        .stagger-in {
-            opacity: 0;
-            animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .stagger-in { opacity: 0; animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
         @keyframes shakeError {
             0%, 100% { transform: translateX(0); }
@@ -209,158 +126,384 @@
             75% { transform: translateX(-4px); }
             90% { transform: translateX(4px); }
         }
-        .shake {
-            animation: shakeError 0.5s ease-in-out;
-        }
+        .shake { animation: shakeError 0.5s ease-in-out; }
 
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 18px rgba(99, 102, 241, 0.35); }
-            50% { box-shadow: 0 0 36px rgba(236, 72, 153, 0.45); }
-        }
-        .lock-logo-glow {
-            animation: pulseGlow 3.2s ease-in-out infinite;
-        }
-
-        /* View transition animations */
-        .view-hidden {
-            display: none !important;
-        }
-        .view-animate-in {
-            animation: viewZoomIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .view-hidden { display: none !important; }
+        .view-animate-in { animation: viewZoomIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         @keyframes viewZoomIn {
             from { opacity: 0; transform: scale(0.96) translateY(16px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        /* Custom subtle scrollbar */
         ::-webkit-scrollbar { width: 7px; height: 7px; }
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
         ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.4); border-radius: 99px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.7); }
 
-        /* Animated skeleton placeholder bars */
         @keyframes shimmerBar {
             0% { background-position: -200% 0; }
             100% { background-position: 200% 0; }
         }
         .skeleton-bar {
             background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.03) 75%);
-            background-size: 200% 100%;
-            animation: shimmerBar 2.2s infinite linear;
+            background-size: 200% 100%; animation: shimmerBar 2.2s infinite linear;
+        }
+
+        /* =========================================
+           LOGIN – سووک و بێ گلیچ
+           ========================================= */
+        .login-screen {
+            position: fixed; inset: 0; z-index: 50;
+            display: flex; align-items: center; justify-content: center;
+            padding: 1rem; background: #02040a; overflow: hidden;
+            transform: translateZ(0);
+        }
+
+        /* Circuit background – سادەتر، بێ ئەنیمەیشنی گران */
+        .login-circuit {
+            position: absolute; inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(circle at center, black 25%, transparent 75%);
+            pointer-events: none;
+        }
+
+        /* Scanline – سووکتر */
+        .login-scanline {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, #06b6d4, #22d3ee, #06b6d4, transparent);
+            box-shadow: 0 0 12px #06b6d4;
+            animation: scanlineMove 5s linear infinite;
+            pointer-events: none; z-index: 1;
+            will-change: transform;
+        }
+
+        @keyframes scanlineMove {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* Floor – سادەتر */
+        .login-floor {
+            position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 35%;
+            background: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.12) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(400px) rotateX(60deg);
+            transform-origin: bottom;
+            mask-image: linear-gradient(to top, black, transparent);
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Data dots – کەمتر و سووکتر */
+        .login-dot {
+            position: absolute; width: 3px; height: 3px;
+            background: #06b6d4; border-radius: 50%;
+            box-shadow: 0 0 6px #06b6d4;
+            animation: dotRise 7s linear infinite;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        @keyframes dotRise {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+        }
+
+        .login-card {
+            position: relative; width: 100%; max-width: 400px; z-index: 2;
+            background: linear-gradient(180deg, rgba(8, 15, 28, 0.95) 0%, rgba(2, 6, 14, 0.98) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 16px;
+            padding: 2.5rem 2rem 2rem;
+            box-shadow:
+                0 0 0 1px rgba(6, 182, 212, 0.1),
+                0 0 30px rgba(6, 182, 212, 0.12),
+                0 30px 80px rgba(0, 0, 0, 0.9),
+                inset 0 0 60px rgba(6, 182, 212, 0.03);
+            overflow: hidden;
+            transform: translateZ(0);
+        }
+
+        .login-card::before {
+            content: ''; position: absolute;
+            top: 0; right: 0; width: 60px; height: 60px;
+            border-top: 2px solid #06b6d4; border-right: 2px solid #06b6d4;
+            border-radius: 0 16px 0 0;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+            pointer-events: none;
+        }
+
+        .login-card::after {
+            content: ''; position: absolute;
+            bottom: 0; left: 0; width: 60px; height: 60px;
+            border-bottom: 2px solid #06b6d4; border-left: 2px solid #06b6d4;
+            border-radius: 0 0 0 16px;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+            pointer-events: none;
+        }
+
+        /* Data bar – بێ ئەنیمەیشن بۆ کارایی باشتر */
+        .login-databar {
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent 0%, #06b6d4 25%, #22d3ee 50%, #06b6d4 75%, transparent 100%);
+            border-radius: 0 0 4px 4px;
+        }
+
+        .login-chip {
+            position: relative; width: 80px; height: 80px;
+            margin: 0 auto 1.5rem; border-radius: 16px;
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #22d3ee 100%);
+            display: flex; align-items: center; justify-content: center;
+            color: #02040a; font-size: 32px;
+            box-shadow:
+                0 0 25px rgba(6, 182, 212, 0.5),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .login-chip .status-led {
+            position: absolute; top: -6px; right: -6px;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: #10b981; border: 2px solid #02040a;
+            box-shadow: 0 0 10px #10b981;
+            animation: ledBlink 2s ease-in-out infinite;
+        }
+
+        @keyframes ledBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .login-heading { text-align: center; margin-bottom: 1.75rem; }
+
+        .login-heading h1 {
+            font-size: 1.35rem; font-weight: 800; color: #e0f2fe;
+            letter-spacing: 0.02em; margin-bottom: 0.4rem;
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+        }
+
+        .login-heading p {
+            font-size: 0.75rem; color: #0891b2; font-weight: 500;
+            letter-spacing: 0.05em;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+
+        .login-heading p::before,
+        .login-heading p::after {
+            content: ''; width: 20px; height: 1px;
+            background: linear-gradient(90deg, transparent, #0891b2);
+        }
+
+        .login-heading p::after {
+            background: linear-gradient(90deg, #0891b2, transparent);
+        }
+
+        .login-input-wrap { position: relative; margin-bottom: 1rem; }
+
+        .login-input-wrap .input-icon {
+            position: absolute; top: 50%; right: 16px;
+            transform: translateY(-50%); color: #0891b2;
+            font-size: 15px; pointer-events: none;
+            transition: color 0.25s; z-index: 2;
+        }
+
+        .login-input-wrap input {
+            width: 100%; height: 50px;
+            background: rgba(2, 6, 14, 0.95);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 10px;
+            padding: 0 46px 0 46px; color: #e0f2fe;
+            font-size: 0.95rem; text-align: center;
+            letter-spacing: 0.2em; outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .login-input-wrap input::placeholder {
+            color: #475569; letter-spacing: normal; font-size: 0.82rem;
+        }
+
+        .login-input-wrap input:focus {
+            border-color: #06b6d4;
+            box-shadow:
+                inset 0 2px 8px rgba(0, 0, 0, 0.6),
+                0 0 0 3px rgba(6, 182, 212, 0.2),
+                0 0 20px rgba(6, 182, 212, 0.25);
+        }
+
+        .login-input-wrap input:focus ~ .input-icon { color: #22d3ee; }
+
+        .login-input-wrap .eye-btn {
+            position: absolute; top: 50%; left: 10px;
+            transform: translateY(-50%); width: 34px; height: 34px;
+            display: flex; align-items: center; justify-content: center;
+            background: transparent; border: none; color: #0891b2;
+            font-size: 14px; cursor: pointer; border-radius: 8px;
+            transition: color 0.2s, background 0.2s; z-index: 2;
+        }
+
+        .login-input-wrap .eye-btn:hover {
+            color: #22d3ee; background: rgba(6, 182, 212, 0.1);
+        }
+
+        .login-err {
+            display: none; align-items: center; justify-content: center; gap: 8px;
+            background: rgba(244, 63, 94, 0.08);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fda4af; font-size: 0.73rem; font-weight: 500;
+            padding: 0.6rem; border-radius: 8px; margin-bottom: 1rem;
+        }
+        .login-err.show { display: flex; }
+
+        .login-submit {
+            position: relative; width: 100%; height: 50px;
+            border: none; border-radius: 10px;
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #22d3ee 100%);
+            color: #02040a; font-size: 0.95rem; font-weight: 800;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: transform 0.2s, box-shadow 0.3s;
+            overflow: hidden; letter-spacing: 0.05em;
+        }
+
+        .login-submit::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transition: left 0.7s;
+        }
+
+        .login-submit:hover::before { left: 100%; }
+
+        .login-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(34, 211, 238, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .login-submit:active { transform: translateY(0) scale(0.98); }
+        .login-submit i { transition: transform 0.3s; }
+        .login-submit:hover i { transform: translateX(-4px); }
+
+        .login-status {
+            margin-top: 1.5rem; padding-top: 1.25rem;
+            border-top: 1px solid rgba(6, 182, 212, 0.15);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            font-size: 0.7rem; color: #0891b2; font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+
+        .login-status .dot-wrap { position: relative; width: 8px; height: 8px; }
+        .login-status .dot {
+            position: absolute; inset: 0; border-radius: 50%;
+            background: #f59e0b;
+        }
+        .login-status .ping {
+            position: absolute; inset: 0; border-radius: 50%;
+            background: #fbbf24; opacity: 0.75;
+            animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+            75%, 100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Disable heavy animations on low-end devices */
+        @media (max-width: 640px) {
+            .login-dot { display: none; }
+            .login-floor { display: none; }
         }
     </style>
 </head>
 <body class="relative flex flex-col justify-between">
 
-    <!-- Animated Background Elements -->
     <div class="bg-grid"></div>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
 
-    <!-- =========================================
-         LOCK SCREEN / LOGIN OVERLAY
-         ========================================= -->
-    <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#05070e]/90 backdrop-blur-2xl transition-all duration-500">
-        <!-- Decorative inner glow ring -->
-        <div class="absolute w-[500px] h-[500px] rounded-full bg-indigo-600/15 blur-3xl pointer-events-none"></div>
+    <!-- LOGIN SCREEN -->
+    <div id="lockScreen" class="login-screen transition-all duration-500">
+        <div class="login-circuit"></div>
+        <div class="login-floor"></div>
+        <div class="login-scanline"></div>
 
-        <div id="loginCard" class="glass-panel relative w-full max-w-md rounded-[2.2rem] p-8 sm:p-10 text-center border border-white/10 shadow-2xl">
-            <!-- Top Animated Accent Line -->
-            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 rounded-b-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-pink-500"></div>
+        <div class="login-dot" style="left:10%;animation-delay:0s;animation-duration:8s;"></div>
+        <div class="login-dot" style="left:30%;animation-delay:1s;animation-duration:6s;"></div>
+        <div class="login-dot" style="left:50%;animation-delay:2s;animation-duration:9s;"></div>
+        <div class="login-dot" style="left:70%;animation-delay:0.5s;animation-duration:7s;"></div>
+        <div class="login-dot" style="left:90%;animation-delay:1.5s;animation-duration:10s;"></div>
 
-            <!-- Shop Emblem -->
-            <div class="mx-auto mb-6 w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 flex items-center justify-center text-white text-3xl shadow-xl lock-logo-glow">
-                <i class="fa-solid fa-mobile-screen-button"></i>
+        <div class="login-card" id="loginBox">
+            <div class="login-databar"></div>
+
+            <div class="login-chip">
+                <i class="fa-solid fa-microchip"></i>
+                <span class="status-led"></span>
             </div>
 
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-l from-white via-indigo-100 to-cyan-200 bg-clip-text text-transparent mb-2">
-                سیستەمی بەرگە مۆبایل
-            </h1>
-            <p class="text-slate-400 text-sm mb-8">
-                تکایە وشەی نهێنی بنووسە بۆ چوونە ژوورەوە
-            </p>
+            <div class="login-heading">
+                <h1>سیستەمی بەرگە مۆبایل</h1>
+                <p>سیستەمی پارێزراو</p>
+            </div>
 
-            <!-- Login Form -->
-            <form id="loginForm" class="space-y-5" onsubmit="handleLogin(event)">
-                <div class="relative group">
-                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-400 group-focus-within:text-cyan-400 transition-colors">
-                        <i class="fa-solid fa-lock"></i>
-                    </div>
-                    <input 
-                        type="password" 
-                        id="passwordInput" 
-                        placeholder="وشەی نهێنی..." 
-                        autocomplete="off"
-                        class="w-full bg-slate-950/60 border border-white/10 focus:border-indigo-500/80 focus:ring-4 focus:ring-indigo-500/20 rounded-2xl py-3.5 pr-11 pl-12 text-white placeholder-slate-500 outline-none transition-all duration-300 text-center tracking-widest text-base"
-                    >
-                    <button 
-                        type="button" 
-                        onclick="togglePasswordVisibility()" 
-                        class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 hover:text-white transition-colors"
-                        title="پیشاندان / شاردنەوە"
-                    >
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="login-input-wrap">
+                    <input type="password" id="passwordInput" placeholder="وشەی نهێنی..." autocomplete="off">
+                    <span class="input-icon"><i class="fa-solid fa-key"></i></span>
+                    <button type="button" class="eye-btn" onclick="togglePasswordVisibility()">
                         <i id="eyeIcon" class="fa-regular fa-eye"></i>
                     </button>
                 </div>
 
-                <!-- Error Message -->
-                <div id="loginError" class="hidden text-rose-400 text-xs font-medium bg-rose-500/10 border border-rose-500/20 rounded-xl py-2.5 px-3 flex items-center justify-center gap-2">
+                <div id="loginError" class="login-err">
                     <i class="fa-solid fa-circle-exclamation"></i>
-                    <span>وشەی نهێنی هەڵەیە! تکایە دووبارە هەوڵ بدەوە.</span>
+                    <span>وشەی نهێنی هەڵەیە! دووبارە هەوڵ بدەوە.</span>
                 </div>
 
-                <!-- Submit Button -->
-                <button 
-                    type="submit" 
-                    id="loginBtn"
-                    class="w-full relative overflow-hidden group bg-gradient-to-l from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2.5"
-                >
+                <button type="submit" class="login-submit">
                     <span>چوونە ژوورەوە</span>
-                    <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+                    <i class="fa-solid fa-arrow-left"></i>
                 </button>
             </form>
 
-            <!-- Live Firebase Mini Status inside Lock Screen -->
-            <div class="mt-7 pt-5 border-t border-white/5 flex items-center justify-center gap-2 text-xs text-slate-400">
-                <span class="relative flex h-2.5 w-2.5">
-                    <span id="lockDbPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                    <span id="lockDbDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+            <div class="login-status">
+                <span class="dot-wrap">
+                    <span id="lockDbPing" class="ping"></span>
+                    <span id="lockDbDot" class="dot"></span>
                 </span>
                 <span id="lockDbText">پشکنینی پەیوەندی بە Firebase...</span>
             </div>
         </div>
     </div>
 
-    <!-- =========================================
-         MAIN APPLICATION WRAPPER
-         ========================================= -->
+    <!-- MAIN APP -->
     <div id="mainApp" class="relative z-10 min-h-screen flex flex-col opacity-0 pointer-events-none transition-opacity duration-700">
 
-        <!-- Floating Top App Bar -->
         <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3">
             <div class="glass-panel rounded-3xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
-                
-                <!-- Brand & Shop Title -->
                 <div class="flex items-center gap-3.5 cursor-pointer group" onclick="goHome()">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center text-white text-lg shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
                         <i class="fa-solid fa-mobile-screen-button"></i>
                     </div>
                     <div>
-                        <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">
-                            سیستەمی بەڕێوەبردنی دوکانی بەرگە مۆبایل
-                        </h2>
-                        <p class="text-[11px] sm:text-xs text-slate-400">
-                            بەڕێوەبردنی مۆدێرن و خێرای کاروباری مۆبایل
-                        </p>
+                        <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">سیستەمی بەڕێوەبردنی دوکانی بەرگە مۆبایل</h2>
+                        <p class="text-[11px] sm:text-xs text-slate-400">بەڕێوەبردنی مۆدێرن و خێرای کاروباری مۆبایل</p>
                     </div>
                 </div>
 
-                <!-- Right Side Controls: Clock, Firebase Status, Lock Button -->
                 <div class="flex items-center gap-3 flex-wrap">
-                    
-                    <!-- Live Date & Clock Pill -->
                     <div class="hidden md:flex items-center gap-2.5 bg-slate-900/60 border border-white/5 rounded-2xl px-4 py-2 text-xs text-slate-300">
                         <i class="fa-regular fa-clock text-cyan-400"></i>
                         <span id="liveClock" class="font-bold text-white tracking-wider">00:00:00</span>
@@ -368,12 +511,8 @@
                         <span id="liveDate" class="text-slate-400">---</span>
                     </div>
 
-                    <!-- Firebase Connection Status Pill -->
-                    <button 
-                        onclick="testFirebaseConnection(true)" 
-                        title="کرتە بکە بۆ پشکنینی دووبارەی داتابەیس"
-                        class="flex items-center gap-2 bg-slate-900/60 hover:bg-slate-800/80 border border-white/10 rounded-2xl px-3.5 py-2 text-xs transition-all"
-                    >
+                    <button onclick="testFirebaseConnection(true)" title="کرتە بکە بۆ پشکنینی دووبارەی داتابەیس"
+                        class="flex items-center gap-2 bg-slate-900/60 hover:bg-slate-800/80 border border-white/10 rounded-2xl px-3.5 py-2 text-xs transition-all">
                         <span class="relative flex h-2.5 w-2.5">
                             <span id="headerDbPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                             <span id="headerDbDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
@@ -381,25 +520,17 @@
                         <span id="headerDbText" class="text-slate-300 font-medium">پەیوەندی...</span>
                     </button>
 
-                    <!-- Lock System Button -->
-                    <button 
-                        onclick="lockSystem()" 
-                        class="flex items-center gap-2 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 hover:text-rose-200 rounded-2xl px-4 py-2 text-xs font-bold transition-all active:scale-95"
-                    >
+                    <button onclick="lockSystem()"
+                        class="flex items-center gap-2 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 hover:text-rose-200 rounded-2xl px-4 py-2 text-xs font-bold transition-all active:scale-95">
                         <i class="fa-solid fa-lock"></i>
                         <span class="hidden sm:inline">قوفڵکردنی سیستەم</span>
                     </button>
                 </div>
-
             </div>
         </header>
 
-        <!-- =========================================
-             CENTERED APP HUB (HOME VIEW)
-             ========================================= -->
+        <!-- HOME VIEW -->
         <main id="homeView" class="flex-1 flex flex-col items-center justify-center w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-            
-            <!-- Subtle Welcome Heading -->
             <div class="text-center mb-10 stagger-in" style="animation-delay: 0.05s;">
                 <span class="inline-flex items-center gap-2 text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-3">
                     <i class="fa-solid fa-sparkles"></i>
@@ -410,19 +541,147 @@
                 </h1>
             </div>
 
-            <!-- 9 Centered App Icons Grid (3x3 balanced for Laptop/Desktop) -->
-            <div id="appGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7">
-                <!-- App cards are dynamically rendered via JavaScript for clean staggering & modularity -->
-            </div>
-
+            <div id="appGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7"></div>
         </main>
 
-        <!-- =========================================
-             SECTION WORKSPACE VIEW (EMPTY TEMPLATE)
-             ========================================= -->
+        <!-- WAREHOUSE TAB VIEW -->
+        <section id="warehouseView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center text-white text-2xl shadow-lg" style="box-shadow: 0 10px 25px -5px rgba(245,158,11,0.45);">
+                        <i class="fa-solid fa-warehouse"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">مخزن</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">بەڕێوەبردنی کاڵا و کۆگا</p>
+                    </div>
+                </div>
+
+                <button onclick="goHome()"
+                    class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-5 py-2.5 text-sm font-bold transition-all active:scale-95">
+                    <i class="fa-solid fa-house"></i>
+                    <span>گەڕانەوە بۆ سەرەتا</span>
+                </button>
+            </div>
+
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-10 flex-1 flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
+                <div class="absolute w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none" style="background-color:#f59e0b;"></div>
+
+                <div class="relative z-10 w-full max-w-4xl">
+                    <h3 class="text-center text-lg sm:text-xl font-bold text-white mb-8">
+                        <i class="fa-solid fa-boxes-stacked text-amber-400 ml-2"></i>
+                        بەشەکانی مخزن
+                    </h3>
+
+                    <div id="warehouseCards" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SALES TAB VIEW -->
+        <section id="salesView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-400 flex items-center justify-center text-white text-2xl shadow-lg" style="box-shadow: 0 10px 25px -5px rgba(16,185,129,0.45);">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">فرۆشتن</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">تۆمارکردن و بەڕێوەبردنی فرۆشتنەکان</p>
+                    </div>
+                </div>
+
+                <button onclick="goHome()"
+                    class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-5 py-2.5 text-sm font-bold transition-all active:scale-95">
+                    <i class="fa-solid fa-house"></i>
+                    <span>گەڕانەوە بۆ سەرەتا</span>
+                </button>
+            </div>
+
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-10 flex-1 flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
+                <div class="absolute w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none" style="background-color:#10b981;"></div>
+
+                <div class="relative z-10 w-full max-w-3xl">
+                    <h3 class="text-center text-lg sm:text-xl font-bold text-white mb-8">
+                        <i class="fa-solid fa-cart-shopping text-emerald-400 ml-2"></i>
+                        بەشەکانی فرۆشتن
+                    </h3>
+
+                    <div id="salesCards" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PURCHASES TAB VIEW -->
+        <section id="purchasesView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white text-2xl shadow-lg" style="box-shadow: 0 10px 25px -5px rgba(59,130,246,0.45);">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">کڕین</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">داواکاری و کڕینی کاڵای نوێ</p>
+                    </div>
+                </div>
+
+                <button onclick="goHome()"
+                    class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-5 py-2.5 text-sm font-bold transition-all active:scale-95">
+                    <i class="fa-solid fa-house"></i>
+                    <span>گەڕانەوە بۆ سەرەتا</span>
+                </button>
+            </div>
+
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-10 flex-1 flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
+                <div class="absolute w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none" style="background-color:#3b82f6;"></div>
+
+                <div class="relative z-10 w-full max-w-3xl">
+                    <h3 class="text-center text-lg sm:text-xl font-bold text-white mb-8">
+                        <i class="fa-solid fa-bag-shopping text-sky-400 ml-2"></i>
+                        بەشەکانی کڕین
+                    </h3>
+
+                    <div id="purchasesCards" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTS TAB VIEW -->
+        <section id="contactsView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white text-2xl shadow-lg" style="box-shadow: 0 10px 25px -5px rgba(139,92,246,0.45);">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">شەریکەکان و کەسەکان</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">لیستی کڕیار، فرۆشیار و شەریکەکان</p>
+                    </div>
+                </div>
+
+                <button onclick="goHome()"
+                    class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-5 py-2.5 text-sm font-bold transition-all active:scale-95">
+                    <i class="fa-solid fa-house"></i>
+                    <span>گەڕانەوە بۆ سەرەتا</span>
+                </button>
+            </div>
+
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-10 flex-1 flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
+                <div class="absolute w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none" style="background-color:#8b5cf6;"></div>
+
+                <div class="relative z-10 w-full max-w-3xl">
+                    <h3 class="text-center text-lg sm:text-xl font-bold text-white mb-8">
+                        <i class="fa-solid fa-users text-violet-400 ml-2"></i>
+                        بەشەکانی شەریکەکان و کەسەکان
+                    </h3>
+
+                    <div id="contactsCards" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION VIEW -->
         <section id="sectionView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            
-            <!-- Workspace Header -->
             <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
                     <div id="secIconBox" class="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg">
@@ -434,44 +693,34 @@
                     </div>
                 </div>
 
-                <button 
-                    onclick="goHome()" 
-                    class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-5 py-2.5 text-sm font-bold transition-all active:scale-95"
-                >
+                <button onclick="goHome()"
+                    class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-5 py-2.5 text-sm font-bold transition-all active:scale-95">
                     <i class="fa-solid fa-house"></i>
                     <span>گەڕانەوە بۆ سەرەتا</span>
                 </button>
             </div>
 
-            <!-- Empty Placeholder Workspace -->
             <div class="glass-panel rounded-[2rem] p-8 sm:p-12 flex-1 flex flex-col items-center justify-center text-center min-h-[380px] relative overflow-hidden">
-                <!-- Subtle animated glow inside empty workspace -->
                 <div id="secBgGlow" class="absolute w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none"></div>
 
                 <div class="relative z-10 max-w-md mx-auto">
-                    <div id="secCenterIcon" class="mx-auto mb-6 w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl text-slate-300 shadow-inner">
+                    <div class="mx-auto mb-6 w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl text-slate-300 shadow-inner">
                         <i id="secPlaceholderIcon" class="fa-solid fa-layer-group"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">
-                        ئەم بەشە ئامادەیە بۆ زیادکردنی داتا
-                    </h3>
+                    <h3 class="text-xl font-bold text-white mb-2">ئەم بەشە ئامادەیە بۆ زیادکردنی داتا</h3>
                     <p class="text-slate-400 text-sm leading-relaxed mb-8">
                         دیزاین و ڕووکاری ئەم بەشە ئامادەکراوە و دەتوانیت لە داهاتوودا فۆرم، خشتە و کردارە پەیوەندیدارەکان بە داتابەیسی Firebase لەم شوێنەدا زیاد بکەیت.
                     </p>
 
-                    <!-- Firebase Quick Action for Settings / Backup / Security -->
                     <div id="secDbAction" class="hidden">
-                        <button 
-                            onclick="syncStatusToFirebase()" 
-                            class="inline-flex items-center gap-2.5 bg-gradient-to-l from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold px-6 py-3 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all active:scale-95 text-sm"
-                        >
+                        <button onclick="syncStatusToFirebase()"
+                            class="inline-flex items-center gap-2.5 bg-gradient-to-l from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold px-6 py-3 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all active:scale-95 text-sm">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                             <span>هاوکاتکردن لەگەڵ Firebase</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Minimal Animated Placeholder Skeleton Cards -->
                 <div class="relative z-10 w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
                     <div class="h-24 rounded-2xl border border-white/5 p-4 flex flex-col justify-between skeleton-bar">
                         <div class="w-10 h-2.5 rounded-full bg-white/10"></div>
@@ -489,7 +738,6 @@
             </div>
         </section>
 
-        <!-- Minimal Footer -->
         <footer class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center">
             <p class="text-[11px] text-slate-500">
                 سیستەمی بەڕێوەبردنی دوکانی بەرگە مۆبایل &copy; 2026 — پەیوەست بە Firebase Realtime Database
@@ -497,7 +745,6 @@
         </footer>
     </div>
 
-    <!-- Custom Toast Notification Container -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
         <div class="glass-panel rounded-2xl px-5 py-3 flex items-center gap-3 border border-white/15 shadow-2xl">
             <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
@@ -505,152 +752,126 @@
         </div>
     </div>
 
-    <!-- =========================================
-         APPLICATION JAVASCRIPT
-         ========================================= -->
     <script>
-        // -----------------------------------------
-        // Configuration
-        // -----------------------------------------
         const SYSTEM_PASSWORD = "farzad1234";
         const FIREBASE_DB_URL = "https://systam-mobil-default-rtdb.firebaseio.com";
 
-        // Exact 9 App Modules requested by the user
         const APP_MODULES = [
-            {
-                id: 'sales',
-                title: 'فرۆشتن',
-                subtitle: 'تۆمارکردن و بەڕێوەبردنی فرۆشتنەکان',
-                icon: 'fa-solid fa-cart-shopping',
-                gradient: 'from-emerald-500 to-teal-400',
-                glowColor: '#10b981',
-                glowShadow: 'rgba(16, 185, 129, 0.42)',
-                hasDbSync: false
-            },
-            {
-                id: 'purchases',
-                title: 'کڕین',
-                subtitle: 'داواکاری و کڕینی کاڵای نوێ',
-                icon: 'fa-solid fa-bag-shopping',
-                gradient: 'from-sky-500 to-blue-600',
-                glowColor: '#3b82f6',
-                glowShadow: 'rgba(59, 130, 246, 0.42)',
-                hasDbSync: false
-            },
-            {
-                id: 'contacts',
-                title: 'شەریکەکان و کەسەکان',
-                subtitle: 'لیستی کڕیار، فرۆشیار و شەریکەکان',
-                icon: 'fa-solid fa-users',
-                gradient: 'from-violet-500 to-purple-600',
-                glowColor: '#8b5cf6',
-                glowShadow: 'rgba(139, 92, 246, 0.42)',
-                hasDbSync: false
-            },
-            {
-                id: 'returns',
-                title: 'کاڵای گەڕاوە',
-                subtitle: 'تۆمارکردنی کاڵا گەڕاوە و گۆڕاوەکان',
-                icon: 'fa-solid fa-rotate-left',
-                gradient: 'from-amber-500 to-orange-500',
-                glowColor: '#f59e0b',
-                glowShadow: 'rgba(245, 158, 11, 0.42)',
-                hasDbSync: false
-            },
-            {
-                id: 'dashboard',
-                title: 'داشبۆرد',
-                subtitle: 'ئامار، ڕاپۆرت و شیکاری فرۆشتن',
-                icon: 'fa-solid fa-chart-pie',
-                gradient: 'from-pink-500 to-rose-500',
-                glowColor: '#ec4899',
-                glowShadow: 'rgba(236, 72, 153, 0.42)',
-                hasDbSync: false
-            },
-            {
-                id: 'settings',
-                title: 'رێکخستن',
-                subtitle: 'ڕێکخستنی گشتی و تایبەتمەندییەکان',
-                icon: 'fa-solid fa-gear',
-                gradient: 'from-slate-400 to-slate-600',
-                glowColor: '#94a3b8',
-                glowShadow: 'rgba(148, 163, 184, 0.35)',
-                hasDbSync: true
-            },
-            {
-                id: 'barcode',
-                title: 'دروستکردنی بارکۆد',
-                subtitle: 'چاپکردن و دروستکردنی بارکۆد بۆ کاڵا',
-                icon: 'fa-solid fa-barcode',
-                gradient: 'from-cyan-400 to-indigo-500',
-                glowColor: '#06b6d4',
-                glowShadow: 'rgba(6, 182, 212, 0.42)',
-                hasDbSync: false
-            },
-            {
-                id: 'security',
-                title: 'ئاسایش',
-                subtitle: 'وشەی نهێنی و پاراستنی سیستەم',
-                icon: 'fa-solid fa-shield-halved',
-                gradient: 'from-red-500 to-pink-600',
-                glowColor: '#ef4444',
-                glowShadow: 'rgba(239, 68, 68, 0.42)',
-                hasDbSync: true
-            },
-            {
-                id: 'backup',
-                title: 'باکەپ',
-                subtitle: 'پاشەکەوتکردن و گەڕاندنەوەی داتاکان',
-                icon: 'fa-solid fa-cloud-arrow-up',
-                gradient: 'from-teal-400 to-emerald-600',
-                glowColor: '#14b8a6',
-                glowShadow: 'rgba(20, 184, 166, 0.42)',
-                hasDbSync: true
-            }
+            { id: 'sales', title: 'فرۆشتن', subtitle: 'تۆمارکردن و بەڕێوەبردنی فرۆشتنەکان', icon: 'fa-solid fa-cart-shopping', gradient: 'from-emerald-500 to-teal-400', glowColor: '#10b981', glowShadow: 'rgba(16, 185, 129, 0.42)', hasDbSync: false },
+            { id: 'purchases', title: 'کڕین', subtitle: 'داواکاری و کڕینی کاڵای نوێ', icon: 'fa-solid fa-bag-shopping', gradient: 'from-sky-500 to-blue-600', glowColor: '#3b82f6', glowShadow: 'rgba(59, 130, 246, 0.42)', hasDbSync: false },
+            { id: 'contacts', title: 'شەریکەکان و کەسەکان', subtitle: 'لیستی کڕیار، فرۆشیار و شەریکەکان', icon: 'fa-solid fa-users', gradient: 'from-violet-500 to-purple-600', glowColor: '#8b5cf6', glowShadow: 'rgba(139, 92, 246, 0.42)', hasDbSync: false },
+            { id: 'dashboard', title: 'داشبۆرد', subtitle: 'ئامار، ڕاپۆرت و شیکاری فرۆشتن', icon: 'fa-solid fa-chart-pie', gradient: 'from-pink-500 to-rose-500', glowColor: '#ec4899', glowShadow: 'rgba(236, 72, 153, 0.42)', hasDbSync: false },
+            { id: 'settings', title: 'رێکخستن', subtitle: 'ڕێکخستنی گشتی و تایبەتمەندییەکان', icon: 'fa-solid fa-gear', gradient: 'from-slate-400 to-slate-600', glowColor: '#94a3b8', glowShadow: 'rgba(148, 163, 184, 0.35)', hasDbSync: true },
+            { id: 'barcode', title: 'دروستکردنی بارکۆد', subtitle: 'چاپکردن و دروستکردنی بارکۆد بۆ کاڵا', icon: 'fa-solid fa-barcode', gradient: 'from-cyan-400 to-indigo-500', glowColor: '#06b6d4', glowShadow: 'rgba(6, 182, 212, 0.42)', hasDbSync: false },
+            { id: 'security', title: 'ئاسایش', subtitle: 'وشەی نهێنی و پاراستنی سیستەم', icon: 'fa-solid fa-shield-halved', gradient: 'from-red-500 to-pink-600', glowColor: '#ef4444', glowShadow: 'rgba(239, 68, 68, 0.42)', hasDbSync: true },
+            { id: 'backup', title: 'باکەپ', subtitle: 'پاشەکەوتکردن و گەڕاندنەوەی داتاکان', icon: 'fa-solid fa-cloud-arrow-up', gradient: 'from-teal-400 to-emerald-600', glowColor: '#14b8a6', glowShadow: 'rgba(20, 184, 166, 0.42)', hasDbSync: true },
+            { id: 'warehouse', title: 'مخزن', subtitle: 'بەڕێوەبردنی کاڵا و کۆگا', icon: 'fa-solid fa-warehouse', gradient: 'from-amber-400 to-yellow-600', glowColor: '#f59e0b', glowShadow: 'rgba(245, 158, 11, 0.45)', hasDbSync: false }
         ];
 
-        // -----------------------------------------
-        // Render App Grid
-        // -----------------------------------------
+        const WAREHOUSE_MODULES = [
+            { id: 'warehouse-items', title: 'کاڵاکان', subtitle: 'لیستی هەموو کاڵاکان', icon: 'fa-solid fa-boxes-stacked', gradient: 'from-blue-500 to-indigo-600', glowColor: '#3b82f6', glowShadow: 'rgba(59, 130, 246, 0.42)' },
+            { id: 'warehouse-damaged', title: 'جەردی کاڵاکان', subtitle: 'کاڵاکانی تێکچوو و خراپبوو', icon: 'fa-solid fa-triangle-exclamation', gradient: 'from-red-500 to-orange-600', glowColor: '#ef4444', glowShadow: 'rgba(239, 68, 68, 0.42)' },
+            { id: 'warehouse-consumed', title: 'کاڵاکەم بووەکان', subtitle: 'کاڵاکانی کەمبووەوە', icon: 'fa-solid fa-arrow-trend-down', gradient: 'from-yellow-500 to-amber-600', glowColor: '#eab308', glowShadow: 'rgba(234, 179, 8, 0.42)' },
+            { id: 'warehouse-broken', title: 'کاڵا تێکچووەکان', subtitle: 'کاڵاکانی تێکچوو و خراپبوو', icon: 'fa-solid fa-ban', gradient: 'from-rose-500 to-red-700', glowColor: '#e11d48', glowShadow: 'rgba(225, 29, 72, 0.42)' },
+            { id: 'warehouse-report', title: 'راپۆرتی کاڵاکان', subtitle: 'ئامار و ڕاپۆرتی کاڵاکان', icon: 'fa-solid fa-chart-bar', gradient: 'from-purple-500 to-indigo-600', glowColor: '#8b5cf6', glowShadow: 'rgba(139, 92, 246, 0.42)' }
+        ];
+
+        const SALES_MODULES = [
+            { id: 'sales-invoices', title: 'فاکتورەکان', subtitle: 'لیستی هەموو فاکتورەکان', icon: 'fa-solid fa-file-invoice', gradient: 'from-indigo-500 to-purple-600', glowColor: '#6366f1', glowShadow: 'rgba(99, 102, 241, 0.42)' },
+            { id: 'sales-new', title: 'فرۆشتن', subtitle: 'تۆمارکردنی فرۆشتنی نوێ', icon: 'fa-solid fa-cash-register', gradient: 'from-emerald-500 to-teal-500', glowColor: '#10b981', glowShadow: 'rgba(16, 185, 129, 0.42)' },
+            { id: 'sales-return', title: 'گەڕانەوەی فرۆشتن', subtitle: 'گەڕاندنەوەی کاڵای فرۆشراو', icon: 'fa-solid fa-rotate-left', gradient: 'from-amber-500 to-orange-600', glowColor: '#f59e0b', glowShadow: 'rgba(245, 158, 11, 0.42)' }
+        ];
+
+        const PURCHASES_MODULES = [
+            { id: 'purchases-new', title: 'کڕین', subtitle: 'تۆمارکردنی کڕینی نوێ', icon: 'fa-solid fa-cart-plus', gradient: 'from-sky-500 to-blue-600', glowColor: '#3b82f6', glowShadow: 'rgba(59, 130, 246, 0.42)' },
+            { id: 'purchases-return', title: 'گەڕانەوەی کڕین', subtitle: 'گەڕاندنەوەی کاڵای کڕراو', icon: 'fa-solid fa-rotate-left', gradient: 'from-amber-500 to-orange-600', glowColor: '#f59e0b', glowShadow: 'rgba(245, 158, 11, 0.42)' },
+            { id: 'purchases-invoices', title: 'فاکتورەکان', subtitle: 'لیستی هەموو فاکتورەکان', icon: 'fa-solid fa-file-invoice', gradient: 'from-indigo-500 to-purple-600', glowColor: '#6366f1', glowShadow: 'rgba(99, 102, 241, 0.42)' }
+        ];
+
+        const CONTACTS_MODULES = [
+            { id: 'contacts-people', title: 'کەسەکان', subtitle: 'لیستی کەسەکان و کڕیاران', icon: 'fa-solid fa-user', gradient: 'from-blue-500 to-cyan-600', glowColor: '#0ea5e9', glowShadow: 'rgba(14, 165, 233, 0.42)' },
+            { id: 'contacts-partners', title: 'شەریکەکان', subtitle: 'لیستی شەریکەکان و فرۆشیاران', icon: 'fa-solid fa-handshake', gradient: 'from-emerald-500 to-teal-600', glowColor: '#10b981', glowShadow: 'rgba(16, 185, 129, 0.42)' },
+            { id: 'contacts-report', title: 'راپۆرتی شەریکەکان و کەسەکان', subtitle: 'ئامار و ڕاپۆرتی شەریکەکان', icon: 'fa-solid fa-chart-line', gradient: 'from-pink-500 to-rose-600', glowColor: '#ec4899', glowShadow: 'rgba(236, 72, 153, 0.42)' }
+        ];
+
         function renderAppGrid() {
             const grid = document.getElementById('appGrid');
             grid.innerHTML = '';
-
             APP_MODULES.forEach((mod, index) => {
                 const delay = (index * 0.06 + 0.1).toFixed(2);
                 const card = document.createElement('div');
                 card.className = 'app-card stagger-in p-6 sm:p-7 flex flex-col items-center justify-center text-center group';
-                card.style.cssText = `
-                    animation-delay: ${delay}s;
-                    --glow-color: ${mod.glowColor};
-                    --glow-shadow: ${mod.glowShadow};
-                `;
-                card.onclick = () => openSection(mod);
-
+                card.style.cssText = `animation-delay: ${delay}s; --glow-color: ${mod.glowColor}; --glow-shadow: ${mod.glowShadow};`;
+                card.onclick = () => {
+                    if (mod.id === 'warehouse') openWarehouseTab();
+                    else if (mod.id === 'sales') openSalesTab();
+                    else if (mod.id === 'purchases') openPurchasesTab();
+                    else if (mod.id === 'contacts') openContactsTab();
+                    else openSection(mod);
+                };
                 card.innerHTML = `
-                    <div class="icon-box w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4"
-                         style="box-shadow: 0 12px 28px -6px ${mod.glowShadow};">
+                    <div class="icon-box w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4" style="box-shadow: 0 12px 28px -6px ${mod.glowShadow};">
                         <i class="${mod.icon}"></i>
                     </div>
-                    <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-100 transition-colors">
-                        ${mod.title}
-                    </h3>
-                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 line-clamp-1">
-                        ${mod.subtitle}
-                    </p>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-100 transition-colors">${mod.title}</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 line-clamp-1">${mod.subtitle}</p>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        // -----------------------------------------
-        // Navigation Functions
-        // -----------------------------------------
-        function openSection(mod) {
-            const homeView = document.getElementById('homeView');
-            const sectionView = document.getElementById('sectionView');
+        function renderCards(containerId, modules) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            modules.forEach((mod, index) => {
+                const delay = (index * 0.1 + 0.1).toFixed(2);
+                const card = document.createElement('div');
+                card.className = 'app-card stagger-in p-6 sm:p-8 flex flex-col items-center justify-center text-center group';
+                card.style.cssText = `animation-delay: ${delay}s; --glow-color: ${mod.glowColor}; --glow-shadow: ${mod.glowShadow};`;
+                card.onclick = () => openSection(mod);
+                card.innerHTML = `
+                    <div class="icon-box w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4" style="box-shadow: 0 12px 28px -6px ${mod.glowShadow};">
+                        <i class="${mod.icon}"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-100 transition-colors">${mod.title}</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5">${mod.subtitle}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
 
-            // Update section details
+        function showView(viewId) {
+            ['homeView', 'warehouseView', 'salesView', 'purchasesView', 'contactsView', 'sectionView'].forEach(id => {
+                document.getElementById(id).classList.add('view-hidden');
+            });
+            const view = document.getElementById(viewId);
+            view.classList.remove('view-hidden');
+            view.classList.remove('view-animate-in');
+            void view.offsetWidth;
+            view.classList.add('view-animate-in');
+        }
+
+        function openWarehouseTab() {
+            renderCards('warehouseCards', WAREHOUSE_MODULES);
+            showView('warehouseView');
+        }
+
+        function openSalesTab() {
+            renderCards('salesCards', SALES_MODULES);
+            showView('salesView');
+        }
+
+        function openPurchasesTab() {
+            renderCards('purchasesCards', PURCHASES_MODULES);
+            showView('purchasesView');
+        }
+
+        function openContactsTab() {
+            renderCards('contactsCards', CONTACTS_MODULES);
+            showView('contactsView');
+        }
+
+        function openSection(mod) {
             document.getElementById('secTitle').textContent = mod.title;
             document.getElementById('secSubtitle').textContent = mod.subtitle;
 
@@ -660,124 +881,89 @@
 
             document.getElementById('secIcon').className = mod.icon;
             document.getElementById('secPlaceholderIcon').className = mod.icon;
+            document.getElementById('secBgGlow').style.backgroundColor = mod.glowColor;
 
-            const bgGlow = document.getElementById('secBgGlow');
-            bgGlow.style.backgroundColor = mod.glowColor;
-
-            // Show Firebase sync button only on Settings, Security, Backup
             const dbAction = document.getElementById('secDbAction');
-            if (mod.hasDbSync) {
-                dbAction.classList.remove('hidden');
-            } else {
-                dbAction.classList.add('hidden');
-            }
+            if (mod.hasDbSync) dbAction.classList.remove('hidden');
+            else dbAction.classList.add('hidden');
 
-            // Switch view with animation
-            homeView.classList.add('view-hidden');
-            sectionView.classList.remove('view-hidden');
-            sectionView.classList.remove('view-animate-in');
-            void sectionView.offsetWidth; // reflow trigger
-            sectionView.classList.add('view-animate-in');
+            showView('sectionView');
         }
 
         function goHome() {
-            const homeView = document.getElementById('homeView');
-            const sectionView = document.getElementById('sectionView');
-
-            sectionView.classList.add('view-hidden');
-            homeView.classList.remove('view-hidden');
-            homeView.classList.remove('view-animate-in');
-            void homeView.offsetWidth;
-            homeView.classList.add('view-animate-in');
+            showView('homeView');
         }
 
-        // -----------------------------------------
-        // Authentication / Lock Screen Logic
-        // -----------------------------------------
         function handleLogin(event) {
             event.preventDefault();
             const input = document.getElementById('passwordInput');
             const errorBox = document.getElementById('loginError');
-            const loginCard = document.getElementById('loginCard');
 
             if (input.value === SYSTEM_PASSWORD) {
-                errorBox.classList.add('hidden');
-                
-                // Fade out lock screen
-                const lockScreen = document.getElementById('lockScreen');
-                lockScreen.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
-
-                // Show main app
-                const mainApp = document.getElementById('mainApp');
-                mainApp.classList.remove('opacity-0', 'pointer-events-none');
-
-                // Re-trigger staggered animation for cards
+                errorBox.classList.remove('show');
+                document.getElementById('lockScreen').classList.add('opacity-0', 'pointer-events-none');
+                document.getElementById('mainApp').classList.remove('opacity-0', 'pointer-events-none');
                 renderAppGrid();
                 showToast('بەخێربێیت! بە سەرکەوتوویی چوویتە ژوورەوە.', 'success');
-
-                // Record login timestamp to Firebase
                 recordLoginToFirebase();
             } else {
-                errorBox.classList.remove('hidden');
-                loginCard.classList.remove('shake');
-                void loginCard.offsetWidth;
-                loginCard.classList.add('shake');
+                errorBox.classList.add('show');
+                const box = document.getElementById('loginBox');
+                box.classList.remove('shake');
+                void box.offsetWidth;
+                box.classList.add('shake');
                 input.select();
             }
         }
 
         function lockSystem() {
-            const lockScreen = document.getElementById('lockScreen');
-            const mainApp = document.getElementById('mainApp');
             const input = document.getElementById('passwordInput');
-
             input.value = '';
-            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('loginError').classList.remove('show');
             goHome();
-
-            mainApp.classList.add('opacity-0', 'pointer-events-none');
-            lockScreen.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
+            document.getElementById('mainApp').classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('lockScreen').classList.remove('opacity-0', 'pointer-events-none');
             setTimeout(() => input.focus(), 300);
         }
 
         function togglePasswordVisibility() {
             const input = document.getElementById('passwordInput');
             const icon = document.getElementById('eyeIcon');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.className = 'fa-regular fa-eye-slash';
-            } else {
-                input.type = 'password';
-                icon.className = 'fa-regular fa-eye';
-            }
+            if (input.type === 'password') { input.type = 'text'; icon.className = 'fa-regular fa-eye-slash'; }
+            else { input.type = 'password'; icon.className = 'fa-regular fa-eye'; }
         }
 
-        // -----------------------------------------
-        // Firebase Realtime Database Integration
-        // -----------------------------------------
         function updateDbStatusUI(status) {
             const lockDot = document.getElementById('lockDbDot');
             const lockPing = document.getElementById('lockDbPing');
             const lockText = document.getElementById('lockDbText');
-
             const headerDot = document.getElementById('headerDbDot');
             const headerPing = document.getElementById('headerDbPing');
             const headerText = document.getElementById('headerDbText');
 
             if (status === 'connected') {
-                lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
-                lockPing.className = headerPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
-                lockText.textContent = headerText.textContent = 'پەیوەستە بە داتابەیس';
+                lockDot.style.background = '#10b981';
+                lockPing.style.background = '#34d399';
+                lockText.textContent = 'پەیوەستە بە داتابەیس';
+                headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
+                headerPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
+                headerText.textContent = 'پەیوەستە بە داتابەیس';
                 headerText.className = 'text-emerald-300 font-medium';
             } else if (status === 'checking') {
-                lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
-                lockPing.className = headerPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
-                lockText.textContent = headerText.textContent = 'پشکنینی پەیوەندی...';
+                lockDot.style.background = '#f59e0b';
+                lockPing.style.background = '#fbbf24';
+                lockText.textContent = 'پشکنینی پەیوەندی...';
+                headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
+                headerPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
+                headerText.textContent = 'پشکنینی پەیوەندی...';
                 headerText.className = 'text-amber-300 font-medium';
             } else {
-                lockDot.className = headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500';
-                lockPing.className = headerPing.className = 'hidden';
-                lockText.textContent = headerText.textContent = 'پەیوەندی نییە';
+                lockDot.style.background = '#ef4444';
+                lockPing.style.display = 'none';
+                lockText.textContent = 'پەیوەندی نییە';
+                headerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500';
+                headerPing.className = 'hidden';
+                headerText.textContent = 'پەیوەندی نییە';
                 headerText.className = 'text-rose-400 font-medium';
             }
         }
@@ -785,16 +971,11 @@
         async function testFirebaseConnection(showNotice = false) {
             updateDbStatusUI('checking');
             try {
-                const response = await fetch(`${FIREBASE_DB_URL}/system_status.json`, {
-                    method: 'GET',
-                    headers: { 'Content-Type': 'application/json' }
-                });
+                const response = await fetch(`${FIREBASE_DB_URL}/system_status.json`, { method: 'GET', headers: { 'Content-Type': 'application/json' } });
                 if (response.ok) {
                     updateDbStatusUI('connected');
                     if (showNotice) showToast('پەیوەندی بە داتابەیسی Firebase سەرکەوتووە!', 'success');
-                } else {
-                    throw new Error('HTTP error');
-                }
+                } else throw new Error('HTTP error');
             } catch (err) {
                 updateDbStatusUI('error');
                 if (showNotice) showToast('نەتوانرا پەیوەندی بە Firebase بکرێت.', 'error');
@@ -804,86 +985,54 @@
         async function recordLoginToFirebase() {
             try {
                 await fetch(`${FIREBASE_DB_URL}/system_status.json`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        last_login: new Date().toISOString(),
-                        status: 'online',
-                        app_name: 'Mobile Cover Shop System'
-                    })
+                    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ last_login: new Date().toISOString(), status: 'online', app_name: 'Mobile Cover Shop System' })
                 });
                 updateDbStatusUI('connected');
-            } catch (err) {
-                updateDbStatusUI('error');
-            }
+            } catch (err) { updateDbStatusUI('error'); }
         }
 
         async function syncStatusToFirebase() {
             updateDbStatusUI('checking');
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/system_status.json`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        last_sync: new Date().toISOString(),
-                        status: 'synced'
-                    })
+                    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ last_sync: new Date().toISOString(), status: 'synced' })
                 });
                 if (res.ok) {
                     updateDbStatusUI('connected');
                     showToast('دۆخی سیستەم بە سەرکەوتوویی لەگەڵ Firebase هاوکات کرا!', 'success');
-                } else {
-                    throw new Error('Sync failed');
-                }
+                } else throw new Error('Sync failed');
             } catch (err) {
                 updateDbStatusUI('error');
                 showToast('هەڵە لە هاوکاتکردن لەگەڵ Firebase.', 'error');
             }
         }
 
-        // -----------------------------------------
-        // Live Clock & Date
-        // -----------------------------------------
         function updateClock() {
             const now = new Date();
-            const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            const dateStr = now.toLocaleDateString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit' });
-            
-            document.getElementById('liveClock').textContent = timeStr;
-            document.getElementById('liveDate').textContent = dateStr;
+            document.getElementById('liveClock').textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('liveDate').textContent = now.toLocaleDateString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit' });
         }
 
-        // -----------------------------------------
-        // Toast Notification Helper
-        // -----------------------------------------
         let toastTimer;
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toastMessage');
-            const toastIcon = document.getElementById('toastIcon');
-
-            toastMsg.textContent = message;
-            if (type === 'success') {
-                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
-            } else {
-                toastIcon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-lg';
-            }
-
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').className = type === 'success'
+                ? 'fa-solid fa-circle-check text-emerald-400 text-lg'
+                : 'fa-solid fa-circle-exclamation text-rose-400 text-lg';
             toast.classList.remove('opacity-0', 'translate-y-4');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 3000);
+            toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 3000);
         }
 
-        // -----------------------------------------
-        // Initialization on Load
-        // -----------------------------------------
         window.addEventListener('DOMContentLoaded', () => {
             updateClock();
             setInterval(updateClock, 1000);
             testFirebaseConnection(false);
             document.getElementById('passwordInput').focus();
+            renderAppGrid();
         });
     </script>
 </body>

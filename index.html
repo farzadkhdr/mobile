@@ -149,7 +149,7 @@
             background-size: 200% 100%; animation: shimmerBar 2.2s infinite linear;
         }
 
-        /* LOGIN – سووک */
+        /* LOGIN */
         .login-screen {
             position: fixed; inset: 0; z-index: 50;
             display: flex; align-items: center; justify-content: center;
@@ -417,9 +417,7 @@
             .login-floor { display: none; }
         }
 
-        /* =========================================
-           WAREHOUSE ITEMS UI
-           ========================================= */
+        /* WAREHOUSE ITEMS UI */
         .wh-input {
             width: 100%;
             background: rgba(2, 6, 14, 0.85);
@@ -533,7 +531,6 @@
             max-height: 90vh; overflow-y: auto;
         }
 
-        /* Image upload preview */
         .img-upload-area {
             border: 2px dashed rgba(255,255,255,0.12);
             border-radius: 14px;
@@ -554,6 +551,78 @@
             border-radius: 10px;
             margin-top: 10px;
         }
+
+        /* Sales / Cart */
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.18);
+        }
+        .qty-btn {
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 12px;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .qty-btn:hover { background: rgba(255,255,255,0.15); }
+
+        .filter-chip {
+            padding: 0.4rem 0.9rem;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #cbd5e1;
+        }
+        .filter-chip:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .filter-chip.active {
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-color: rgba(16,185,129,0.6);
+            color: #fff;
+            box-shadow: 0 4px 14px -4px rgba(16,185,129,0.6);
+        }
+
+        .invoice-card {
+            border-radius: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 14px;
+            transition: background 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+        .invoice-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(16,185,129,0.35);
+        }
+
+        .barcode-btn {
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 0.5rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
+            transition: transform 0.15s, box-shadow 0.25s;
+            box-shadow: 0 4px 12px -3px rgba(6,182,212,0.5);
+        }
+        .barcode-btn:hover { box-shadow: 0 6px 18px -3px rgba(6,182,212,0.7); }
+        .barcode-btn:active { transform: scale(0.97); }
     </style>
 </head>
 <body class="relative flex flex-col justify-between">
@@ -837,7 +906,6 @@
                 </div>
             </div>
 
-            <!-- Low stock alert -->
             <div id="lowStockBanner" class="hidden glass-panel rounded-2xl p-4 mb-5 border border-rose-500/30 bg-rose-500/5">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
                     <div class="flex items-center gap-3">
@@ -854,7 +922,6 @@
                 <div id="lowStockList" class="mt-3 space-y-2"></div>
             </div>
 
-            <!-- Search bar -->
             <div class="glass-panel rounded-2xl p-4 mb-5">
                 <div class="relative">
                     <span class="absolute inset-y-0 right-3 flex items-center text-slate-500 pointer-events-none">
@@ -865,7 +932,6 @@
                 </div>
             </div>
 
-            <!-- Items list -->
             <div class="glass-panel rounded-[2rem] p-4 sm:p-6 flex-1">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-base font-bold text-white flex items-center gap-2">
@@ -875,6 +941,175 @@
                     <span id="itemsCountLabel" class="text-xs text-slate-400"></span>
                 </div>
                 <div id="itemsListContainer" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- SALES NEW VIEW (POS) -->
+        <section id="salesNewView" class="view-hidden flex-1 flex flex-col w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white text-2xl shadow-lg" style="box-shadow: 0 10px 25px -5px rgba(16,185,129,0.45);">
+                        <i class="fa-solid fa-cash-register"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">فرۆشتنی نوێ</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">کاڵا هەڵبژێرە و زیاد بکە بۆ سەبەتە</p>
+                    </div>
+                </div>
+
+                <button onclick="openSalesTab()"
+                    class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold transition-all active:scale-95">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>گەڕانەوە</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+                <div class="lg:col-span-3 glass-panel rounded-[2rem] p-4 sm:p-5 flex flex-col">
+                    <div class="mb-3">
+                        <div class="relative">
+                            <span class="absolute inset-y-0 right-3 flex items-center text-slate-500 pointer-events-none">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <input type="text" id="salesSearchInput" placeholder="گەڕان بە ناو یان بارکۆد..." class="wh-input pr-10" oninput="renderSalesProducts()">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-3" id="salesFilterBar"></div>
+
+                    <div id="salesProductsContainer" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1"></div>
+                </div>
+
+                <div class="lg:col-span-2 glass-panel rounded-[2rem] p-4 sm:p-5 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-cart-shopping text-emerald-400"></i>
+                            سەبەتە
+                        </h3>
+                        <span id="cartCount" class="text-xs font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-1 rounded-full">0 کاڵا</span>
+                    </div>
+
+                    <div id="cartContainer" class="space-y-2 flex-1 overflow-y-auto max-h-[40vh] min-h-[100px] mb-3"></div>
+
+                    <div class="border-t border-white/10 pt-3 space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-400">کۆی گشتی</span>
+                            <span id="cartTotal" class="text-lg font-extrabold text-emerald-300">0 د.ع</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="clearCart()" class="wh-btn wh-btn-ghost text-sm">
+                                <i class="fa-solid fa-trash"></i>
+                                <span>پاککردنەوە</span>
+                            </button>
+                            <button onclick="completeSale()" class="wh-btn wh-btn-primary text-sm" style="background:linear-gradient(135deg,#059669,#10b981);">
+                                <i class="fa-solid fa-check"></i>
+                                <span>تەواوکردن</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SALES INVOICES VIEW -->
+        <section id="salesInvoicesView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl shadow-lg" style="box-shadow: 0 10px 25px -5px rgba(99,102,241,0.45);">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">فاکتورەکان</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">لیستی فاکتورە فرۆشراوەکان</p>
+                    </div>
+                </div>
+
+                <button onclick="openSalesTab()"
+                    class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold transition-all active:scale-95">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>گەڕانەوە</span>
+                </button>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-4 mb-5">
+                <div class="relative">
+                    <span class="absolute inset-y-0 right-3 flex items-center text-slate-500 pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="invoiceSearchInput" placeholder="گەڕان بەدوای فاکتور (ژمارە، کڕیار)..." class="wh-input pr-10" oninput="renderInvoicesList()">
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-[2rem] p-4 sm:p-6 flex-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list text-indigo-400"></i>
+                        لیستی فاکتورەکان
+                    </h3>
+                    <span id="invoicesCountLabel" class="text-xs text-slate-400"></span>
+                </div>
+                <div id="invoicesListContainer" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- INVOICE DETAIL VIEW -->
+        <section id="invoiceDetailView" class="view-hidden flex-1 flex flex-col w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-2xl shadow-lg" style="box-shadow: 0 10px 25px -5px rgba(16,185,129,0.45);">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div>
+                        <h2 id="detailInvoiceNumber" class="text-xl sm:text-2xl font-extrabold text-white">فاکتور</h2>
+                        <p id="detailInvoiceDate" class="text-xs sm:text-sm text-slate-400 mt-0.5"></p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="openSalesInvoicesView()"
+                        class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold transition-all active:scale-95">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>گەڕانەوە</span>
+                    </button>
+                    <button id="detailEditBtn" onclick="openEditInvoiceFromDetail()" class="wh-btn wh-btn-ghost">
+                        <i class="fa-solid fa-pen"></i>
+                        <span>گۆڕانکاری</span>
+                    </button>
+                    <button id="detailDeleteBtn" onclick="deleteInvoiceFromDetail()" class="wh-btn wh-btn-danger">
+                        <i class="fa-solid fa-trash"></i>
+                        <span>سڕینەوە</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-[2rem] p-5 sm:p-7">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                        <div class="text-[11px] text-slate-400 mb-1">کڕیار</div>
+                        <div id="detailCustomer" class="text-sm font-bold text-white">—</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                        <div class="text-[11px] text-slate-400 mb-1">کۆی گشتی</div>
+                        <div id="detailTotal" class="text-sm font-extrabold text-emerald-300">0 د.ع</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                        <div class="text-[11px] text-slate-400 mb-1">ماوە</div>
+                        <div id="detailRemaining" class="text-sm font-extrabold text-amber-300">0 د.ع</div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="text-sm font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-boxes-stacked text-indigo-400"></i>
+                        کاڵاکانی فاکتور
+                    </h3>
+                    <div id="detailItems" class="space-y-2"></div>
+                </div>
+
+                <div id="detailNoteWrap" class="hidden mt-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 p-3">
+                    <div class="text-[11px] text-cyan-300 mb-1"><i class="fa-solid fa-note-sticky ml-1"></i> تێبینی</div>
+                    <div id="detailNote" class="text-sm text-cyan-100"></div>
+                </div>
             </div>
         </section>
 
@@ -918,21 +1153,6 @@
                         </button>
                     </div>
                 </div>
-
-                <div class="relative z-10 w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
-                    <div class="h-24 rounded-2xl border border-white/5 p-4 flex flex-col justify-between skeleton-bar">
-                        <div class="w-10 h-2.5 rounded-full bg-white/10"></div>
-                        <div class="w-24 h-4 rounded-full bg-white/10"></div>
-                    </div>
-                    <div class="h-24 rounded-2xl border border-white/5 p-4 flex flex-col justify-between skeleton-bar" style="animation-delay: 0.3s;">
-                        <div class="w-14 h-2.5 rounded-full bg-white/10"></div>
-                        <div class="w-20 h-4 rounded-full bg-white/10"></div>
-                    </div>
-                    <div class="h-24 rounded-2xl border border-white/5 p-4 flex flex-col justify-between skeleton-bar" style="animation-delay: 0.6s;">
-                        <div class="w-12 h-2.5 rounded-full bg-white/10"></div>
-                        <div class="w-28 h-4 rounded-full bg-white/10"></div>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -971,18 +1191,17 @@
 
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1.5">جۆری کاڵا *</label>
-                    <select id="itemCategory" required class="wh-input" style="background: rgba(2,6,14,0.85);">
-                        <option value="">جۆر هەڵبژێرە...</option>
-                        <option value="بەرگی مۆبایل">بەرگی مۆبایل</option>
-                        <option value="گلاس">گلاس</option>
-                        <option value="چارژەر">چارژەر</option>
-                        <option value="کێبڵ">کێبڵ</option>
-                        <option value="هێدفۆن">هێدفۆن</option>
-                        <option value="پاوەر بانک">پاوەر بانک</option>
-                        <option value="کەیس">کەیس</option>
-                        <option value="ئەکسیسوار">ئەکسیسوار</option>
-                        <option value="تر">تر</option>
-                    </select>
+                    <input type="text" id="itemCategory" required list="categoryList" class="wh-input" placeholder="خۆت جۆرەکە بنووسە...">
+                    <datalist id="categoryList">
+                        <option value="بەرگی مۆبایل"></option>
+                        <option value="گلاس"></option>
+                        <option value="چارژەر"></option>
+                        <option value="کێبڵ"></option>
+                        <option value="هێدفۆن"></option>
+                        <option value="پاوەر بانک"></option>
+                        <option value="کەیس"></option>
+                        <option value="ئەکسیسوار"></option>
+                    </datalist>
                 </div>
 
                 <div>
@@ -1008,15 +1227,21 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1.5">بڕی کاڵا *</label>
-                        <input type="number" id="itemQty" required min="0" class="wh-input" placeholder="0">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">بڕی کاڵا *</label>
+                    <input type="number" id="itemQty" required min="0" class="wh-input" placeholder="0">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">بارکۆد</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="itemBarcode" class="wh-input" placeholder="بارکۆد بنووسە یان کلیک بکە...">
+                        <button type="button" class="barcode-btn" onclick="generateBarcode()" title="دروستکردنی بارکۆدی خۆکار">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>دروستکردن</span>
+                        </button>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1.5">بارکۆد (ئارەزوومەندانە)</label>
-                        <input type="text" id="itemBarcode" class="wh-input" placeholder="بارکۆد">
-                    </div>
+                    <p class="text-[10px] text-slate-500 mt-1">کلیک لە "دروستکردن" بکە → بارکۆدێکی خۆکار دروست دەبێت</p>
                 </div>
 
                 <div class="flex items-center gap-3 pt-2">
@@ -1027,6 +1252,46 @@
                     <button type="button" onclick="closeItemModal()" class="wh-btn wh-btn-ghost">
                         پاشگەزبوونەوە
                     </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- INVOICE EDIT MODAL -->
+    <div id="invoiceModal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-extrabold text-white">گۆڕانکاری لە فاکتور</h3>
+                <button onclick="closeInvoiceModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="invoiceForm" onsubmit="saveInvoiceEdit(event)" class="space-y-4">
+                <input type="hidden" id="invoiceEditId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">ناوی کڕیار</label>
+                    <input type="text" id="invoiceCustomer" class="wh-input" placeholder="کڕیار (ئارەزوومەندانە)">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">کۆی گشتی (د.ع) *</label>
+                        <input type="number" id="invoiceTotal" required min="0" step="0.01" class="wh-input">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">بڕی پارەدراو</label>
+                        <input type="number" id="invoicePaid" min="0" step="0.01" class="wh-input" placeholder="0">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">تێبینی</label>
+                    <input type="text" id="invoiceNote" class="wh-input" placeholder="تێبینی...">
+                </div>
+                <div class="flex items-center gap-3 pt-2">
+                    <button type="submit" class="wh-btn wh-btn-primary flex-1">
+                        <i class="fa-solid fa-check"></i>
+                        <span>پاشەکەوتکردن</span>
+                    </button>
+                    <button type="button" onclick="closeInvoiceModal()" class="wh-btn wh-btn-ghost">پاشگەزبوونەوە</button>
                 </div>
             </form>
         </div>
@@ -1074,11 +1339,14 @@
             { id: 'contacts-report', title: 'راپۆرتی شەریکەکان و کەسەکان', subtitle: 'ئامار و ڕاپۆرتی شەریکەکان', icon: 'fa-solid fa-chart-line', gradient: 'from-pink-500 to-rose-600', glowColor: '#ec4899', glowShadow: 'rgba(236, 72, 153, 0.42)' }
         ];
 
-        // =========================================
-        // ITEMS DATA (localStorage)
-        // =========================================
+        // DATA STORAGE
         const ITEMS_STORAGE_KEY = 'mobile_shop_items_v1';
+        const INVOICES_STORAGE_KEY = 'mobile_shop_invoices_v1';
         let items = [];
+        let invoices = [];
+        let cart = [];
+        let activeSalesFilter = 'all';
+        let currentInvoiceId = null;
 
         function loadItems() {
             try {
@@ -1096,6 +1364,23 @@
             }
         }
 
+        function loadInvoices() {
+            try {
+                const raw = localStorage.getItem(INVOICES_STORAGE_KEY);
+                invoices = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(invoices)) invoices = [];
+            } catch (e) { invoices = []; }
+        }
+
+        function saveInvoices() {
+            try {
+                localStorage.setItem(INVOICES_STORAGE_KEY, JSON.stringify(invoices));
+            } catch (e) {
+                showToast('هەڵە لە پاشەکەوتکردنی فاکتورەکان', 'error');
+            }
+        }
+
+        // RENDER GRID & NAVIGATION
         function renderAppGrid() {
             const grid = document.getElementById('appGrid');
             grid.innerHTML = '';
@@ -1132,6 +1417,8 @@
                 card.style.cssText = `animation-delay: ${delay}s; --glow-color: ${mod.glowColor}; --glow-shadow: ${mod.glowShadow};`;
                 card.onclick = () => {
                     if (mod.id === 'warehouse-items') openWarehouseItemsView();
+                    else if (mod.id === 'sales-new') openSalesNewView();
+                    else if (mod.id === 'sales-invoices') openSalesInvoicesView();
                     else openSection(mod);
                 };
                 card.innerHTML = `
@@ -1146,8 +1433,10 @@
         }
 
         function showView(viewId) {
-            ['homeView', 'warehouseView', 'salesView', 'purchasesView', 'contactsView', 'warehouseItemsView', 'sectionView'].forEach(id => {
-                document.getElementById(id).classList.add('view-hidden');
+            ['homeView', 'warehouseView', 'salesView', 'purchasesView', 'contactsView',
+             'warehouseItemsView', 'salesNewView', 'salesInvoicesView', 'invoiceDetailView', 'sectionView'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('view-hidden');
             });
             const view = document.getElementById(viewId);
             view.classList.remove('view-hidden');
@@ -1156,48 +1445,28 @@
             view.classList.add('view-animate-in');
         }
 
-        function openWarehouseTab() {
-            renderCards('warehouseCards', WAREHOUSE_MODULES);
-            showView('warehouseView');
-        }
-
-        function openSalesTab() {
-            renderCards('salesCards', SALES_MODULES);
-            showView('salesView');
-        }
-
-        function openPurchasesTab() {
-            renderCards('purchasesCards', PURCHASES_MODULES);
-            showView('purchasesView');
-        }
-
-        function openContactsTab() {
-            renderCards('contactsCards', CONTACTS_MODULES);
-            showView('contactsView');
-        }
+        function goHome() { showView('homeView'); }
+        function openWarehouseTab() { renderCards('warehouseCards', WAREHOUSE_MODULES); showView('warehouseView'); }
+        function openSalesTab() { renderCards('salesCards', SALES_MODULES); showView('salesView'); }
+        function openPurchasesTab() { renderCards('purchasesCards', PURCHASES_MODULES); showView('purchasesView'); }
+        function openContactsTab() { renderCards('contactsCards', CONTACTS_MODULES); showView('contactsView'); }
 
         function openSection(mod) {
             document.getElementById('secTitle').textContent = mod.title;
             document.getElementById('secSubtitle').textContent = mod.subtitle;
-
             const iconBox = document.getElementById('secIconBox');
             iconBox.className = `w-14 h-14 rounded-2xl bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl shadow-lg`;
             iconBox.style.boxShadow = `0 10px 25px -5px ${mod.glowShadow}`;
-
             document.getElementById('secIcon').className = mod.icon;
             document.getElementById('secPlaceholderIcon').className = mod.icon;
             document.getElementById('secBgGlow').style.backgroundColor = mod.glowColor;
-
             const dbAction = document.getElementById('secDbAction');
             if (mod.hasDbSync) dbAction.classList.remove('hidden');
             else dbAction.classList.add('hidden');
-
             showView('sectionView');
         }
 
-        // =========================================
         // WAREHOUSE ITEMS VIEW
-        // =========================================
         function openWarehouseItemsView() {
             renderItemsList();
             renderLowStock();
@@ -1208,17 +1477,10 @@
             const banner = document.getElementById('lowStockBanner');
             const listEl = document.getElementById('lowStockList');
             const countEl = document.getElementById('lowStockCount');
-
             const low = items.filter(it => Number(it.qty) < 10).sort((a,b) => Number(a.qty) - Number(b.qty));
-
-            if (low.length === 0) {
-                banner.classList.add('hidden');
-                return;
-            }
-
+            if (low.length === 0) { banner.classList.add('hidden'); return; }
             banner.classList.remove('hidden');
             countEl.textContent = `${low.length} کاڵا`;
-
             listEl.innerHTML = low.map(it => `
                 <div class="flex items-center justify-between gap-2 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2">
                     <div class="flex items-center gap-2 min-w-0">
@@ -1243,7 +1505,6 @@
                     (it.category || '').toLowerCase().includes(search)
                 );
             }
-
             countLabel.textContent = `${filtered.length} کاڵا`;
 
             if (filtered.length === 0) {
@@ -1296,6 +1557,16 @@
             }).join('');
         }
 
+        // BARCODE GENERATOR (auto-generate)
+        function generateBarcode() {
+            // Generate a 12-digit barcode like: 200 + timestamp-ish digits
+            const prefix = '200';
+            const randomDigits = Math.floor(100000000 + Math.random() * 900000000).toString();
+            const barcode = prefix + randomDigits;
+            document.getElementById('itemBarcode').value = barcode;
+            showToast('بارکۆد دروستکرا: ' + barcode, 'success');
+        }
+
         function openAddItemModal() {
             document.getElementById('modalTitle').textContent = 'زیادکردنی کاڵا';
             document.getElementById('itemEditId').value = '';
@@ -1319,8 +1590,7 @@
             document.getElementById('itemBarcode').value = it.barcode || '';
             document.getElementById('itemImageData').value = it.image || '';
             if (it.image) {
-                const img = document.getElementById('itemImagePreviewImg');
-                img.src = it.image;
+                document.getElementById('itemImagePreviewImg').src = it.image;
                 document.getElementById('itemImagePreview').classList.remove('hidden');
             } else {
                 document.getElementById('itemImagePreview').classList.add('hidden');
@@ -1328,22 +1598,19 @@
             document.getElementById('itemModal').classList.remove('hidden');
         }
 
-        function closeItemModal() {
-            document.getElementById('itemModal').classList.add('hidden');
-        }
+        function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); }
 
         function handleImageUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
             if (file.size > 2 * 1024 * 1024) {
-                showToast('وێنە زۆر گەورەیە! تکایە وێنەیەک کەمتر لە 2MB هەڵبژێرە', 'error');
+                showToast('وێنە زۆر گەورەیە! تکایە کەمتر لە 2MB هەڵبژێرە', 'error');
                 return;
             }
             const reader = new FileReader();
             reader.onload = function(e) {
                 document.getElementById('itemImageData').value = e.target.result;
-                const img = document.getElementById('itemImagePreviewImg');
-                img.src = e.target.result;
+                document.getElementById('itemImagePreviewImg').src = e.target.result;
                 document.getElementById('itemImagePreview').classList.remove('hidden');
             };
             reader.readAsDataURL(file);
@@ -1353,7 +1620,7 @@
             event.preventDefault();
             const id = document.getElementById('itemEditId').value;
             const name = document.getElementById('itemName').value.trim();
-            const category = document.getElementById('itemCategory').value;
+            const category = document.getElementById('itemCategory').value.trim();
             const priceBuy = parseFloat(document.getElementById('itemPriceBuy').value);
             const priceSell = parseFloat(document.getElementById('itemPriceSell').value);
             const qty = parseInt(document.getElementById('itemQty').value, 10);
@@ -1367,9 +1634,7 @@
 
             if (id) {
                 const idx = items.findIndex(x => x.id === id);
-                if (idx > -1) {
-                    items[idx] = { ...items[idx], name, category, priceBuy, priceSell, qty, barcode, image };
-                }
+                if (idx > -1) items[idx] = { ...items[idx], name, category, priceBuy, priceSell, qty, barcode, image };
                 showToast('کاڵا بە سەرکەوتوویی گۆڕدرا', 'success');
             } else {
                 items.push({
@@ -1397,30 +1662,368 @@
             showToast('کاڵا سڕایەوە', 'success');
         }
 
+        // SALES NEW VIEW (POS)
+        function openSalesNewView() {
+            cart = [];
+            activeSalesFilter = 'all';
+            renderSalesProducts();
+            renderSalesFilterBar();
+            renderCart();
+            showView('salesNewView');
+            setTimeout(() => document.getElementById('salesSearchInput')?.focus(), 100);
+        }
+
+        function renderSalesFilterBar() {
+            const bar = document.getElementById('salesFilterBar');
+            const cats = [...new Set(items.map(it => it.category).filter(Boolean))];
+            const allBtn = `<button class="filter-chip ${activeSalesFilter === 'all' ? 'active' : ''}" onclick="setSalesFilter('all')">هەموو</button>`;
+            const catBtns = cats.map(c => `<button class="filter-chip ${activeSalesFilter === c ? 'active' : ''}" onclick="setSalesFilter('${escapeAttr(c)}')">${escapeHtml(c)}</button>`).join('');
+            bar.innerHTML = allBtn + catBtns;
+        }
+
+        function setSalesFilter(cat) {
+            activeSalesFilter = cat;
+            renderSalesFilterBar();
+            renderSalesProducts();
+        }
+
+        function renderSalesProducts() {
+            const container = document.getElementById('salesProductsContainer');
+            const search = (document.getElementById('salesSearchInput')?.value || '').trim().toLowerCase();
+
+            let filtered = items.filter(it => Number(it.qty) > 0);
+
+            if (activeSalesFilter !== 'all') {
+                filtered = filtered.filter(it => (it.category || '') === activeSalesFilter);
+            }
+            if (search) {
+                filtered = filtered.filter(it =>
+                    (it.name || '').toLowerCase().includes(search) ||
+                    (it.barcode || '').toLowerCase().includes(search)
+                );
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10">
+                        <div class="mx-auto mb-3 w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl text-slate-500">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <p class="text-slate-400 text-sm">هیچ کاڵایەک بەردەست نییە</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(it => {
+                const imgHtml = it.image
+                    ? `<img src="${escapeAttr(it.image)}" class="item-thumb" style="width:44px;height:44px;" alt="">`
+                    : `<div class="item-thumb-placeholder" style="width:44px;height:44px;"><i class="fa-solid fa-image"></i></div>`;
+                return `
+                    <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 transition-all cursor-pointer" onclick="addToCart('${escapeAttr(it.id)}')">
+                        ${imgHtml}
+                        <div class="min-w-0 flex-1">
+                            <h4 class="text-sm font-bold text-white truncate">${escapeHtml(it.name)}</h4>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
+                                ${it.category ? `<span class="bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded-full">${escapeHtml(it.category)}</span>` : ''}
+                                <span><i class="fa-solid fa-cubes ml-0.5 text-amber-400"></i>${Number(it.qty)}</span>
+                                ${it.barcode ? `<span class="truncate"><i class="fa-solid fa-barcode ml-0.5"></i>${escapeHtml(it.barcode)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-sm font-extrabold text-emerald-300">${formatNumber(it.priceSell)}</div>
+                            <button onclick="event.stopPropagation();addToCart('${escapeAttr(it.id)}')" class="mt-1 w-7 h-7 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addToCart(itemId) {
+            const it = items.find(x => x.id === itemId);
+            if (!it) return;
+            if (Number(it.qty) <= 0) { showToast('ئەم کاڵایە بەردەست نییە', 'error'); return; }
+
+            const existing = cart.find(c => c.itemId === itemId);
+            if (existing) {
+                if (existing.qty + 1 > Number(it.qty)) { showToast('بڕی کاڵا لە کۆگا کەمە', 'error'); return; }
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    itemId: it.id, name: it.name, category: it.category || '',
+                    priceSell: Number(it.priceSell) || 0, qty: 1, image: it.image || ''
+                });
+            }
+            renderCart();
+            showToast(`زیادکرا: ${it.name}`, 'success');
+        }
+
+        function removeFromCart(itemId) { cart = cart.filter(c => c.itemId !== itemId); renderCart(); }
+
+        function updateCartQty(itemId, delta) {
+            const c = cart.find(x => x.itemId === itemId);
+            if (!c) return;
+            const it = items.find(x => x.id === itemId);
+            const newQty = c.qty + delta;
+            if (newQty <= 0) { removeFromCart(itemId); return; }
+            if (it && newQty > Number(it.qty)) { showToast('بڕی کاڵا لە کۆگا کەمە', 'error'); return; }
+            c.qty = newQty;
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartContainer');
+            const countEl = document.getElementById('cartCount');
+            const totalEl = document.getElementById('cartTotal');
+            const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+            const totalPrice = cart.reduce((s, c) => s + c.qty * c.priceSell, 0);
+            countEl.textContent = `${totalQty} کاڵا`;
+            totalEl.textContent = formatNumber(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="mx-auto mb-2 w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-lg text-slate-500">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <p class="text-slate-400 text-xs">سەبەتە بەتاڵە</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(c => `
+                <div class="cart-item">
+                    <div class="min-w-0">
+                        <h4 class="text-sm font-bold text-white truncate">${escapeHtml(c.name)}</h4>
+                        <div class="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
+                            <span>${formatNumber(c.priceSell)}</span><span>×</span><span>${c.qty}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button class="qty-btn" onclick="updateCartQty('${escapeAttr(c.itemId)}', -1)">−</button>
+                        <span class="text-sm font-bold text-white w-6 text-center">${c.qty}</span>
+                        <button class="qty-btn" onclick="updateCartQty('${escapeAttr(c.itemId)}', 1)">+</button>
+                        <button class="qty-btn" style="background:rgba(244,63,94,0.2);color:#fda4af;border-color:rgba(244,63,94,0.4);" onclick="removeFromCart('${escapeAttr(c.itemId)}')">×</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            if (!confirm('ئایا دڵنیایت لە پاککردنەوەی سەبەتە؟')) return;
+            cart = [];
+            renderCart();
+            showToast('سەبەتە پاککرایەوە', 'success');
+        }
+
+        function completeSale() {
+            if (cart.length === 0) { showToast('سەبەتە بەتاڵە', 'error'); return; }
+            const total = cart.reduce((s, c) => s + c.qty * c.priceSell, 0);
+            const invoiceNumber = 'INV-' + Date.now().toString().slice(-8);
+            const invoice = {
+                id: 'inv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                number: invoiceNumber, customer: '',
+                items: cart.map(c => ({ ...c })), total: total, paid: total, note: '',
+                createdAt: new Date().toISOString()
+            };
+
+            cart.forEach(c => {
+                const it = items.find(x => x.id === c.itemId);
+                if (it) it.qty = Math.max(0, Number(it.qty) - c.qty);
+            });
+
+            invoices.push(invoice);
+            saveInvoices();
+            saveItems();
+            cart = [];
+            renderCart();
+            renderSalesProducts();
+            showToast(`فاکتور ${invoiceNumber} بە سەرکەوتوویی تۆمارکرا`, 'success');
+        }
+
+        // INVOICES VIEW
+        function openSalesInvoicesView() {
+            currentInvoiceId = null;
+            renderInvoicesList();
+            showView('salesInvoicesView');
+        }
+
+        function renderInvoicesList() {
+            const container = document.getElementById('invoicesListContainer');
+            const countLabel = document.getElementById('invoicesCountLabel');
+            const search = (document.getElementById('invoiceSearchInput')?.value || '').trim().toLowerCase();
+
+            let filtered = [...invoices].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+            if (search) {
+                filtered = filtered.filter(inv =>
+                    (inv.number || '').toLowerCase().includes(search) ||
+                    (inv.customer || '').toLowerCase().includes(search) ||
+                    (inv.note || '').toLowerCase().includes(search)
+                );
+            }
+            countLabel.textContent = `${filtered.length} فاکتور`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="mx-auto mb-4 w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl text-slate-500">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+                        <p class="text-slate-400 text-sm">هیچ فاکتورێک نەدۆزرایەوە</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(inv => {
+                const itemsCount = (inv.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0);
+                const dateStr = inv.createdAt ? new Date(inv.createdAt).toLocaleString('en-GB') : '';
+                const itemsPreview = (inv.items || []).slice(0, 3).map(it =>
+                    `<span class="text-[11px] text-slate-400">${escapeHtml(it.name)} × ${Number(it.qty)}</span>`
+                ).join(' · ');
+                const moreCount = (inv.items || []).length > 3 ? ` +${(inv.items || []).length - 3}` : '';
+
+                return `
+                    <div class="invoice-card" onclick="openInvoiceDetail('${escapeAttr(inv.id)}')">
+                        <div class="flex items-start justify-between gap-3 flex-wrap">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h4 class="text-sm font-extrabold text-white">${escapeHtml(inv.number || '')}</h4>
+                                    <span class="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full font-bold">${itemsCount} کاڵا</span>
+                                    ${inv.customer ? `<span class="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full font-bold">${escapeHtml(inv.customer)}</span>` : ''}
+                                </div>
+                                <div class="text-[11px] text-slate-500 mt-1">${dateStr}</div>
+                                <div class="text-[11px] text-slate-400 mt-1 truncate">${itemsPreview}${moreCount}</div>
+                            </div>
+                            <div class="text-left flex-shrink-0">
+                                <div class="text-base font-extrabold text-emerald-300">${formatNumber(inv.total)}</div>
+                                ${inv.paid && Number(inv.paid) < Number(inv.total) ? `<div class="text-[10px] text-amber-300">ماوە: ${formatNumber(Number(inv.total) - Number(inv.paid))}</div>` : ''}
+                                <div class="text-[10px] text-slate-500 mt-1"><i class="fa-solid fa-arrow-left"></i> کرتە بکە بۆ وردەکاری</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // INVOICE DETAIL VIEW
+        function openInvoiceDetail(id) {
+            const inv = invoices.find(x => x.id === id);
+            if (!inv) return;
+            currentInvoiceId = id;
+            document.getElementById('detailInvoiceNumber').textContent = inv.number || 'فاکتور';
+            document.getElementById('detailInvoiceDate').textContent = inv.createdAt
+                ? new Date(inv.createdAt).toLocaleString('en-GB') : '';
+
+            document.getElementById('detailCustomer').textContent = inv.customer || '—';
+            document.getElementById('detailTotal').textContent = formatNumber(inv.total);
+            const remaining = Number(inv.total) - Number(inv.paid || 0);
+            document.getElementById('detailRemaining').textContent = formatNumber(remaining);
+
+            const itemsEl = document.getElementById('detailItems');
+            itemsEl.innerHTML = (inv.items || []).map(it => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-white truncate">${escapeHtml(it.name)}</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">
+                            ${formatNumber(it.priceSell)} × ${Number(it.qty)}
+                            ${it.category ? `<span class="bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded-full mr-1">${escapeHtml(it.category)}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="text-sm font-extrabold text-emerald-300 whitespace-nowrap">
+                        ${formatNumber((Number(it.priceSell) || 0) * (Number(it.qty) || 0))}
+                    </div>
+                </div>
+            `).join('') || '<div class="text-slate-400 text-sm">هیچ کاڵایەک نییە</div>';
+
+            const noteWrap = document.getElementById('detailNoteWrap');
+            if (inv.note) {
+                document.getElementById('detailNote').textContent = inv.note;
+                noteWrap.classList.remove('hidden');
+            } else {
+                noteWrap.classList.add('hidden');
+            }
+
+            showView('invoiceDetailView');
+        }
+
+        function openEditInvoiceFromDetail() {
+            if (!currentInvoiceId) return;
+            openEditInvoiceModal(currentInvoiceId);
+        }
+
+        function deleteInvoiceFromDetail() {
+            if (!currentInvoiceId) return;
+            deleteInvoice(currentInvoiceId, true);
+        }
+
+        function openEditInvoiceModal(id) {
+            const inv = invoices.find(x => x.id === id);
+            if (!inv) return;
+            document.getElementById('invoiceEditId').value = inv.id;
+            document.getElementById('invoiceCustomer').value = inv.customer || '';
+            document.getElementById('invoiceTotal').value = inv.total ?? '';
+            document.getElementById('invoicePaid').value = inv.paid ?? '';
+            document.getElementById('invoiceNote').value = inv.note || '';
+            document.getElementById('invoiceModal').classList.remove('hidden');
+        }
+
+        function closeInvoiceModal() { document.getElementById('invoiceModal').classList.add('hidden'); }
+
+        function saveInvoiceEdit(event) {
+            event.preventDefault();
+            const id = document.getElementById('invoiceEditId').value;
+            const customer = document.getElementById('invoiceCustomer').value.trim();
+            const total = parseFloat(document.getElementById('invoiceTotal').value);
+            const paid = parseFloat(document.getElementById('invoicePaid').value) || 0;
+            const note = document.getElementById('invoiceNote').value.trim();
+            if (isNaN(total)) { showToast('کۆی گشتی پێویستە', 'error'); return; }
+
+            const idx = invoices.findIndex(x => x.id === id);
+            if (idx > -1) {
+                invoices[idx] = { ...invoices[idx], customer, total, paid, note };
+                saveInvoices();
+                showToast('فاکتور گۆڕدرا', 'success');
+            }
+            closeInvoiceModal();
+            if (currentInvoiceId) openInvoiceDetail(currentInvoiceId);
+            renderInvoicesList();
+        }
+
+        function deleteInvoice(id, goBackToList = false) {
+            const inv = invoices.find(x => x.id === id);
+            if (!inv) return;
+            if (!confirm(`ئایا دڵنیایت لە سڕینەوەی فاکتوری "${inv.number}"؟`)) return;
+            invoices = invoices.filter(x => x.id !== id);
+            saveInvoices();
+            showToast('فاکتور سڕایەوە', 'success');
+            if (goBackToList) {
+                currentInvoiceId = null;
+                openSalesInvoicesView();
+            } else {
+                renderInvoicesList();
+            }
+        }
+
+        // HELPERS
         function formatNumber(n) {
             const num = Number(n) || 0;
             return num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' د.ع';
         }
-
         function escapeHtml(s) {
             return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
         }
-        function escapeAttr(s) {
-            return escapeHtml(s).replace(/'/g, '&#39;');
-        }
+        function escapeAttr(s) { return escapeHtml(s).replace(/'/g, '&#39;'); }
 
-        // =========================================
         // AUTH & DB
-        // =========================================
-        function goHome() {
-            showView('homeView');
-        }
-
         function handleLogin(event) {
             event.preventDefault();
             const input = document.getElementById('passwordInput');
             const errorBox = document.getElementById('loginError');
-
             if (input.value === SYSTEM_PASSWORD) {
                 errorBox.classList.remove('show');
                 document.getElementById('lockScreen').classList.add('opacity-0', 'pointer-events-none');
@@ -1462,7 +2065,6 @@
             const headerDot = document.getElementById('headerDbDot');
             const headerPing = document.getElementById('headerDbPing');
             const headerText = document.getElementById('headerDbText');
-
             if (status === 'connected') {
                 lockDot.style.background = '#10b981';
                 lockPing.style.background = '#34d399';
@@ -1551,6 +2153,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             loadItems();
+            loadInvoices();
             updateClock();
             setInterval(updateClock, 1000);
             testFirebaseConnection(false);

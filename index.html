@@ -282,7 +282,7 @@ body{background-color:#05070e;color:#f8fafc;overflow-x:hidden;min-height:100vh;b
             <div class="mb-3">
                 <label class="block text-xs font-bold text-slate-300 mb-1.5">ناوی شەریک (فرۆشیار)</label>
                 <div class="relative">
-                    <input type="text" id="purchasePartnerInput" list="partnerList" class="wh-input" placeholder="ناوی شەریک بنووسە یان هەڵبژێرە..." oninput="renderPurchaseProducts()">
+                    <input type="text" id="purchasePartnerInput" list="partnerList" class="wh-input" placeholder="ناوی شەریک بنووسە یان هەڵبژێرە..." oninput="renderPartnerDatalist()">
                     <datalist id="partnerList"></datalist>
                 </div>
             </div>
@@ -300,6 +300,18 @@ body{background-color:#05070e;color:#f8fafc;overflow-x:hidden;min-height:100vh;b
                 </div>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- PURCHASES INVOICES VIEW -->
+<section id="purchasesInvoicesView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 py-8">
+    <div class="glass-panel rounded-3xl p-5 mb-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4"><div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl"><i class="fa-solid fa-file-invoice"></i></div><div><h2 class="text-xl font-extrabold text-white">فاکتورەکانی کڕین</h2><p class="text-xs text-slate-400">لیستی فاکتورەکانی کڕین</p></div></div>
+        <button onclick="openPurchasesTab()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold"><i class="fa-solid fa-arrow-right"></i><span>گەڕانەوە</span></button>
+    </div>
+    <div class="glass-panel rounded-2xl p-4 sm:p-6 flex-1">
+        <div class="flex items-center justify-between mb-4"><h3 class="text-base font-bold text-white"><i class="fa-solid fa-list text-indigo-400 ml-2"></i>لیستی فاکتورەکانی کڕین</h3><span id="purchasesInvoicesCountLabel" class="text-xs text-slate-400"></span></div>
+        <div id="purchasesInvoicesListContainer" class="space-y-3"></div>
     </div>
 </section>
 
@@ -506,20 +518,10 @@ body{background-color:#05070e;color:#f8fafc;overflow-x:hidden;min-height:100vh;b
         <div class="flex items-center justify-between mb-5"><h3 class="text-lg font-extrabold text-white">تەواوکردنی کڕین</h3><button onclick="closePurchaseConfirmModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
         <div class="space-y-4">
             <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs text-slate-400">کۆی گشتی</span>
-                    <span id="purchaseConfirmTotal" class="text-lg font-extrabold text-sky-300">0 د.ع</span>
-                </div>
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs text-slate-400">ژمارەی کاڵا</span>
-                    <span id="purchaseConfirmCount" class="text-sm font-bold text-white">0</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-xs text-slate-400">شەریک</span>
-                    <span id="purchaseConfirmPartner" class="text-sm font-bold text-white">—</span>
-                </div>
+                <div class="flex items-center justify-between mb-2"><span class="text-xs text-slate-400">کۆی گشتی</span><span id="purchaseConfirmTotal" class="text-lg font-extrabold text-sky-300">0 د.ع</span></div>
+                <div class="flex items-center justify-between mb-2"><span class="text-xs text-slate-400">ژمارەی کاڵا</span><span id="purchaseConfirmCount" class="text-sm font-bold text-white">0</span></div>
+                <div class="flex items-center justify-between"><span class="text-xs text-slate-400">شەریک</span><span id="purchaseConfirmPartner" class="text-sm font-bold text-white">—</span></div>
             </div>
-
             <div>
                 <label class="block text-xs font-bold text-slate-300 mb-2">جۆری پارەدان *</label>
                 <div class="grid grid-cols-2 gap-3">
@@ -535,11 +537,8 @@ body{background-color:#05070e;color:#f8fafc;overflow-x:hidden;min-height:100vh;b
                     </button>
                 </div>
             </div>
-
             <div class="flex items-center gap-3 pt-2">
-                <button onclick="completePurchase()" class="wh-btn wh-btn-primary flex-1" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)">
-                    <i class="fa-solid fa-check"></i><span>تەواوکردن</span>
-                </button>
+                <button onclick="completePurchase()" class="wh-btn wh-btn-primary flex-1" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)"><i class="fa-solid fa-check"></i><span>تەواوکردن</span></button>
                 <button onclick="closePurchaseConfirmModal()" class="wh-btn wh-btn-ghost">پاشگەزبوونەوە</button>
             </div>
         </div>
@@ -924,7 +923,6 @@ function completeSaleReturn(){
     if (!confirm(`ئایا دڵنیایت لە گەڕاندنەوەی ${formatNumber(total)}؟\n(ئەم بڕە لە کۆی پارەی وەسلکراو کەم دەبێتەوە)`)) return;
     const returnNumber = 'RET-' + Date.now().toString().slice(-8);
     const ret = { id:'ret_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), number:returnNumber, items:returnCart.map(c => ({...c})), total:total, createdAt:new Date().toISOString() };
-    // Add back to stock
     returnCart.forEach(c => { const it = items.find(x => x.id === c.itemId); if (it) it.qty = Number(it.qty) + c.qty; });
     returns.push(ret); saveReturns(); saveItems();
     returnCart = []; renderReturnCart(); renderReturnProducts();
@@ -942,7 +940,10 @@ function openPurchasesNewView(){
 }
 function renderPartnerDatalist(){
     const dl = document.getElementById('partnerList');
-    dl.innerHTML = partners.map(p => `<option value="${escapeAttr(p.name)}">${escapeHtml(p.name)}</option>`).join('');
+    if (!dl) return;
+    // Show partners sorted alphabetically, plus show hint
+    const sorted = [...partners].sort((a,b) => (a.name||'').localeCompare(b.name||''));
+    dl.innerHTML = sorted.map(p => `<option value="${escapeAttr(p.name)}">${escapeHtml(p.name)}</option>`).join('');
 }
 function renderPurchaseProducts(){
     const container = document.getElementById('purchaseProductsContainer');
@@ -1053,9 +1054,22 @@ function completePurchase(){
     // Add stock
     purchaseCart.forEach(c => { const it = items.find(x => x.id === c.itemId); if (it) it.qty = Number(it.qty) + c.qty; });
     purchases.push(purchase); savePurchases(); saveItems();
-    // If cash: add to cashBuy total
+    // Payment type handling
     if (purchasePaymentType === 'cash'){
         cashBuy += total; saveCashBuy();
+    } else if (purchasePaymentType === 'credit'){
+        // If partner exists, add to partner's balance (we owe them)
+        if (currentPurchasePartner){
+            const p = partners.find(x => (x.name||'').trim() === currentPurchasePartner);
+            if (p){
+                p.balance = (Number(p.balance)||0) + total;
+                savePartners();
+            } else {
+                // Auto-create partner if not found
+                partners.push({ id:'pt_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), name: currentPurchasePartner, phone: '', balance: total, createdAt: new Date().toISOString() });
+                savePartners();
+            }
+        }
     }
     purchaseCart = [];
     renderPurchaseCart(); renderPurchaseProducts();
@@ -1067,6 +1081,7 @@ function completePurchase(){
 function openPurchasesInvoicesView(){
     const container = document.getElementById('purchasesInvoicesListContainer');
     const countLabel = document.getElementById('purchasesInvoicesCountLabel');
+    if (!container) return;
     let filtered = [...purchases].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
     countLabel.textContent = `${filtered.length} فاکتور`;
     if (filtered.length === 0){
@@ -1087,6 +1102,11 @@ function deletePurchase(id){
     const p = purchases.find(x => x.id === id); if(!p) return;
     if (!confirm(`سڕینەوەی فاکتوری "${p.number}"؟\n(بڕی کاڵا ناگەڕێتەوە)`)) return;
     if (p.paymentType === 'cash'){ cashBuy = Math.max(0, cashBuy - (Number(p.total)||0)); saveCashBuy(); }
+    if (p.paymentType === 'credit' && p.partner){
+        const pt = partners.find(x => (x.name||'').trim() === p.partner);
+        if (pt) pt.balance = Math.max(0, (Number(pt.balance)||0) - (Number(p.total)||0));
+        savePartners();
+    }
     purchases = purchases.filter(x => x.id !== id);
     savePurchases();
     showToast('فاکتور سڕایەوە','success');
@@ -1256,7 +1276,7 @@ function renderPartnersList(){
     container.innerHTML = filtered.map(p => {
         const bal = Number(p.balance) || 0;
         const balClass = bal > 0 ? 'text-amber-300' : bal < 0 ? 'text-rose-300' : 'text-slate-400';
-        const balLabel = bal > 0 ? 'قەرزدار' : bal < 0 ? 'قەرزدار بە ئێمە' : 'بێ قەرز';
+        const balLabel = bal > 0 ? 'قەرزدار (ئێمە بەو)' : bal < 0 ? 'قەرزدار بە ئێمە' : 'بێ قەرز';
         return `<div class="item-row"><div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xl"><i class="fa-solid fa-handshake"></i></div><div class="min-w-0"><h4 class="text-sm font-bold text-white truncate">${escapeHtml(p.name)}</h4><div class="flex items-center gap-3 mt-1 text-xs text-slate-400 flex-wrap">${p.phone ? `<span><i class="fa-solid fa-phone ml-1 text-emerald-400"></i>${escapeHtml(p.phone)}</span>` : ''}<span class="${balClass}"><i class="fa-solid fa-money-bill-wave ml-1"></i>${formatNumber(bal)} <span class="text-[10px] opacity-70">(${balLabel})</span></span></div></div><div class="flex items-center gap-1.5"><button onclick="openEditPartnerModal('${escapeAttr(p.id)}')" class="wh-btn wh-btn-ghost wh-btn-sm"><i class="fa-solid fa-pen"></i></button><button onclick="deletePartner('${escapeAttr(p.id)}')" class="wh-btn wh-btn-danger wh-btn-sm"><i class="fa-solid fa-trash"></i></button></div></div>`;
     }).join('');
 }

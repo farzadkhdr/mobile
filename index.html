@@ -240,6 +240,69 @@ body{background-color:#05070e;color:#f8fafc;overflow-x:hidden;min-height:100vh;b
     </div>
 </section>
 
+<!-- SALES RETURN VIEW -->
+<section id="salesReturnView" class="view-hidden flex-1 flex flex-col w-full max-w-7xl mx-auto px-4 py-8">
+    <div class="glass-panel rounded-3xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white text-2xl"><i class="fa-solid fa-rotate-left"></i></div>
+            <div><h2 class="text-xl font-extrabold text-white">گەڕانەوەی فرۆشتن</h2><p class="text-xs text-slate-400">گەڕاندنەوەی کاڵای فرۆشراو</p></div>
+        </div>
+        <button onclick="openSalesTab()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold"><i class="fa-solid fa-arrow-right"></i><span>گەڕانەوە</span></button>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <div class="lg:col-span-3 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col">
+            <div class="mb-3"><div class="relative"><span class="absolute inset-y-0 right-3 flex items-center text-slate-500 pointer-events-none"><i class="fa-solid fa-magnifying-glass"></i></span><input type="text" id="returnSearchInput" placeholder="گەڕان بە ناو یان بارکۆد..." class="wh-input pr-10" oninput="renderReturnProducts()"></div></div>
+            <div id="returnProductsContainer" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+        <div class="lg:col-span-2 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3"><h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-cart-shopping text-amber-400 ml-2"></i>سەبەتەی گەڕانەوە</h3><span id="returnCartCount" class="text-xs font-bold text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-full">0 کاڵا</span></div>
+            <div id="returnCartContainer" class="space-y-2 flex-1 overflow-y-auto max-h-[40vh] min-h-[100px] mb-3"></div>
+            <div class="border-t border-white/10 pt-3 space-y-2">
+                <div class="flex items-center justify-between text-sm"><span class="text-slate-400">کۆی گشتی گەڕانەوە</span><span id="returnCartTotal" class="text-lg font-extrabold text-amber-300">0 د.ع</span></div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="clearReturnCart()" class="wh-btn wh-btn-ghost text-sm"><i class="fa-solid fa-trash"></i><span>پاککردنەوە</span></button>
+                    <button onclick="completeSaleReturn()" class="wh-btn wh-btn-primary text-sm" style="background:linear-gradient(135deg,#d97706,#f59e0b)"><i class="fa-solid fa-check"></i><span>تەواوکردن</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PURCHASES NEW VIEW -->
+<section id="purchasesNewView" class="view-hidden flex-1 flex flex-col w-full max-w-7xl mx-auto px-4 py-8">
+    <div class="glass-panel rounded-3xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white text-2xl"><i class="fa-solid fa-cart-plus"></i></div>
+            <div><h2 class="text-xl font-extrabold text-white">کڕینی نوێ</h2><p class="text-xs text-slate-400">کاڵا هەڵبژێرە و زیاد بکە بۆ سەبەتە</p></div>
+        </div>
+        <button onclick="openPurchasesTab()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold"><i class="fa-solid fa-arrow-right"></i><span>گەڕانەوە</span></button>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <div class="lg:col-span-3 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col">
+            <div class="mb-3">
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">ناوی شەریک (فرۆشیار)</label>
+                <div class="relative">
+                    <input type="text" id="purchasePartnerInput" list="partnerList" class="wh-input" placeholder="ناوی شەریک بنووسە یان هەڵبژێرە..." oninput="renderPurchaseProducts()">
+                    <datalist id="partnerList"></datalist>
+                </div>
+            </div>
+            <div class="mb-3"><div class="relative"><span class="absolute inset-y-0 right-3 flex items-center text-slate-500 pointer-events-none"><i class="fa-solid fa-magnifying-glass"></i></span><input type="text" id="purchaseSearchInput" placeholder="گەڕان بەدوای کاڵا..." class="wh-input pr-10" oninput="renderPurchaseProducts()"></div></div>
+            <div id="purchaseProductsContainer" class="space-y-2 max-h-[50vh] overflow-y-auto pr-1"></div>
+        </div>
+        <div class="lg:col-span-2 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3"><h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-cart-shopping text-sky-400 ml-2"></i>سەبەتەی کڕین</h3><span id="purchaseCartCount" class="text-xs font-bold text-sky-300 bg-sky-500/20 px-2.5 py-1 rounded-full">0 کاڵا</span></div>
+            <div id="purchaseCartContainer" class="space-y-2 flex-1 overflow-y-auto max-h-[35vh] min-h-[100px] mb-3"></div>
+            <div class="border-t border-white/10 pt-3 space-y-2">
+                <div class="flex items-center justify-between text-sm"><span class="text-slate-400">کۆی گشتی</span><span id="purchaseCartTotal" class="text-lg font-extrabold text-sky-300">0 د.ع</span></div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="clearPurchaseCart()" class="wh-btn wh-btn-ghost text-sm"><i class="fa-solid fa-trash"></i><span>پاککردنەوە</span></button>
+                    <button onclick="openPurchaseConfirmModal()" class="wh-btn wh-btn-primary text-sm" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)"><i class="fa-solid fa-check"></i><span>تەواوکردن</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- INVOICE DETAIL -->
 <section id="invoiceDetailView" class="view-hidden flex-1 flex flex-col w-full max-w-4xl mx-auto px-4 py-8">
     <div class="glass-panel rounded-3xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -278,11 +341,10 @@ body{background-color:#05070e;color:#f8fafc;overflow-x:hidden;min-height:100vh;b
             <div class="space-y-1 text-xs">
                 <div class="flex items-center justify-between"><span class="text-emerald-300"><i class="fa-solid fa-plus ml-1"></i>کۆی پارەی وەسلکراو</span><span id="formulaPaid" class="font-bold">0 د.ع</span></div>
                 <div class="flex items-center justify-between"><span class="text-rose-300"><i class="fa-solid fa-minus ml-1"></i>کۆی پارەی سەرفکراو</span><span id="formulaSpent" class="font-bold">0 د.ع</span></div>
-                <div class="flex items-center justify-between"><span class="text-sky-300"><i class="fa-solid fa-plus ml-1"></i>کڕینی بە قەرز (نەدراوە)</span><span id="formulaCashBuy" class="font-bold">0 د.ع</span></div>
                 <div class="flex items-center justify-between"><span class="text-amber-300"><i class="fa-solid fa-plus ml-1"></i>کۆی کاڵای تێکچوو</span><span id="formulaDamaged" class="font-bold">0 د.ع</span></div>
                 <div class="border-t border-white/10 pt-2 mt-2 flex items-center justify-between"><span class="text-white font-bold">= قازانج</span><span id="formulaProfit" class="font-extrabold text-lg text-pink-300">0 د.ع</span></div>
             </div>
-            <p class="text-[10px] text-slate-500 mt-2">تێبینی: کڕینی نەقدی لە قازانج کەم دەکرێت چونکە خۆی پارەی وەسلکراو کەم دەکات</p>
+            <p class="text-[10px] text-slate-500 mt-2">تێبینی: کڕینی نەقدی لە قازانج کەم نەکرێت چونکە خۆی پارەی وەسلکراو کەم دەکات. تەنها کڕینی بە قەرز لە قازانج حیساب دەکرێت.</p>
         </div>
     </div>
 </section>
@@ -357,89 +419,6 @@ body{background-color:#05070e;color:#f8fafc;overflow-x:hidden;min-height:100vh;b
         <div id="barcodeItemsContainer" class="space-y-3"></div>
     </div>
     <div id="barcodePrintArea" class="barcode-print-area mt-5" style="display:none"><div id="barcodePrintContent" class="barcode-grid"></div></div>
-</section>
-
-<!-- ACCOUNTING VIEW (حیسابات) -->
-<section id="accountingView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 py-8">
-    <div class="glass-panel rounded-3xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-white text-2xl"><i class="fa-solid fa-calculator"></i></div>
-            <div><h2 class="text-xl font-extrabold text-white">حیسابات</h2><p class="text-xs text-slate-400">حیساباتی ڕۆژانە و گواستنەوەی پارە</p></div>
-        </div>
-        <button onclick="goHome()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold"><i class="fa-solid fa-house"></i><span>گەڕانەوە</span></button>
-    </div>
-    <div id="accountingCards" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
-</section>
-
-<!-- DAILY ACCOUNTING VIEW -->
-<section id="dailyAccountingView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 py-8">
-    <div class="glass-panel rounded-3xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-2xl"><i class="fa-solid fa-calendar-day"></i></div>
-            <div><h2 class="text-xl font-extrabold text-white">حیساباتی ڕۆژانە</h2><p class="text-xs text-slate-400">کۆی پارەی ئەمرۆ</p></div>
-        </div>
-        <div class="flex items-center gap-2">
-            <button onclick="resetDailyAccounting()" class="wh-btn wh-btn-danger"><i class="fa-solid fa-rotate-left"></i><span>پاککردنەوە (سفر)</span></button>
-            <button onclick="openAccountingView()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold"><i class="fa-solid fa-arrow-right"></i><span>گەڕانەوە</span></button>
-        </div>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" id="dailyStats"></div>
-    <div class="glass-panel rounded-2xl p-5">
-        <h3 class="text-base font-bold text-white mb-3"><i class="fa-solid fa-list text-emerald-400 ml-2"></i>لیستی پارە وەسلکراوەکان (ئەمڕۆ)</h3>
-        <div id="dailyPaidList" class="space-y-2"></div>
-    </div>
-</section>
-
-<!-- MONEY TRANSFER VIEW -->
-<section id="moneyTransferView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 py-8">
-    <div class="glass-panel rounded-3xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white text-2xl"><i class="fa-solid fa-money-bill-transfer"></i></div>
-            <div><h2 class="text-xl font-extrabold text-white">گواستنەوەی پارە</h2><p class="text-xs text-slate-400">تۆمارکردنی پارەی وەسلکراو و سەرفکراو</p></div>
-        </div>
-        <button onclick="openAccountingView()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-2xl px-4 py-2.5 text-sm font-bold"><i class="fa-solid fa-arrow-right"></i><span>گەڕانەوە</span></button>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="glass-panel rounded-2xl p-5">
-            <h3 class="text-base font-bold text-white mb-4"><i class="fa-solid fa-arrow-down text-emerald-400 ml-2"></i>پارەی وەسلکراو (زیادکردن)</h3>
-            <form onsubmit="addDailyPaid(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">بڕی پارە *</label>
-                    <input type="number" id="paidAmount" required min="0" step="0.01" class="wh-input" placeholder="0.00">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">تێبینی</label>
-                    <input type="text" id="paidNote" class="wh-input" placeholder="تێبینی...">
-                </div>
-                <button type="submit" class="wh-btn wh-btn-primary w-full" style="background:linear-gradient(135deg,#059669,#10b981)">
-                    <i class="fa-solid fa-plus"></i><span>زیادکردن</span>
-                </button>
-            </form>
-        </div>
-
-        <div class="glass-panel rounded-2xl p-5">
-            <h3 class="text-base font-bold text-white mb-4"><i class="fa-solid fa-arrow-up text-rose-400 ml-2"></i>پارەی سەرفکراو (کەمکردن)</h3>
-            <form onsubmit="addDailySpent(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">بڕی پارە *</label>
-                    <input type="number" id="spentAmount" required min="0" step="0.01" class="wh-input" placeholder="0.00">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">تێبینی</label>
-                    <input type="text" id="spentNote" class="wh-input" placeholder="تێبینی...">
-                </div>
-                <button type="submit" class="wh-btn wh-btn-primary w-full" style="background:linear-gradient(135deg,#dc2626,#ef4444)">
-                    <i class="fa-solid fa-minus"></i><span>کەمکردن</span>
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <div class="glass-panel rounded-2xl p-5 mt-5">
-        <h3 class="text-base font-bold text-white mb-3"><i class="fa-solid fa-list text-violet-400 ml-2"></i>لیستی گواستنەوەکان (ئەمڕۆ)</h3>
-        <div id="transfersList" class="space-y-2"></div>
-    </div>
 </section>
 
 <!-- SECTION VIEW -->
@@ -521,6 +500,52 @@ body{background-color:#05070e;color:#f8fafc;overflow-x:hidden;min-height:100vh;b
     </div>
 </div>
 
+<!-- PURCHASE CONFIRM MODAL -->
+<div id="purchaseConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <div class="flex items-center justify-between mb-5"><h3 class="text-lg font-extrabold text-white">تەواوکردنی کڕین</h3><button onclick="closePurchaseConfirmModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="space-y-4">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-slate-400">کۆی گشتی</span>
+                    <span id="purchaseConfirmTotal" class="text-lg font-extrabold text-sky-300">0 د.ع</span>
+                </div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-slate-400">ژمارەی کاڵا</span>
+                    <span id="purchaseConfirmCount" class="text-sm font-bold text-white">0</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs text-slate-400">شەریک</span>
+                    <span id="purchaseConfirmPartner" class="text-sm font-bold text-white">—</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-2">جۆری پارەدان *</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="payCashBtn" onclick="setPurchasePayment('cash')" class="p-3 rounded-xl border-2 border-white/10 bg-white/5 hover:bg-white/10 transition-all text-center">
+                        <i class="fa-solid fa-money-bill-wave text-emerald-400 text-xl mb-1"></i>
+                        <div class="text-sm font-bold text-white">نەقدی</div>
+                        <div class="text-[10px] text-slate-400">پارە دراوە</div>
+                    </button>
+                    <button type="button" id="payCreditBtn" onclick="setPurchasePayment('credit')" class="p-3 rounded-xl border-2 border-white/10 bg-white/5 hover:bg-white/10 transition-all text-center">
+                        <i class="fa-solid fa-file-invoice-dollar text-amber-400 text-xl mb-1"></i>
+                        <div class="text-sm font-bold text-white">قەرز</div>
+                        <div class="text-[10px] text-slate-400">پارە نەدراوە</div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+                <button onclick="completePurchase()" class="wh-btn wh-btn-primary flex-1" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)">
+                    <i class="fa-solid fa-check"></i><span>تەواوکردن</span>
+                </button>
+                <button onclick="closePurchaseConfirmModal()" class="wh-btn wh-btn-ghost">پاشگەزبوونەوە</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 const SYSTEM_PASSWORD = "farzad1234";
 const ITEMS_KEY = 'mobile_shop_items_v1';
@@ -530,21 +555,21 @@ const CASH_BUY_KEY = 'mobile_shop_cashbuy_v1';
 const SPENT_KEY = 'mobile_shop_spent_v1';
 const PEOPLE_KEY = 'mobile_shop_people_v1';
 const PARTNERS_KEY = 'mobile_shop_partners_v1';
-const DAILY_PAID_KEY = 'mobile_shop_daily_paid_v1';
-const DAILY_SPENT_KEY = 'mobile_shop_daily_spent_v1';
-const DAILY_DATE_KEY = 'mobile_shop_daily_date_v1';
-const TRANSFERS_KEY = 'mobile_shop_transfers_v1';
+const PURCHASES_KEY = 'mobile_shop_purchases_v1';
+const RETURNS_KEY = 'mobile_shop_returns_v1';
 
-let items = [], invoices = [], damaged = [], people = [], partners = [];
+let items = [], invoices = [], damaged = [], people = [], partners = [], purchases = [], returns = [];
 let cashBuy = 0, spent = 0;
-let dailyPaid = [], dailySpent = [], transfers = [];
 let cart = [], activeSalesFilter = 'all', currentInvoiceId = null;
+let returnCart = [];
+let purchaseCart = [];
+let purchasePaymentType = 'cash';
+let currentPurchasePartner = '';
 
 const APP_MODULES = [
     { id: 'sales', title: 'فرۆشتن', subtitle: 'تۆمارکردن و بەڕێوەبردنی فرۆشتنەکان', icon: 'fa-solid fa-cart-shopping', gradient: 'from-emerald-500 to-teal-400', glowColor: '#10b981', glowShadow: 'rgba(16,185,129,.42)' },
     { id: 'purchases', title: 'کڕین', subtitle: 'داواکاری و کڕینی کاڵای نوێ', icon: 'fa-solid fa-bag-shopping', gradient: 'from-sky-500 to-blue-600', glowColor: '#3b82f6', glowShadow: 'rgba(59,130,246,.42)' },
     { id: 'contacts', title: 'شەریکەکان و کەسەکان', subtitle: 'لیستی کڕیار، فرۆشیار و شەریکەکان', icon: 'fa-solid fa-users', gradient: 'from-violet-500 to-purple-600', glowColor: '#8b5cf6', glowShadow: 'rgba(139,92,246,.42)' },
-    { id: 'accounting', title: 'حیسابات', subtitle: 'حیساباتی ڕۆژانە و گواستنەوەی پارە', icon: 'fa-solid fa-calculator', gradient: 'from-amber-400 to-orange-600', glowColor: '#f59e0b', glowShadow: 'rgba(245,158,11,.45)' },
     { id: 'dashboard', title: 'داشبۆرد', subtitle: 'ئامار، ڕاپۆرت و شیکاری', icon: 'fa-solid fa-chart-pie', gradient: 'from-pink-500 to-rose-500', glowColor: '#ec4899', glowShadow: 'rgba(236,72,153,.42)' },
     { id: 'barcode', title: 'دروستکردنی بارکۆد', subtitle: 'چاپکردنی بارکۆد بۆ کاڵا', icon: 'fa-solid fa-barcode', gradient: 'from-cyan-400 to-indigo-500', glowColor: '#06b6d4', glowShadow: 'rgba(6,182,212,.42)' },
     { id: 'settings', title: 'رێکخستن', subtitle: 'ڕێکخستنی گشتی', icon: 'fa-solid fa-gear', gradient: 'from-slate-400 to-slate-600', glowColor: '#94a3b8', glowShadow: 'rgba(148,163,184,.35)' },
@@ -567,7 +592,6 @@ const SALES_MODULES = [
 
 const PURCHASES_MODULES = [
     { id: 'purchases-new', title: 'کڕین', subtitle: 'تۆمارکردنی کڕینی نوێ', icon: 'fa-solid fa-cart-plus', gradient: 'from-sky-500 to-blue-600', glowColor: '#3b82f6', glowShadow: 'rgba(59,130,246,.42)' },
-    { id: 'purchases-return', title: 'گەڕانەوەی کڕین', subtitle: 'گەڕاندنەوەی کاڵای کڕراو', icon: 'fa-solid fa-rotate-left', gradient: 'from-amber-500 to-orange-600', glowColor: '#f59e0b', glowShadow: 'rgba(245,158,11,.42)' },
     { id: 'purchases-invoices', title: 'فاکتورەکان', subtitle: 'لیستی هەموو فاکتورەکان', icon: 'fa-solid fa-file-invoice', gradient: 'from-indigo-500 to-purple-600', glowColor: '#6366f1', glowShadow: 'rgba(99,102,241,.42)' }
 ];
 
@@ -577,33 +601,16 @@ const CONTACTS_MODULES = [
     { id: 'contacts-report', title: 'راپۆرت', subtitle: 'ئامار و ڕاپۆرت', icon: 'fa-solid fa-chart-line', gradient: 'from-pink-500 to-rose-600', glowColor: '#ec4899', glowShadow: 'rgba(236,72,153,.42)' }
 ];
 
-const ACCOUNTING_MODULES = [
-    { id: 'daily-accounting', title: 'حیساباتی ڕۆژانە', subtitle: 'کۆی پارەی ئەمرۆ', icon: 'fa-solid fa-calendar-day', gradient: 'from-emerald-500 to-teal-600', glowColor: '#10b981', glowShadow: 'rgba(16,185,129,.42)' },
-    { id: 'money-transfer', title: 'گواستنەوەی پارە', subtitle: 'پارەی وەسلکراو و سەرفکراو', icon: 'fa-solid fa-money-bill-transfer', gradient: 'from-violet-500 to-purple-600', glowColor: '#8b5cf6', glowShadow: 'rgba(139,92,246,.42)' }
-];
-
 function loadAll(){
     try{ items = JSON.parse(localStorage.getItem(ITEMS_KEY)||'[]'); if(!Array.isArray(items)) items = []; }catch(e){ items = []; }
     try{ invoices = JSON.parse(localStorage.getItem(INVOICES_KEY)||'[]'); if(!Array.isArray(invoices)) invoices = []; }catch(e){ invoices = []; }
     try{ damaged = JSON.parse(localStorage.getItem(DAMAGED_KEY)||'[]'); if(!Array.isArray(damaged)) damaged = []; }catch(e){ damaged = []; }
     try{ people = JSON.parse(localStorage.getItem(PEOPLE_KEY)||'[]'); if(!Array.isArray(people)) people = []; }catch(e){ people = []; }
     try{ partners = JSON.parse(localStorage.getItem(PARTNERS_KEY)||'[]'); if(!Array.isArray(partners)) partners = []; }catch(e){ partners = []; }
-    try{ dailyPaid = JSON.parse(localStorage.getItem(DAILY_PAID_KEY)||'[]'); if(!Array.isArray(dailyPaid)) dailyPaid = []; }catch(e){ dailyPaid = []; }
-    try{ dailySpent = JSON.parse(localStorage.getItem(DAILY_SPENT_KEY)||'[]'); if(!Array.isArray(dailySpent)) dailySpent = []; }catch(e){ dailySpent = []; }
-    try{ transfers = JSON.parse(localStorage.getItem(TRANSFERS_KEY)||'[]'); if(!Array.isArray(transfers)) transfers = []; }catch(e){ transfers = []; }
+    try{ purchases = JSON.parse(localStorage.getItem(PURCHASES_KEY)||'[]'); if(!Array.isArray(purchases)) purchases = []; }catch(e){ purchases = []; }
+    try{ returns = JSON.parse(localStorage.getItem(RETURNS_KEY)||'[]'); if(!Array.isArray(returns)) returns = []; }catch(e){ returns = []; }
     cashBuy = parseFloat(localStorage.getItem(CASH_BUY_KEY)||'0') || 0;
     spent = parseFloat(localStorage.getItem(SPENT_KEY)||'0') || 0;
-
-    // Auto-reset daily if date changed
-    const savedDate = localStorage.getItem(DAILY_DATE_KEY) || '';
-    const today = new Date().toISOString().slice(0,10);
-    if (savedDate !== today){
-        dailyPaid = [];
-        dailySpent = [];
-        transfers = [];
-        localStorage.setItem(DAILY_DATE_KEY, today);
-        saveDailyPaid(); saveDailySpent(); saveTransfers();
-    }
 }
 function saveItems(){ try{ localStorage.setItem(ITEMS_KEY, JSON.stringify(items)); }catch(e){ showToast('هەڵە','error'); } }
 function saveInvoices(){ try{ localStorage.setItem(INVOICES_KEY, JSON.stringify(invoices)); }catch(e){ showToast('هەڵە','error'); } }
@@ -612,9 +619,8 @@ function saveCashBuy(){ try{ localStorage.setItem(CASH_BUY_KEY, String(cashBuy))
 function saveSpent(){ try{ localStorage.setItem(SPENT_KEY, String(spent)); }catch(e){} }
 function savePeople(){ try{ localStorage.setItem(PEOPLE_KEY, JSON.stringify(people)); }catch(e){ showToast('هەڵە','error'); } }
 function savePartners(){ try{ localStorage.setItem(PARTNERS_KEY, JSON.stringify(partners)); }catch(e){ showToast('هەڵە','error'); } }
-function saveDailyPaid(){ try{ localStorage.setItem(DAILY_PAID_KEY, JSON.stringify(dailyPaid)); }catch(e){} }
-function saveDailySpent(){ try{ localStorage.setItem(DAILY_SPENT_KEY, JSON.stringify(dailySpent)); }catch(e){} }
-function saveTransfers(){ try{ localStorage.setItem(TRANSFERS_KEY, JSON.stringify(transfers)); }catch(e){} }
+function savePurchases(){ try{ localStorage.setItem(PURCHASES_KEY, JSON.stringify(purchases)); }catch(e){} }
+function saveReturns(){ try{ localStorage.setItem(RETURNS_KEY, JSON.stringify(returns)); }catch(e){} }
 
 function renderAppGrid(){
     const grid = document.getElementById('appGrid');
@@ -631,7 +637,6 @@ function renderAppGrid(){
             else if (mod.id === 'contacts') openContactsTab();
             else if (mod.id === 'dashboard') openDashboardView();
             else if (mod.id === 'barcode') openBarcodeView();
-            else if (mod.id === 'accounting') openAccountingView();
             else openSection(mod);
         };
         card.innerHTML = `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4"><i class="${mod.icon}"></i></div><h3 class="text-base sm:text-lg font-extrabold text-white">${mod.title}</h3><p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 line-clamp-1">${mod.subtitle}</p>`;
@@ -651,12 +656,13 @@ function renderCards(containerId, modules){
             if (mod.id === 'warehouse-items') openWarehouseItemsView();
             else if (mod.id === 'sales-new') openSalesNewView();
             else if (mod.id === 'sales-invoices') openSalesInvoicesView();
+            else if (mod.id === 'sales-return') openSalesReturnView();
             else if (mod.id === 'warehouse-damaged') openDamagedView();
             else if (mod.id === 'warehouse-consumed') openConsumedView();
             else if (mod.id === 'contacts-people') openPeopleView();
             else if (mod.id === 'contacts-partners') openPartnersView();
-            else if (mod.id === 'daily-accounting') openDailyAccountingView();
-            else if (mod.id === 'money-transfer') openMoneyTransferView();
+            else if (mod.id === 'purchases-new') openPurchasesNewView();
+            else if (mod.id === 'purchases-invoices') openPurchasesInvoicesView();
             else openSection(mod);
         };
         card.innerHTML = `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] bg-gradient-to-br ${mod.gradient} flex items-center justify-center text-white text-2xl sm:text-3xl shadow-xl mb-4"><i class="${mod.icon}"></i></div><h3 class="text-base sm:text-lg font-extrabold text-white">${mod.title}</h3><p class="text-[11px] sm:text-xs text-slate-400 mt-1.5">${mod.subtitle}</p>`;
@@ -665,7 +671,7 @@ function renderCards(containerId, modules){
 }
 
 function showView(viewId){
-    ['homeView','warehouseView','salesView','purchasesView','contactsView','warehouseItemsView','salesNewView','salesInvoicesView','invoiceDetailView','dashboardView','damagedView','consumedView','peopleView','partnersView','barcodeView','accountingView','dailyAccountingView','moneyTransferView','sectionView'].forEach(id => {
+    ['homeView','warehouseView','salesView','purchasesView','contactsView','warehouseItemsView','salesNewView','salesInvoicesView','salesReturnView','purchasesNewView','purchasesInvoicesView','invoiceDetailView','dashboardView','damagedView','consumedView','peopleView','partnersView','barcodeView','sectionView'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('view-hidden');
     });
@@ -683,7 +689,6 @@ function openSalesTab(){ renderCards('salesCards', SALES_MODULES); showView('sal
 function openPurchasesTab(){ renderCards('purchasesCards', PURCHASES_MODULES); showView('purchasesView'); }
 function openContactsTab(){ renderCards('contactsCards', CONTACTS_MODULES); showView('contactsView'); }
 function openDashboardView(){ renderDashboard(); showView('dashboardView'); }
-function openAccountingView(){ renderCards('accountingCards', ACCOUNTING_MODULES); showView('accountingView'); }
 
 function openSection(mod){
     document.getElementById('secTitle').textContent = mod.title;
@@ -843,11 +848,249 @@ function completeSale(){
     const invoice = { id:'inv_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), number:invoiceNumber, customer:'', items:cart.map(c => ({...c})), total:total, paid:total, note:'', createdAt:new Date().toISOString() };
     cart.forEach(c => { const it = items.find(x => x.id === c.itemId); if (it) it.qty = Math.max(0, Number(it.qty) - c.qty); });
     invoices.push(invoice); saveInvoices(); saveItems();
-    // Add to daily paid
-    dailyPaid.push({ id:'dp_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), amount:total, note:'فاکتور '+invoiceNumber, createdAt:new Date().toISOString() });
-    saveDailyPaid();
     cart = []; renderCart(); renderSalesProducts();
     showToast(`فاکتور ${invoiceNumber} تۆمارکرا`,'success');
+}
+
+// SALES RETURN
+function openSalesReturnView(){ returnCart = []; renderReturnProducts(); renderReturnCart(); showView('salesReturnView'); }
+function renderReturnProducts(){
+    const container = document.getElementById('returnProductsContainer');
+    const search = (document.getElementById('returnSearchInput')?.value||'').trim().toLowerCase();
+    let filtered = items;
+    if (search) filtered = items.filter(it => (it.name||'').toLowerCase().includes(search) || (it.barcode||'').toLowerCase().includes(search));
+    if (filtered.length === 0){
+        container.innerHTML = `<div class="text-center py-10"><div class="mx-auto mb-3 w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-xl text-slate-500"><i class="fa-solid fa-box-open"></i></div><p class="text-slate-400 text-sm">هیچ کاڵایەک نەدۆزرایەوە</p></div>`;
+        return;
+    }
+    container.innerHTML = filtered.map(it => {
+        const imgHtml = it.image ? `<img src="${escapeAttr(it.image)}" class="item-thumb" style="width:44px;height:44px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="item-thumb-placeholder" style="width:44px;height:44px;display:none"><i class="fa-solid fa-image"></i></div>` : `<div class="item-thumb-placeholder" style="width:44px;height:44px;"><i class="fa-solid fa-image"></i></div>`;
+        return `<div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 cursor-pointer" onclick="addToReturnCart('${escapeAttr(it.id)}')">${imgHtml}<div class="min-w-0 flex-1"><h4 class="text-sm font-bold text-white truncate">${escapeHtml(it.name)}</h4><div class="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">${it.category ? `<span class="bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded-full">${escapeHtml(it.category)}</span>` : ''}<span><i class="fa-solid fa-cubes ml-0.5 text-amber-400"></i>${Number(it.qty)}</span></div></div><div class="text-left"><div class="text-sm font-extrabold text-emerald-300">${formatNumber(it.priceSell)}</div><button onclick="event.stopPropagation();addToReturnCart('${escapeAttr(it.id)}')" class="mt-1 w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs"><i class="fa-solid fa-plus"></i></button></div></div>`;
+    }).join('');
+}
+function addToReturnCart(itemId){
+    const it = items.find(x => x.id === itemId); if(!it) return;
+    const existing = returnCart.find(c => c.itemId === itemId);
+    if (existing) existing.qty += 1;
+    else returnCart.push({ itemId:it.id, name:it.name, category:it.category||'', priceSell:Number(it.priceSell)||0, qty:1, image:it.image||'' });
+    renderReturnCart(); showToast(`زیادکرا بۆ گەڕانەوە: ${it.name}`,'success');
+}
+function removeFromReturnCart(itemId){ returnCart = returnCart.filter(c => c.itemId !== itemId); renderReturnCart(); }
+function updateReturnCartQty(itemId, delta){
+    const c = returnCart.find(x => x.itemId === itemId); if(!c) return;
+    const newQty = c.qty + delta;
+    if (newQty <= 0){ removeFromReturnCart(itemId); return; }
+    c.qty = newQty; renderReturnCart();
+}
+function updateReturnCartPrice(itemId, newPrice){
+    const c = returnCart.find(x => x.itemId === itemId); if(!c) return;
+    c.priceSell = parseFloat(newPrice) || 0; renderReturnCart();
+}
+function renderReturnCart(){
+    const container = document.getElementById('returnCartContainer');
+    const countEl = document.getElementById('returnCartCount');
+    const totalEl = document.getElementById('returnCartTotal');
+    const totalQty = returnCart.reduce((s,c) => s + c.qty, 0);
+    const totalPrice = returnCart.reduce((s,c) => s + c.qty*c.priceSell, 0);
+    countEl.textContent = `${totalQty} کاڵا`;
+    totalEl.textContent = formatNumber(totalPrice);
+    if (returnCart.length === 0){
+        container.innerHTML = `<div class="text-center py-8"><div class="mx-auto mb-2 w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-lg text-slate-500"><i class="fa-solid fa-rotate-left"></i></div><p class="text-slate-400 text-xs">سەبەتە بەتاڵە</p></div>`;
+        return;
+    }
+    container.innerHTML = returnCart.map(c => `
+        <div class="cart-item" style="background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.18)">
+            <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white truncate">${escapeHtml(c.name)}</h4>
+                <div class="flex items-center gap-2 text-[11px] text-slate-400 mt-1">
+                    <input type="number" value="${c.priceSell}" min="0" step="0.01" onchange="updateReturnCartPrice('${escapeAttr(c.itemId)}', this.value)" class="w-20 bg-black/40 border border-white/10 rounded px-1.5 py-0.5 text-white text-xs">
+                    <span>×</span>
+                    <span>${c.qty}</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button class="qty-btn" onclick="updateReturnCartQty('${escapeAttr(c.itemId)}',-1)">−</button>
+                <span class="text-sm font-bold text-white w-6 text-center">${c.qty}</span>
+                <button class="qty-btn" onclick="updateReturnCartQty('${escapeAttr(c.itemId)}',1)">+</button>
+                <button class="qty-btn" style="background:rgba(244,63,94,.2);color:#fda4af" onclick="removeFromReturnCart('${escapeAttr(c.itemId)}')">×</button>
+            </div>
+        </div>
+    `).join('');
+}
+function clearReturnCart(){ if (returnCart.length === 0) return; if (!confirm('پاککردنەوەی سەبەتەی گەڕانەوە؟')) return; returnCart = []; renderReturnCart(); }
+function completeSaleReturn(){
+    if (returnCart.length === 0){ showToast('سەبەتەی گەڕانەوە بەتاڵە','error'); return; }
+    const total = returnCart.reduce((s,c) => s + c.qty*c.priceSell, 0);
+    if (!confirm(`ئایا دڵنیایت لە گەڕاندنەوەی ${formatNumber(total)}؟\n(ئەم بڕە لە کۆی پارەی وەسلکراو کەم دەبێتەوە)`)) return;
+    const returnNumber = 'RET-' + Date.now().toString().slice(-8);
+    const ret = { id:'ret_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), number:returnNumber, items:returnCart.map(c => ({...c})), total:total, createdAt:new Date().toISOString() };
+    // Add back to stock
+    returnCart.forEach(c => { const it = items.find(x => x.id === c.itemId); if (it) it.qty = Number(it.qty) + c.qty; });
+    returns.push(ret); saveReturns(); saveItems();
+    returnCart = []; renderReturnCart(); renderReturnProducts();
+    showToast(`گەڕانەوە ${returnNumber} تۆمارکرا (${formatNumber(total)})`,'success');
+}
+
+// PURCHASES NEW
+function openPurchasesNewView(){
+    purchaseCart = []; purchasePaymentType = 'cash'; currentPurchasePartner = '';
+    document.getElementById('purchasePartnerInput').value = '';
+    renderPartnerDatalist();
+    renderPurchaseProducts();
+    renderPurchaseCart();
+    showView('purchasesNewView');
+}
+function renderPartnerDatalist(){
+    const dl = document.getElementById('partnerList');
+    dl.innerHTML = partners.map(p => `<option value="${escapeAttr(p.name)}">${escapeHtml(p.name)}</option>`).join('');
+}
+function renderPurchaseProducts(){
+    const container = document.getElementById('purchaseProductsContainer');
+    const search = (document.getElementById('purchaseSearchInput')?.value||'').trim().toLowerCase();
+    let filtered = items;
+    if (search) filtered = items.filter(it => (it.name||'').toLowerCase().includes(search) || (it.barcode||'').toLowerCase().includes(search) || (it.category||'').toLowerCase().includes(search));
+    if (filtered.length === 0){
+        container.innerHTML = `<div class="text-center py-10"><div class="mx-auto mb-3 w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-xl text-slate-500"><i class="fa-solid fa-box-open"></i></div><p class="text-slate-400 text-sm">هیچ کاڵایەک نەدۆزرایەوە</p></div>`;
+        return;
+    }
+    container.innerHTML = filtered.map(it => {
+        const imgHtml = it.image ? `<img src="${escapeAttr(it.image)}" class="item-thumb" style="width:44px;height:44px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="item-thumb-placeholder" style="width:44px;height:44px;display:none"><i class="fa-solid fa-image"></i></div>` : `<div class="item-thumb-placeholder" style="width:44px;height:44px;"><i class="fa-solid fa-image"></i></div>`;
+        return `<div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 cursor-pointer" onclick="addToPurchaseCart('${escapeAttr(it.id)}')">${imgHtml}<div class="min-w-0 flex-1"><h4 class="text-sm font-bold text-white truncate">${escapeHtml(it.name)}</h4><div class="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">${it.category ? `<span class="bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded-full">${escapeHtml(it.category)}</span>` : ''}<span><i class="fa-solid fa-cubes ml-0.5 text-amber-400"></i>${Number(it.qty)}</span></div></div><div class="text-left"><div class="text-sm font-extrabold text-sky-300">${formatNumber(it.priceBuy)}</div><button onclick="event.stopPropagation();addToPurchaseCart('${escapeAttr(it.id)}')" class="mt-1 w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center text-xs"><i class="fa-solid fa-plus"></i></button></div></div>`;
+    }).join('');
+}
+function addToPurchaseCart(itemId){
+    const it = items.find(x => x.id === itemId); if(!it) return;
+    const existing = purchaseCart.find(c => c.itemId === itemId);
+    if (existing) existing.qty += 1;
+    else purchaseCart.push({ itemId:it.id, name:it.name, category:it.category||'', priceBuy:Number(it.priceBuy)||0, qty:1, image:it.image||'' });
+    renderPurchaseCart(); showToast(`زیادکرا: ${it.name}`,'success');
+}
+function removeFromPurchaseCart(itemId){ purchaseCart = purchaseCart.filter(c => c.itemId !== itemId); renderPurchaseCart(); }
+function updatePurchaseCartQty(itemId, delta){
+    const c = purchaseCart.find(x => x.itemId === itemId); if(!c) return;
+    const newQty = c.qty + delta;
+    if (newQty <= 0){ removeFromPurchaseCart(itemId); return; }
+    c.qty = newQty; renderPurchaseCart();
+}
+function updatePurchaseCartPrice(itemId, newPrice){
+    const c = purchaseCart.find(x => x.itemId === itemId); if(!c) return;
+    c.priceBuy = parseFloat(newPrice) || 0; renderPurchaseCart();
+}
+function renderPurchaseCart(){
+    const container = document.getElementById('purchaseCartContainer');
+    const countEl = document.getElementById('purchaseCartCount');
+    const totalEl = document.getElementById('purchaseCartTotal');
+    const totalQty = purchaseCart.reduce((s,c) => s + c.qty, 0);
+    const totalPrice = purchaseCart.reduce((s,c) => s + c.qty*c.priceBuy, 0);
+    countEl.textContent = `${totalQty} کاڵا`;
+    totalEl.textContent = formatNumber(totalPrice);
+    if (purchaseCart.length === 0){
+        container.innerHTML = `<div class="text-center py-8"><div class="mx-auto mb-2 w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-lg text-slate-500"><i class="fa-solid fa-cart-shopping"></i></div><p class="text-slate-400 text-xs">سەبەتە بەتاڵە</p></div>`;
+        return;
+    }
+    container.innerHTML = purchaseCart.map(c => `
+        <div class="cart-item" style="background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.18)">
+            <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white truncate">${escapeHtml(c.name)}</h4>
+                <div class="flex items-center gap-2 text-[11px] text-slate-400 mt-1">
+                    <input type="number" value="${c.priceBuy}" min="0" step="0.01" onchange="updatePurchaseCartPrice('${escapeAttr(c.itemId)}', this.value)" class="w-20 bg-black/40 border border-white/10 rounded px-1.5 py-0.5 text-white text-xs">
+                    <span>×</span>
+                    <span>${c.qty}</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button class="qty-btn" onclick="updatePurchaseCartQty('${escapeAttr(c.itemId)}',-1)">−</button>
+                <span class="text-sm font-bold text-white w-6 text-center">${c.qty}</span>
+                <button class="qty-btn" onclick="updatePurchaseCartQty('${escapeAttr(c.itemId)}',1)">+</button>
+                <button class="qty-btn" style="background:rgba(244,63,94,.2);color:#fda4af" onclick="removeFromPurchaseCart('${escapeAttr(c.itemId)}')">×</button>
+            </div>
+        </div>
+    `).join('');
+}
+function clearPurchaseCart(){ if (purchaseCart.length === 0) return; if (!confirm('پاککردنەوەی سەبەتەی کڕین؟')) return; purchaseCart = []; renderPurchaseCart(); }
+function openPurchaseConfirmModal(){
+    if (purchaseCart.length === 0){ showToast('سەبەتە بەتاڵە','error'); return; }
+    currentPurchasePartner = document.getElementById('purchasePartnerInput').value.trim();
+    const total = purchaseCart.reduce((s,c) => s + c.qty*c.priceBuy, 0);
+    const count = purchaseCart.reduce((s,c) => s + c.qty, 0);
+    document.getElementById('purchaseConfirmTotal').textContent = formatNumber(total);
+    document.getElementById('purchaseConfirmCount').textContent = count;
+    document.getElementById('purchaseConfirmPartner').textContent = currentPurchasePartner || '—';
+    purchasePaymentType = 'cash';
+    updatePaymentTypeUI();
+    document.getElementById('purchaseConfirmModal').classList.remove('hidden');
+}
+function closePurchaseConfirmModal(){ document.getElementById('purchaseConfirmModal').classList.add('hidden'); }
+function setPurchasePayment(type){ purchasePaymentType = type; updatePaymentTypeUI(); }
+function updatePaymentTypeUI(){
+    const cashBtn = document.getElementById('payCashBtn');
+    const creditBtn = document.getElementById('payCreditBtn');
+    if (purchasePaymentType === 'cash'){
+        cashBtn.style.borderColor = 'rgba(16,185,129,0.6)';
+        cashBtn.style.background = 'rgba(16,185,129,0.15)';
+        creditBtn.style.borderColor = 'rgba(255,255,255,0.1)';
+        creditBtn.style.background = 'rgba(255,255,255,0.05)';
+    } else {
+        creditBtn.style.borderColor = 'rgba(245,158,11,0.6)';
+        creditBtn.style.background = 'rgba(245,158,11,0.15)';
+        cashBtn.style.borderColor = 'rgba(255,255,255,0.1)';
+        cashBtn.style.background = 'rgba(255,255,255,0.05)';
+    }
+}
+function completePurchase(){
+    if (purchaseCart.length === 0){ showToast('سەبەتە بەتاڵە','error'); return; }
+    const total = purchaseCart.reduce((s,c) => s + c.qty*c.priceBuy, 0);
+    const purchaseNumber = 'PUR-' + Date.now().toString().slice(-8);
+    const purchase = {
+        id:'pur_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+        number: purchaseNumber,
+        partner: currentPurchasePartner || '',
+        paymentType: purchasePaymentType,
+        items: purchaseCart.map(c => ({...c})),
+        total: total,
+        createdAt: new Date().toISOString()
+    };
+    // Add stock
+    purchaseCart.forEach(c => { const it = items.find(x => x.id === c.itemId); if (it) it.qty = Number(it.qty) + c.qty; });
+    purchases.push(purchase); savePurchases(); saveItems();
+    // If cash: add to cashBuy total
+    if (purchasePaymentType === 'cash'){
+        cashBuy += total; saveCashBuy();
+    }
+    purchaseCart = [];
+    renderPurchaseCart(); renderPurchaseProducts();
+    closePurchaseConfirmModal();
+    showToast(`کڕین ${purchaseNumber} تۆمارکرا (${formatNumber(total)})`,'success');
+}
+
+// PURCHASES INVOICES
+function openPurchasesInvoicesView(){
+    const container = document.getElementById('purchasesInvoicesListContainer');
+    const countLabel = document.getElementById('purchasesInvoicesCountLabel');
+    let filtered = [...purchases].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    countLabel.textContent = `${filtered.length} فاکتور`;
+    if (filtered.length === 0){
+        container.innerHTML = `<div class="text-center py-12"><div class="mx-auto mb-4 w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-2xl text-slate-500"><i class="fa-solid fa-file-invoice"></i></div><p class="text-slate-400 text-sm">هیچ فاکتورێک نییە</p></div>`;
+    } else {
+        container.innerHTML = filtered.map(p => {
+            const itemsCount = (p.items||[]).reduce((s,it) => s + (Number(it.qty)||0), 0);
+            const dateStr = p.createdAt ? new Date(p.createdAt).toLocaleString('en-GB') : '';
+            const payBadge = p.paymentType === 'cash'
+                ? `<span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-bold">نەقدی</span>`
+                : `<span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold">قەرز</span>`;
+            return `<div class="invoice-card" style="cursor:default"><div class="flex items-start justify-between gap-3 flex-wrap"><div class="min-w-0"><div class="flex items-center gap-2 flex-wrap"><h4 class="text-sm font-extrabold text-white">${escapeHtml(p.number||'')}</h4><span class="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full font-bold">${itemsCount} کاڵا</span>${payBadge}${p.partner ? `<span class="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full font-bold">${escapeHtml(p.partner)}</span>` : ''}</div><div class="text-[11px] text-slate-500 mt-1">${dateStr}</div><div class="text-[11px] text-slate-400 mt-1 truncate">${(p.items||[]).map(it => `${escapeHtml(it.name)} × ${Number(it.qty)}`).join(' · ')}</div></div><div class="text-left flex-shrink-0"><div class="text-base font-extrabold text-sky-300">${formatNumber(p.total)}</div><button onclick="deletePurchase('${escapeAttr(p.id)}')" class="wh-btn wh-btn-danger wh-btn-sm mt-1"><i class="fa-solid fa-trash"></i></button></div></div></div>`;
+        }).join('');
+    }
+    showView('purchasesInvoicesView');
+}
+function deletePurchase(id){
+    const p = purchases.find(x => x.id === id); if(!p) return;
+    if (!confirm(`سڕینەوەی فاکتوری "${p.number}"؟\n(بڕی کاڵا ناگەڕێتەوە)`)) return;
+    if (p.paymentType === 'cash'){ cashBuy = Math.max(0, cashBuy - (Number(p.total)||0)); saveCashBuy(); }
+    purchases = purchases.filter(x => x.id !== id);
+    savePurchases();
+    showToast('فاکتور سڕایەوە','success');
+    openPurchasesInvoicesView();
 }
 
 // INVOICES
@@ -1104,102 +1347,27 @@ function printAllBarcodes(){
     setTimeout(() => { window.print(); setTimeout(() => { printArea.style.display = 'none'; }, 500); }, 100);
 }
 
-// ACCOUNTING - DAILY
-function openDailyAccountingView(){ renderDailyAccounting(); showView('dailyAccountingView'); }
-function renderDailyAccounting(){
-    const todayPaid = dailyPaid.reduce((s,d) => s + (Number(d.amount)||0), 0);
-    const todaySpent = dailySpent.reduce((s,d) => s + (Number(d.amount)||0), 0);
-    const profit = todayPaid - todaySpent;
-    const statsEl = document.getElementById('dailyStats');
-    statsEl.innerHTML = `
-        <div class="stat-card" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-emerald-300 font-bold">پارەی وەسلکراو</span><i class="fa-solid fa-arrow-down text-emerald-400"></i></div><div class="text-2xl font-black text-white">${formatNumber(todayPaid)}</div><div class="text-[10px] text-emerald-300/70 mt-1">${dailyPaid.length} ئۆپەراسیۆن</div></div>
-        <div class="stat-card" style="background:rgba(244,63,94,.1);border-color:rgba(244,63,94,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-rose-300 font-bold">پارەی سەرفکراو</span><i class="fa-solid fa-arrow-up text-rose-400"></i></div><div class="text-2xl font-black text-white">${formatNumber(todaySpent)}</div><div class="text-[10px] text-rose-300/70 mt-1">${dailySpent.length} ئۆپەراسیۆن</div></div>
-        <div class="stat-card" style="background:rgba(99,102,241,.1);border-color:rgba(99,102,241,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-indigo-300 font-bold">کۆی قازانجی ئەمڕۆ</span><i class="fa-solid fa-sack-dollar text-indigo-400"></i></div><div class="text-2xl font-black ${profit >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatNumber(profit)}</div><div class="text-[10px] text-indigo-300/70 mt-1">${profit >= 0 ? 'قازانج' : 'زەرەر'}</div></div>
-        <div class="stat-card" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-amber-300 font-bold">بەرواری ئەمڕۆ</span><i class="fa-solid fa-calendar text-amber-400"></i></div><div class="text-lg font-black text-white">${new Date().toLocaleDateString('en-GB')}</div><div class="text-[10px] text-amber-300/70 mt-1">${new Date().toLocaleTimeString('en-GB')}</div></div>
-    `;
-
-    const listEl = document.getElementById('dailyPaidList');
-    if (dailyPaid.length === 0){
-        listEl.innerHTML = `<p class="text-slate-400 text-sm text-center py-6">هیچ پارەیەکی وەسلکراو نییە ئەمڕۆ</p>`;
-        return;
-    }
-    const sorted = [...dailyPaid].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
-    listEl.innerHTML = sorted.map(d => `<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20"><div class="min-w-0"><div class="text-sm font-bold text-white">${escapeHtml(d.note || 'وەسلکراو')}</div><div class="text-[11px] text-slate-400 mt-0.5">${d.createdAt ? new Date(d.createdAt).toLocaleString('en-GB') : ''}</div></div><div class="text-sm font-extrabold text-emerald-300 whitespace-nowrap">${formatNumber(d.amount)}</div></div>`).join('');
-}
-function resetDailyAccounting(){
-    if (!confirm('ئایا دڵنیایت لە پاککردنەوەی حیساباتی ڕۆژانە؟ (هەموو داتا دەسڕدرێتەوە و سفر دەبێتەوە)')) return;
-    dailyPaid = [];
-    dailySpent = [];
-    transfers = [];
-    saveDailyPaid(); saveDailySpent(); saveTransfers();
-    showToast('حیساباتی ڕۆژانە پاککرایەوە','success');
-    renderDailyAccounting();
-}
-
-// ACCOUNTING - MONEY TRANSFER
-function openMoneyTransferView(){ renderTransfersList(); showView('moneyTransferView'); }
-function addDailyPaid(event){
-    event.preventDefault();
-    const amount = parseFloat(document.getElementById('paidAmount').value);
-    const note = document.getElementById('paidNote').value.trim();
-    if (isNaN(amount) || amount <= 0){ showToast('بڕی پارە پێویستە','error'); return; }
-    dailyPaid.push({ id:'dp_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), amount, note, createdAt:new Date().toISOString() });
-    transfers.push({ id:'tr_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), type:'paid', amount, note, createdAt:new Date().toISOString() });
-    saveDailyPaid(); saveTransfers();
-    document.getElementById('paidAmount').value = '';
-    document.getElementById('paidNote').value = '';
-    showToast(`پارەی وەسلکراو زیادکرا: ${formatNumber(amount)}`,'success');
-    renderTransfersList();
-}
-function addDailySpent(event){
-    event.preventDefault();
-    const amount = parseFloat(document.getElementById('spentAmount').value);
-    const note = document.getElementById('spentNote').value.trim();
-    if (isNaN(amount) || amount <= 0){ showToast('بڕی پارە پێویستە','error'); return; }
-    dailySpent.push({ id:'ds_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), amount, note, createdAt:new Date().toISOString() });
-    transfers.push({ id:'tr_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), type:'spent', amount, note, createdAt:new Date().toISOString() });
-    saveDailySpent(); saveTransfers();
-    document.getElementById('spentAmount').value = '';
-    document.getElementById('spentNote').value = '';
-    showToast(`پارەی سەرفکراو زیادکرا: ${formatNumber(amount)}`,'success');
-    renderTransfersList();
-}
-function renderTransfersList(){
-    const container = document.getElementById('transfersList');
-    if (!container) return;
-    if (transfers.length === 0){
-        container.innerHTML = `<p class="text-slate-400 text-sm text-center py-6">هیچ گواستنەوەیەک نییە ئەمڕۆ</p>`;
-        return;
-    }
-    const sorted = [...transfers].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
-    container.innerHTML = sorted.map(t => {
-        const isPaid = t.type === 'paid';
-        return `<div class="flex items-center justify-between gap-3 p-3 rounded-xl ${isPaid ? 'bg-emerald-500/5 border border-emerald-500/20' : 'bg-rose-500/5 border border-rose-500/20'}"><div class="min-w-0"><div class="text-sm font-bold text-white">${isPaid ? 'وەسلکراو' : 'سەرفکراو'} ${t.note ? '- '+escapeHtml(t.note) : ''}</div><div class="text-[11px] text-slate-400 mt-0.5">${t.createdAt ? new Date(t.createdAt).toLocaleString('en-GB') : ''}</div></div><div class="text-sm font-extrabold ${isPaid ? 'text-emerald-300' : 'text-rose-300'} whitespace-nowrap">${isPaid ? '+' : '−'}${formatNumber(t.amount)}</div></div>`;
-    }).join('');
-}
-
 // DASHBOARD
 function renderDashboard(){
     const totalPaid = invoices.reduce((s,inv) => s + (Number(inv.paid) || Number(inv.total) || 0), 0);
     const totalSpent = Number(spent) || 0;
-    const totalCashBuy = Number(cashBuy) || 0; // کڕینی نەقدی (لە قازانج کەم دەکرێت)
+    const totalCashBuy = Number(cashBuy) || 0;
     const totalDamaged = damaged.reduce((s,d) => s + (Number(d.priceBuy)||0)*(Number(d.qty)||0), 0);
     const lowStockCount = items.filter(it => Number(it.qty) < 10).length;
-    // قازانج = وەسلکراو − سەرفکراو + کڕینی بە قەرز (نەدراوە) + تێکچوو
-    // کڕینی نەقدی هیچ پەیوەندی بە قازانج نییە چونکە خۆی پارەی وەسلکراو کەم دەکات
-    const profit = totalPaid - totalSpent + totalDamaged;
+    const totalReturns = returns.reduce((s,r) => s + (Number(r.total)||0), 0);
+    // قازانج = وەسلکراو − سەرفکراو + تێکچوو − گەڕانەوە
+    const profit = totalPaid - totalSpent + totalDamaged - totalReturns;
     const statsContainer = document.getElementById('dashboardStats');
     statsContainer.innerHTML = `
         <div class="stat-card" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-emerald-300 font-bold">کۆی پارەی وەسلکراو</span><i class="fa-solid fa-money-bill-wave text-emerald-400"></i></div><div class="text-2xl font-black text-white">${formatNumber(totalPaid)}</div><div class="text-[10px] text-emerald-300/70 mt-1">${invoices.length} فاکتور</div></div>
         <div class="stat-card" style="background:rgba(244,63,94,.1);border-color:rgba(244,63,94,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-rose-300 font-bold">کۆی پارەی سەرفکراو</span><i class="fa-solid fa-arrow-trend-down text-rose-400"></i></div><div class="text-2xl font-black text-white">${formatNumber(totalSpent)}</div><div class="text-[10px] text-rose-300/70 mt-1">سەرفکراو</div></div>
-        <div class="stat-card" style="background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-sky-300 font-bold">کۆی کڕین بە نەقدی</span><i class="fa-solid fa-cart-plus text-sky-400"></i></div><div class="text-2xl font-black text-white">${formatNumber(totalCashBuy)}</div><div class="text-[10px] text-sky-300/70 mt-1">لە قازانج کەم دەکرێت</div></div>
+        <div class="stat-card" style="background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-sky-300 font-bold">کۆی کڕین بە نەقدی</span><i class="fa-solid fa-cart-plus text-sky-400"></i></div><div class="text-2xl font-black text-white">${formatNumber(totalCashBuy)}</div><div class="text-[10px] text-sky-300/70 mt-1">لە قازانج کەم نەکرێت</div></div>
         <div class="stat-card" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-amber-300 font-bold">کۆی کاڵای تێکچوو</span><i class="fa-solid fa-triangle-exclamation text-amber-400"></i></div><div class="text-2xl font-black text-white">${formatNumber(totalDamaged)}</div><div class="text-[10px] text-amber-300/70 mt-1">${damaged.length} کاڵا</div></div>
         <div class="stat-card" style="background:rgba(234,179,8,.1);border-color:rgba(234,179,8,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-yellow-300 font-bold">کۆی کاڵای کەمبوو</span><i class="fa-solid fa-box-open text-yellow-400"></i></div><div class="text-2xl font-black text-white">${lowStockCount}</div><div class="text-[10px] text-yellow-300/70 mt-1">کەمتر لە 10 دانە</div></div>
         <div class="stat-card" style="background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.3)"><div class="flex items-center justify-between mb-2"><span class="text-xs text-pink-300 font-bold">قازانج</span><i class="fa-solid fa-sack-dollar text-pink-400"></i></div><div class="text-2xl font-black ${profit >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatNumber(profit)}</div><div class="text-[10px] text-pink-300/70 mt-1">${profit >= 0 ? 'قازانج' : 'زەرەر'}</div></div>
     `;
     document.getElementById('formulaPaid').textContent = formatNumber(totalPaid);
     document.getElementById('formulaSpent').textContent = formatNumber(totalSpent);
-    document.getElementById('formulaCashBuy').textContent = formatNumber(totalCashBuy);
     document.getElementById('formulaDamaged').textContent = formatNumber(totalDamaged);
     document.getElementById('formulaProfit').textContent = formatNumber(profit);
 }

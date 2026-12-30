@@ -532,6 +532,28 @@
             box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
             max-height: 90vh; overflow-y: auto;
         }
+
+        /* Image upload preview */
+        .img-upload-area {
+            border: 2px dashed rgba(255,255,255,0.12);
+            border-radius: 14px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            background: rgba(255,255,255,0.02);
+        }
+        .img-upload-area:hover {
+            border-color: rgba(59,130,246,0.5);
+            background: rgba(59,130,246,0.05);
+        }
+        .img-upload-preview {
+            width: 100%;
+            max-height: 160px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
     </style>
 </head>
 <body class="relative flex flex-col justify-between">
@@ -788,7 +810,7 @@
             </div>
         </section>
 
-        <!-- WAREHOUSE ITEMS VIEW (NEW – لیستی کاڵاکان) -->
+        <!-- WAREHOUSE ITEMS VIEW -->
         <section id="warehouseItemsView" class="view-hidden flex-1 flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
@@ -838,7 +860,7 @@
                     <span class="absolute inset-y-0 right-3 flex items-center text-slate-500 pointer-events-none">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </span>
-                    <input type="text" id="itemSearchInput" placeholder="گەڕان بەدوای کاڵا (ناو، بارکۆد)..."
+                    <input type="text" id="itemSearchInput" placeholder="گەڕان بەدوای کاڵا (ناو، بارکۆد، جۆر)..."
                         class="wh-input pr-10" oninput="renderItemsList()">
                 </div>
             </div>
@@ -940,6 +962,7 @@
 
             <form id="itemForm" onsubmit="saveItem(event)" class="space-y-4">
                 <input type="hidden" id="itemEditId">
+                <input type="hidden" id="itemImageData" value="">
 
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1.5">ناوی کاڵا *</label>
@@ -947,27 +970,53 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">لینکی وێنە</label>
-                    <input type="url" id="itemImage" class="wh-input" placeholder="https://example.com/image.jpg" oninput="previewItemImage()">
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">جۆری کاڵا *</label>
+                    <select id="itemCategory" required class="wh-input" style="background: rgba(2,6,14,0.85);">
+                        <option value="">جۆر هەڵبژێرە...</option>
+                        <option value="بەرگی مۆبایل">بەرگی مۆبایل</option>
+                        <option value="گلاس">گلاس</option>
+                        <option value="چارژەر">چارژەر</option>
+                        <option value="کێبڵ">کێبڵ</option>
+                        <option value="هێدفۆن">هێدفۆن</option>
+                        <option value="پاوەر بانک">پاوەر بانک</option>
+                        <option value="کەیس">کەیس</option>
+                        <option value="ئەکسیسوار">ئەکسیسوار</option>
+                        <option value="تر">تر</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">وێنەی کاڵا</label>
+                    <div class="img-upload-area" onclick="document.getElementById('itemImageFile').click()">
+                        <i class="fa-solid fa-cloud-arrow-up text-slate-400 text-lg mb-1"></i>
+                        <p class="text-xs text-slate-400">کرتە بکە بۆ هەڵبژاردنی وێنە</p>
+                        <input type="file" id="itemImageFile" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                    </div>
                     <div id="itemImagePreview" class="mt-2 hidden">
-                        <img id="itemImagePreviewImg" class="w-20 h-20 rounded-xl object-cover border border-white/10" alt="">
+                        <img id="itemImagePreviewImg" class="img-upload-preview" alt="">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1.5">نرخ *</label>
-                        <input type="number" id="itemPrice" required min="0" step="0.01" class="wh-input" placeholder="0.00">
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">نرخی کڕین *</label>
+                        <input type="number" id="itemPriceBuy" required min="0" step="0.01" class="wh-input" placeholder="0.00">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1.5">بڕ *</label>
-                        <input type="number" id="itemQty" required min="0" class="wh-input" placeholder="0">
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">نرخی فرۆشتن *</label>
+                        <input type="number" id="itemPriceSell" required min="0" step="0.01" class="wh-input" placeholder="0.00">
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">بارکۆد (ئارەزوومەندانە)</label>
-                    <input type="text" id="itemBarcode" class="wh-input" placeholder="بارکۆد">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">بڕی کاڵا *</label>
+                        <input type="number" id="itemQty" required min="0" class="wh-input" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">بارکۆد (ئارەزوومەندانە)</label>
+                        <input type="text" id="itemBarcode" class="wh-input" placeholder="بارکۆد">
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-3 pt-2">
@@ -1043,7 +1092,7 @@
             try {
                 localStorage.setItem(ITEMS_STORAGE_KEY, JSON.stringify(items));
             } catch (e) {
-                showToast('هەڵە لە پاشەکەوتکردنی داتا', 'error');
+                showToast('هەڵە لە پاشەکەوتکردنی داتا (شاید وێنە زۆر گەورە بێت)', 'error');
             }
         }
 
@@ -1190,7 +1239,8 @@
             if (search) {
                 filtered = items.filter(it =>
                     (it.name || '').toLowerCase().includes(search) ||
-                    (it.barcode || '').toLowerCase().includes(search)
+                    (it.barcode || '').toLowerCase().includes(search) ||
+                    (it.category || '').toLowerCase().includes(search)
                 );
             }
 
@@ -1223,11 +1273,13 @@
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h4 class="text-sm font-bold text-white truncate">${escapeHtml(it.name)}</h4>
+                                ${it.category ? `<span class="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full font-bold">${escapeHtml(it.category)}</span>` : ''}
                                 ${isLow ? `<span class="low-stock-pill"><i class="fa-solid fa-triangle-exclamation"></i> کەمبووە</span>` : ''}
                             </div>
                             <div class="flex items-center gap-3 mt-1 text-xs text-slate-400 flex-wrap">
-                                <span><i class="fa-solid fa-tag ml-1"></i> ${formatNumber(it.price)}</span>
-                                <span><i class="fa-solid fa-cubes ml-1"></i> ${Number(it.qty)} دانە</span>
+                                <span title="نرخی فرۆشتن"><i class="fa-solid fa-tag ml-1 text-emerald-400"></i> ${formatNumber(it.priceSell)}</span>
+                                <span title="نرخی کڕین"><i class="fa-solid fa-cart-plus ml-1 text-sky-400"></i> ${formatNumber(it.priceBuy)}</span>
+                                <span><i class="fa-solid fa-cubes ml-1 text-amber-400"></i> ${Number(it.qty)} دانە</span>
                                 ${it.barcode ? `<span><i class="fa-solid fa-barcode ml-1"></i> ${escapeHtml(it.barcode)}</span>` : ''}
                             </div>
                         </div>
@@ -1247,6 +1299,7 @@
         function openAddItemModal() {
             document.getElementById('modalTitle').textContent = 'زیادکردنی کاڵا';
             document.getElementById('itemEditId').value = '';
+            document.getElementById('itemImageData').value = '';
             document.getElementById('itemForm').reset();
             document.getElementById('itemImagePreview').classList.add('hidden');
             document.getElementById('itemModal').classList.remove('hidden');
@@ -1259,11 +1312,19 @@
             document.getElementById('modalTitle').textContent = 'گۆڕانکاری لە کاڵا';
             document.getElementById('itemEditId').value = it.id;
             document.getElementById('itemName').value = it.name || '';
-            document.getElementById('itemImage').value = it.image || '';
-            document.getElementById('itemPrice').value = it.price ?? '';
+            document.getElementById('itemCategory').value = it.category || '';
+            document.getElementById('itemPriceBuy').value = it.priceBuy ?? '';
+            document.getElementById('itemPriceSell').value = it.priceSell ?? '';
             document.getElementById('itemQty').value = it.qty ?? '';
             document.getElementById('itemBarcode').value = it.barcode || '';
-            previewItemImage();
+            document.getElementById('itemImageData').value = it.image || '';
+            if (it.image) {
+                const img = document.getElementById('itemImagePreviewImg');
+                img.src = it.image;
+                document.getElementById('itemImagePreview').classList.remove('hidden');
+            } else {
+                document.getElementById('itemImagePreview').classList.add('hidden');
+            }
             document.getElementById('itemModal').classList.remove('hidden');
         }
 
@@ -1271,28 +1332,35 @@
             document.getElementById('itemModal').classList.add('hidden');
         }
 
-        function previewItemImage() {
-            const url = document.getElementById('itemImage').value.trim();
-            const box = document.getElementById('itemImagePreview');
-            const img = document.getElementById('itemImagePreviewImg');
-            if (url) {
-                img.src = url;
-                box.classList.remove('hidden');
-            } else {
-                box.classList.add('hidden');
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('وێنە زۆر گەورەیە! تکایە وێنەیەک کەمتر لە 2MB هەڵبژێرە', 'error');
+                return;
             }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('itemImageData').value = e.target.result;
+                const img = document.getElementById('itemImagePreviewImg');
+                img.src = e.target.result;
+                document.getElementById('itemImagePreview').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
         }
 
         function saveItem(event) {
             event.preventDefault();
             const id = document.getElementById('itemEditId').value;
             const name = document.getElementById('itemName').value.trim();
-            const image = document.getElementById('itemImage').value.trim();
-            const price = parseFloat(document.getElementById('itemPrice').value);
+            const category = document.getElementById('itemCategory').value;
+            const priceBuy = parseFloat(document.getElementById('itemPriceBuy').value);
+            const priceSell = parseFloat(document.getElementById('itemPriceSell').value);
             const qty = parseInt(document.getElementById('itemQty').value, 10);
             const barcode = document.getElementById('itemBarcode').value.trim();
+            const image = document.getElementById('itemImageData').value;
 
-            if (!name || isNaN(price) || isNaN(qty)) {
+            if (!name || !category || isNaN(priceBuy) || isNaN(priceSell) || isNaN(qty)) {
                 showToast('تکایە هەموو خانە پێویستەکان پڕبکەرەوە', 'error');
                 return;
             }
@@ -1300,13 +1368,13 @@
             if (id) {
                 const idx = items.findIndex(x => x.id === id);
                 if (idx > -1) {
-                    items[idx] = { ...items[idx], name, image, price, qty, barcode };
+                    items[idx] = { ...items[idx], name, category, priceBuy, priceSell, qty, barcode, image };
                 }
                 showToast('کاڵا بە سەرکەوتوویی گۆڕدرا', 'success');
             } else {
                 items.push({
                     id: 'it_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-                    name, image, price, qty, barcode,
+                    name, category, priceBuy, priceSell, qty, barcode, image,
                     createdAt: new Date().toISOString()
                 });
                 showToast('کاڵای نوێ زیادکرا', 'success');
